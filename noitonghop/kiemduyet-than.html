@@ -764,19 +764,19 @@ body{background:var(--bg)}.rtop{position:sticky;top:0;z-index:20;background:var(
   <symbol id="g-other" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/><circle cx="12" cy="12" r="10"/></symbol>
  </defs>
 </svg>
-<header class="rtop"><h1>Kiểm duyệt độc lập – Bệnh thận mạn & Tổn thương thận cấp</h1><small>Phân hệ Điều trị Nội tổng hợp v2.9.0 (03/12/2026) · Thiết kế và phát triển bởi ThS. BS. Thái Trần Phúc Thiện</small>
-<div class="rbar"><nav class="tabs"><button data-act="tab" data-id="ckd">Bệnh thận mạn</button><button data-act="tab" data-id="aki">Tổn thương thận cấp</button><button data-act="tab" data-id="test">Tình huống kiểm thử</button><button data-act="tab" data-id="drug">Dữ liệu thuốc</button><button data-act="tab" data-id="ref">Nguồn</button></nav>
+<header class="rtop"><h1>Kiểm duyệt độc lập – Bệnh thận mạn & Tổn thương thận cấp</h1><small>Phân hệ Điều trị Nội tổng hợp v2.9.1 (03/12/2026) · Thiết kế và phát triển bởi ThS. BS. Thái Trần Phúc Thiện</small>
+<div class="rbar"><nav class="tabs"><button data-act="tab" data-id="ckd">Bệnh thận mạn</button><button data-act="tab" data-id="aki">Tổn thương thận cấp</button><button data-act="tab" data-id="test">Tình huống kiểm thử</button><button data-act="tab" data-id="drug">Dữ liệu thuốc</button><button data-act="tab" data-id="rep">Báo cáo hiệu chỉnh</button><button data-act="tab" data-id="ref">Nguồn</button></nav>
 <div class="seg" role="group"><button data-act="mode" data-id="quick">Đọc nhanh</button><button data-act="mode" data-id="deep">Chuyên sâu</button></div></div></header>
 <div class="wrap"><div class="warn"><b>Bản dùng để thẩm định chuyên môn</b> – cùng thuật toán với ứng dụng chính. Không dùng như phác đồ kê đơn chính thức khi chưa được bác sĩ chuyên khoa và dược sĩ lâm sàng kiểm duyệt. Không nhập thông tin định danh người bệnh.</div><main id="main"></main>
 <div class="foot">Thiết kế và phát triển bởi ThS. BS. Thái Trần Phúc Thiện · Hỗ trợ quyết định lâm sàng, không thay thế quyết định của bác sĩ</div></div><div class="toast" id="toast"></div>
 <script>(()=>{
-const VER='2.9.0 (03/12/2026)';
+const VER='2.9.1 (03/12/2026)';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=(id,c='')=>'<svg class="i '+c+'"><use href="#'+id+'"/></svg>';
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),3000);}
 function copyText(t,msg){const done=()=>toast(msg||'Đã sao chép.');const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();if(ok)done();else{const w=window.open('','_blank');if(w){w.document.body.innerText=t;}}};try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb();}catch(e){fb();}}
-const store={mode:'quick'};try{const s=JSON.parse(localStorage.getItem('nth_v2')||'{}');if(s.fs!=null)document.documentElement.dataset.fs=s.fs;if(s.theme==='dark')document.documentElement.dataset.theme='dark';}catch(e){}
+const store={mode:'quick'};try{const s=JSON.parse(localStorage.getItem('nth_v2')||'{}');if(s.fs!=null)document.documentElement.dataset.fs=s.fs;}catch(e){}
 const REFS={ukka_k26:{t:'UKKA Clinical Practice Guideline – Management of Hyperkalaemia in Adults (10/2023, cập nhật 07/2026)',org:'UKKA',y:2026,url:'https://www.ukkidney.org/sites/default/files/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf',v:'ok'},ssc26:{t:'Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (Prescott HC, Antonelli M et al.). Crit Care Med 2026 (công bố 23/03/2026)',org:'SCCM/ESICM',y:2026,url:'https://doi.org/10.1097/CCM.0000000000007075',v:'ok'}};const DRUG={};const D={ckd:{tabs:[['now','','','',{}]]},aki:{tabs:[['now','','','',{}]]}};
 /* ===================== v2.9.0 – BỆNH THẬN MẠN & TỔN THƯƠNG THẬN CẤP: xây dựng lại cơ sở kiến thức + thuật toán =====================
  Nguyên tắc: mỗi thuốc được đánh giá MỘT lần bởi một hàm duy nhất → một trạng thái duy nhất (không thể vừa "ưu tiên" vừa "không khởi trị").
@@ -809,7 +809,7 @@ const RENALX={};
 const nv=v=>{if(v==null)return null;const s=String(v).trim().replace(',','.');if(s==='')return null;const n=Number(s);return isFinite(n)?n:null;};
 const f1=(n,d=1)=>n==null?'–':(Math.round(n*10**d)/10**d).toLocaleString('vi-VN');
 const STS={er:['Cấp cứu','dang',1],prio:['Ưu tiên sử dụng','prio',1],comb:['Có thể phối hợp','spec',1],alt:['Thuốc thay thế','mon',1],cont:['Tiếp tục nếu đang dùng','prio',1],
- hold:['Cần tạm ngừng','caut',0],notyet:['Chưa đủ điều kiện khởi trị','caut',0],ci:['Chống chỉ định','dang',0],consult:['Cần hội chẩn chuyên khoa','mon',0],noind:['Không có chỉ định','mon',0]};
+ reduce:['Cần giảm liều','caut',1],hold:['Cần tạm ngừng','caut',0],nodata:['Chưa đủ dữ liệu','mon',0],notyet:['Chưa đủ điều kiện khởi trị','caut',0],ci:['Chống chỉ định','dang',0],consult:['Cần hội chẩn chuyên khoa','mon',0],noind:['Không có chỉ định','mon',0]};
 const egfrEPI=(cr,age,sex)=>{if(!cr||!age||!sex)return null;const k=sex==='f'?0.7:0.9,a=sex==='f'?-0.241:-0.302,r=cr/k;return 142*Math.pow(Math.min(r,1),a)*Math.pow(Math.max(r,1),-1.2)*Math.pow(0.9938,age)*(sex==='f'?1.012:1);};
 const GR={G1:[90,200],G2:[60,89.9],G3a:[45,59.9],G3b:[30,44.9],G4:[15,29.9],G5:[0,14.9]};
 const gOf=e=>e>=90?'G1':e>=60?'G2':e>=45?'G3a':e>=30?'G3b':e>=15?'G4':'G5';
@@ -829,14 +829,14 @@ const RXD={
  furo:{n:'Furosemide (lợi tiểu quai)',k:'furo',str:'Viên 40 mg; ống 20 mg/2 mL',start:c=>c.eg!=null&&c.eg<30?'40–80 mg/ngày uống':'20–40 mg/ngày uống',maint:'Tăng gấp đôi liều mỗi 2–3 ngày đến khi đáp ứng (giảm 0,5–1 kg/ngày)',max:'Theo đáp ứng; quá tải nặng/phù phổi: tiêm TM, nhập viện',route:'Uống (TM khi quá tải nặng, phù ruột)',freq:'1–2 lần/ngày',dur:'Đến khi đạt cân nặng khô, sau đó liều thấp nhất hiệu quả',renal:'eGFR thấp cần liều CAO hơn để có đáp ứng – không giảm liều theo eGFR',ci:'Vô niệu; giảm thể tích; hạ K/Na nặng chưa điều chỉnh',stop:'Tụt HA, creatinin tăng do giảm thể tích, hạ K/Na',lab:'Cân nặng hằng ngày; Na, K, creatinin sau 3–7 ngày khi chỉnh liều',src:['kdigo_bp21','kdigo_ckd24c']},
  indap:{n:'Indapamid SR (lợi tiểu giống thiazide)',str:'Viên 1,5 mg SR',start:'1,5 mg/ngày',maint:'1,5 mg/ngày',max:'1,5 mg/ngày',route:'Uống buổi sáng',freq:'1 lần/ngày',dur:'Kéo dài',renal:'Hiệu quả giảm khi eGFR < 30 (chlorthalidon có bằng chứng ở G4 – CLICK)',ci:'Hạ K, hạ Na nặng; suy gan nặng',stop:'Hạ Na, hạ K, tăng acid uric có triệu chứng',lab:'Na, K, creatinin sau 2–4 tuần',src:['kdigo_bp21']},
  atorva:{n:'Atorvastatin',k:'atorva',str:'Viên 10, 20, 40 mg',start:'20 mg/ngày (liều KDIGO khi eGFR < 60)',maint:'Theo nguy cơ tim mạch',max:'80 mg/ngày',route:'Uống',freq:'1 lần/ngày',dur:'Kéo dài',renal:'Không chỉnh liều theo eGFR',ci:'Bệnh gan tiến triển; có thai',stop:'Đau cơ + CK > 10 lần giới hạn trên; men gan > 3 lần',lab:'Lipid sau 4–12 tuần (không bắt buộc theo KDIGO)',mon:'Tương tác: ciclosporin, clarithromycin, gemfibrozil',src:['kdigo_lip13']},
- rosu:{n:'Rosuvastatin',str:'Viên 5, 10, 20 mg',start:c=>lt(c,30)?'5 mg/ngày':'10 mg/ngày',maint:'Theo nguy cơ',max:c=>lt(c,30)?'10 mg/ngày (CrCl < 30)':'20 mg/ngày',route:'Uống',freq:'1 lần/ngày',dur:'Kéo dài',renal:'CrCl < 30: khởi 5 mg, tối đa 10 mg',ci:'Như statin',stop:'Như statin',src:['kdigo_lip13']},
+ rosu:{n:'Rosuvastatin',str:'Viên 5, 10, 20 mg',start:c=>c.eg!=null&&c.eg<60?'5 mg/ngày (CrCl < 60 – tờ HDSD châu Âu)':'5–10 mg/ngày',maint:'Theo nguy cơ',max:'20 mg/ngày (40 mg không dùng ở suy thận)',route:'Uống',freq:'1 lần/ngày',dur:'Kéo dài',renal:'CrCl < 60: khởi 5 mg; CrCl < 30: CHỐNG CHỈ ĐỊNH (tờ HDSD châu Âu)',ci:'CrCl < 30; dùng cùng ciclosporin; bệnh cơ; có thai',stop:'Như statin',src:['kdigo_lip13']},
  asa:{n:'Aspirin liều thấp',str:'Viên 81 mg',start:'75–100 mg/ngày',route:'Uống',freq:'1 lần/ngày',dur:'Kéo dài',renal:'Không chỉnh liều',ci:'Chảy máu tiêu hóa tiến triển; dị ứng',stop:'Chảy máu',src:['kdigo_ckd24c']},
  szc:{n:'Natri zirconium cyclosilicat (SZC)',k:'szc',str:'Gói 5 g, 10 g',start:'Cấp: 10 g × 3 lần/ngày, tối đa 48–72 giờ (theo tờ HDSD nước cấp phép)',maint:'5 g/ngày (5 g cách ngày – 10 g/ngày)',max:'Duy trì ≤ 15 g/ngày',route:'Uống (pha nước)',freq:'1 lần/ngày khi duy trì',dur:'Khi còn nguy cơ tăng K',renal:'Dùng được ở CKD và lọc máu',ci:'Quá mẫn',stop:'K < 3,5 → ngừng; phù (chứa natri)',lab:'K sau 1 tuần khi chỉnh liều',mon:'Uống cách thuốc hấp thu phụ thuộc pH dạ dày ≥ 2 giờ',src:['ukka_k26','kdigo_ckd24c']},
  patir:{n:'Patiromer',k:'patir',str:'Gói 8,4 g',start:'8,4 g/ngày',maint:'Chỉnh 8,4 g mỗi ≥ 1 tuần theo K',max:'25,2 g/ngày',route:'Uống cùng thức ăn',freq:'1 lần/ngày',renal:'Dùng được ở CKD',stop:'Hạ K, hạ magnesi',lab:'K, Mg sau 1 tuần',mon:'Uống cách các thuốc khác ≥ 3 giờ',src:['ukka_k26']},
  cps:{n:'Calci polystyren sulfonat (nhựa trao đổi ion)',str:'Gói 5 g',start:'15–30 g/ngày chia 2–3 lần',route:'Uống',freq:'2–3 lần/ngày',stop:'Táo bón nặng, tắc ruột; tăng calci',lab:'K, Ca sau vài ngày',rv:true,src:['ukka_k26']},
  nahco3:{n:'Natri bicarbonat uống',k:'nahco3',str:'Viên 500 mg (≈ 6 mmol HCO3)',start:'500 mg × 2–3 lần/ngày',maint:'Chỉnh theo HCO3 máu',max:'Không để HCO3 vượt giới hạn trên bình thường',route:'Uống',freq:'2–3 lần/ngày',dur:'Kéo dài',ci:'Kiềm chuyển hóa',stop:'HCO3 vượt giới hạn trên; phù, tăng HA do tải natri',lab:'HCO3, Na, HA sau 2–4 tuần',src:['kdigo_ckd24c']},
  fes:{n:'Sắt uống',k:'fes',str:'Viên 50–65 mg sắt nguyên tố',start:'1 viên/ngày hoặc cách ngày',maint:'Đến khi đạt ngưỡng sắt',max:'≤ 200 mg sắt nguyên tố/ngày',route:'Uống lúc đói',freq:'1 lần/ngày hoặc cách ngày',dur:'Đánh giá lại sau 1–3 tháng',stop:'Không đáp ứng/không dung nạp → sắt TM; ferritin > 700 hoặc TSAT ≥ 40% → ngừng',lab:'Hb sau 4 tuần; ferritin, TSAT mỗi 3 tháng',src:['kdigo_an26']},
- ironsuc:{n:'Sắt sucrose (TM)',str:'Ống 100 mg/5 mL',start:'100–200 mg/lần',maint:'Theo tổng thiếu hụt sắt; lọc máu: thường 100 mg mỗi buổi lọc',max:'200 mg/lần',route:'Tiêm/truyền TM',freq:'Theo phác đồ (cách ngày đến hằng tuần)',mix:'100 mg pha ≤ 100 mL NaCl 0,9%',rate:'100 mg truyền ≥ 15 phút (hoặc tiêm TM chậm 2–5 phút)',ci:'Dị ứng sắt TM; thừa sắt; nhiễm khuẩn hoạt động',stop:'Ferritin > 700 hoặc TSAT ≥ 40%; phản ứng truyền',lab:'Ferritin, TSAT mỗi 3 tháng',mon:'Theo dõi 30 phút sau truyền',rv:true,src:['kdigo_an26']},
+ ironsuc:{n:'Sắt sucrose (TM)',str:'Ống 100 mg/5 mL',start:'Chạy thận: 100 mg mỗi buổi lọc (tờ HDSD Venofer)',maint:'Theo ferritin, TSAT hằng tháng; chưa lọc máu: 200 mg × 5 lần trong 14 ngày; lọc màng bụng: 300 mg × 2 + 400 mg × 1 trong 28 ngày',max:'200 mg/lần tiêm chậm (300–400 mg chỉ khi truyền chậm)',route:'Tiêm TM chậm hoặc truyền TM',freq:'Theo phác đồ',mix:'100 mg: tiêm chậm không pha hoặc pha ≤ 100 mL NaCl 0,9%',rate:'Tiêm 2–5 phút hoặc truyền ≥ 15 phút (100 mg); 300 mg trong 1,5 giờ; 400 mg trong 2,5 giờ',ci:'Dị ứng sắt TM; thừa sắt; nhiễm khuẩn hoạt động',stop:'Ferritin > 700 hoặc TSAT ≥ 40%; phản ứng truyền',lab:'Hb, ferritin, TSAT mỗi tháng (chạy thận – KDIGO 2026)',mon:'Theo dõi phản ứng quá mẫn ≥ 30 phút sau tiêm',rv:true,src:['kdigo_an26']},
  fcm:{n:'Sắt carboxymaltose (TM)',k:'fcm',str:'Lọ 500 mg/10 mL',start:'Tối đa 1000 mg/lần (≤ 20 mg/kg)',maint:'Theo tổng thiếu hụt sắt',max:'1000 mg/tuần',route:'Truyền TM',freq:'Lần 2 sau ≥ 7 ngày nếu cần',mix:'Pha ≤ 250 mL NaCl 0,9% (nồng độ ≥ 2 mg/mL)',rate:'≥ 15 phút',ci:'Dị ứng sắt TM; thừa sắt; nhiễm khuẩn hoạt động',stop:'Phản ứng truyền',lab:'Ferritin, TSAT mỗi 3 tháng; phosphat máu nếu nhắc lại',mon:'Theo dõi 30 phút sau truyền',src:['kdigo_an26']},
  epo:{n:'Epoetin alfa/beta (ESA)',k:'epo',str:'Bơm tiêm 2.000, 4.000 IU',start:'50–100 IU/kg × 3 lần/tuần hoặc liều tương đương 1 lần/tuần (tờ HDSD)',maint:'Liều thấp nhất tránh truyền máu; chỉnh 25% theo Hb',max:'Không dùng để duy trì Hb ≥ 11,5 g/dL',route:'Tiêm dưới da (ưu tiên – KDIGO 2026)',freq:'1–3 lần/tuần',dur:'Kéo dài',ci:'THA không kiểm soát; bất sản hồng cầu do kháng thể kháng EPO',stop:'Hb tăng > 1 g/dL trong 2 tuần → giảm 25%; đột quỵ/huyết khối → tạm ngừng',lab:'Hb mỗi 2–4 tuần khi khởi trị/chỉnh liều',mon:'Huyết áp',rv:true,src:['kdigo_an26']},
  caco3:{n:'Calci carbonat (gắn phosphat)',k:'caco3',str:'Viên 1250 mg (500 mg calci nguyên tố)',start:'500 mg calci nguyên tố × 2–3 lần/ngày CÙNG bữa',maint:'Chỉnh theo P, Ca',max:'Hạn chế liều thuốc gắn chứa calci (KDIGO 2017)',route:'Uống cùng bữa ăn',freq:'2–3 lần/ngày',ci:'Tăng calci máu; vôi hóa mạch nhiều; PTH thấp',stop:'Ca > giới hạn trên → ngừng, đổi sevelamer',lab:'Ca, P mỗi 1–3 tháng',src:['kdigo_mbd17']},
@@ -849,207 +849,242 @@ function ckdCtx(I){const v=I.v||{},cm=new Set(I.cm||[]),med=new Set(I.med||[]),h
  let eg=nv(v.egfr),egSrc=eg!=null?'nhập':null;if(eg==null){const cr=nv(v.cr),age=nv(v.age);if(cr!=null&&age!=null&&I.sex){const mg=I.cru==='mg'?cr:cr/88.4;const x=egfrEPI(mg,age,I.sex);if(x){eg=x;egSrc='CKD-EPI 2021';}}}
  const dial=I.g==='HD'||I.g==='PD'?I.g:null;const G=dial?'G5':eg!=null?gOf(eg):I.g||null;
  const ge=x=>{if(dial)return false;if(eg!=null)return eg>=x;if(!G)return null;const r=GR[G];return r[0]>=x?true:r[1]<x?false:null;};
- const K=nv(v.k),SBP=nv(v.sbp),HB=nv(v.hb),HCO3=nv(v.hco3),FER=nv(v.ferr),TSAT=nv(v.tsat),P=nv(v.p),CA=nv(v.ca),PTH=nv(v.pth),AGE=nv(v.age),UACR=nv(v.uacr),UO=nv(v.uo),D25=nv(v.d25);
- const A=dial?null:(I.a||null),alb=A==='A2'||A==='A3';
+ const K=nv(v.k),SBP=nv(v.sbp),HB=nv(v.hb),HCO3=nv(v.hco3),FER=nv(v.ferr),TSAT=nv(v.tsat),P=nv(v.p),CA=nv(v.ca),PTH=nv(v.pth),AGE=nv(v.age),UACR=nv(v.uacr),UO=nv(v.uo),D25=nv(v.d25),CRR=nv(v.crr);
+ /* UACR số → tự đồng bộ A1–A3 (KDIGO: A1 < 30, A2 30–300, A3 > 300 mg/g) */
+ const A=dial?null:(UACR!=null?(UACR<30?'A1':UACR<=300?'A2':'A3'):(I.a||null)),alb=A==='A2'||A==='A3',aAuto=UACR!=null&&!dial;
  const hk=K!=null?K>5.0:has('hk');const kLvl=K==null?null:K>=6.5?'severe':K>=6.0?'mod':K>=5.5?'mild':K>5.0?'high':'ok';
  const acid=HCO3!=null?HCO3<22:has('acid');const anemia=HB!=null?HB<(I.sex==='m'?13:12):has('anemia');
  const mbd=has('mbd')||(P!=null&&P>1.45);const htn=has('htn')||(SBP!=null&&SBP>=130);const over=has('edema')||!!I.pe;
- return{I,v,cm,med,has,on,eg,egSrc,dial,G,ge,K,SBP,HB,HCO3,FER,TSAT,P,CA,PTH,AGE,UACR,UO,D25,A,alb,hk,kLvl,acid,anemia,mbd,htn,over,dm2:has('t2d'),dm1:has('t1d'),hfr:has('hfr'),hfp:has('hfp'),preg:has('preg'),sick:has('sick'),hypot:has('hypot'),
-  g5nd:!dial&&G==='G5',oligo:UO!=null&&UO<400,anuric:UO!=null&&UO<100,ecg:has('ecg'),uremic:has('uremic'),pe:!!I.pe};}
+ return{I,v,cm,med,has,on,eg,egSrc,dial,G,ge,K,SBP,HB,HCO3,FER,TSAT,P,CA,PTH,AGE,UACR,UO,D25,CRR,A,alb,aAuto,hk,kLvl,acid,anemia,mbd,htn,over,dm2:has('t2d'),dm1:has('t1d'),hfr:has('hfr'),hfp:has('hfp'),preg:has('preg'),sick:has('sick'),hypot:has('hypot'),
+  g5nd:!dial&&G==='G5',oligo:UO!=null&&UO<400,anuric:UO!=null&&UO<100,ecg:has('ecg'),uremic:has('uremic'),pe:!!I.pe,onRAS:on('acei')||on('arb')};}
 const R=(status,why,extra)=>Object.assign({status,why},extra||{});
-function evalRAS(c){const onR=c.on('acei')||c.on('arb'),both=c.on('acei')&&c.on('arb');
- const ind=c.A==='A3'?'Albumin niệu A3 – KDIGO 2024 khuyến cáo ức chế RAS (1B)':c.alb&&(c.dm2||c.dm1)?'ĐTĐ + albumin niệu A2 (KDIGO 2024, 1B)':c.alb&&c.htn?'Tăng huyết áp + albumin niệu (KDIGO 2021)':c.hfr?'Suy tim EF giảm':c.A==='A2'?'Albumin niệu A2 không ĐTĐ – KDIGO 2024 gợi ý (2C)':c.htn?'Tăng huyết áp, albumin niệu A1: ACEi/ARB là một trong các lựa chọn đầu tay':null;
- if(both)return R('ci','Đang dùng ĐỒNG THỜI ACEi + ARB – tăng K, AKI, không thêm lợi ích: ngừng một thuốc.');
- if(c.preg)return onR||ind?R('ci','Có thai/dự định có thai – độc tính thai.'):null;
+function evalRAS(c){const onR=c.onRAS,both=c.on('acei')&&c.on('arb');
+ const ind=c.A==='A3'?'Albumin niệu A3 – KDIGO 2024 Rec 3.6.1 (1B)':c.alb&&(c.dm2||c.dm1)?'ĐTĐ + albumin niệu A2 – KDIGO 2024 Rec 3.6.2 (1B)':c.alb&&c.htn?'Tăng huyết áp + albumin niệu – KDIGO 2021':c.hfr?'Suy tim EF giảm (ESC)':c.A==='A2'?'Albumin niệu A2 không ĐTĐ – KDIGO 2024 Rec 3.6.3 (2C)':c.htn?'Tăng huyết áp, albumin niệu A1: ACEi/ARB là một lựa chọn đầu tay':null;
+ if(both)return R('ci','Đang dùng ĐỒNG THỜI ACEi + ARB – KDIGO 2024: tránh phối hợp (tăng K, AKI, không thêm lợi ích): ngừng một thuốc.');
+ if(c.preg)return onR||ind?R('ci','Có thai/dự định có thai – độc tính thai (tờ HDSD).'):null;
  if(c.dial){if(onR)return R('cont','Đang lọc máu: dùng cho HA/suy tim theo đơn vị lọc máu'+(c.dial==='PD'?'; lọc màng bụng – có thể giúp bảo tồn chức năng thận tồn dư (ISPD 2020)':'')+'. Theo dõi K.',{rv:true});
   return c.htn||c.hfr?R('consult','Lựa chọn thuốc hạ áp ở người lọc máu do đơn vị thận quyết định (cân nặng khô, K, chức năng thận tồn dư).'):null;}
+ if(c.uremic)return R('consult','Có triệu chứng ure huyết: ưu tiên đánh giá điều trị thay thế thận – '+(onR?'tiếp tục/ngừng ACEi/ARB do chuyên khoa thận quyết định.':'KHÔNG khởi trị mới.'));
  if(onR){if(c.K!=null&&c.K>=6.0)return R('hold','K '+f1(c.K)+' ≥ 6,0 mmol/L: tạm ngừng sau khi đã ngừng các thuốc làm tăng K khác (NICE NG203); dùng lại khi K được kiểm soát, kèm biện pháp hạ K.');
+  if(c.CRR!=null&&c.CRR>30)return R('hold','Creatinin tăng '+f1(c.CRR,0)+'% (> 30%) sau khởi trị/tăng liều – KDIGO 2024 PP 3.6.4: giảm liều hoặc tạm ngừng, tìm nguyên nhân (giảm thể tích, NSAID, hẹp động mạch thận).');
   if(c.sick)return R('hold','Ốm cấp/mất nước: tạm ngừng, dùng lại khi ăn uống được và thể tích ổn định.');
   if(c.hypot)return R('hold','Tụt HA có triệu chứng: giảm liều/tạm ngừng.');
-  if(c.kLvl==='mild'||c.kLvl==='high')return R('cont',(ind||'Đang dùng')+'. K '+f1(c.K)+': GIỮ thuốc, không tăng liều; xử trí tăng K bằng chế độ ăn, lợi tiểu, chất gắn K, điều chỉnh toan (KDIGO 2024).');
-  if(c.ge(30)===false)return R('cont',(ind||'Đang dùng')+'. eGFR < 30: TIẾP TỤC nếu dung nạp – không ngừng chỉ vì eGFR < 30 (KDIGO 2024; STOP-ACEi; CKM 2026).');
+  if(c.kLvl==='mild'||c.kLvl==='high')return R('cont',(ind||'Đang dùng')+'. K '+f1(c.K)+': GIỮ thuốc, không tăng liều; xử trí tăng K bằng chế độ ăn, lợi tiểu, chất gắn K, điều chỉnh toan (KDIGO 2024 PP 3.6.6).');
+  if(c.ge(30)===false)return R('cont',(ind||'Đang dùng')+'. eGFR < 30: TIẾP TỤC nếu dung nạp – không ngừng chỉ vì eGFR < 30 (KDIGO 2024 PP 3.6.5; STOP-ACEi; CKM 2026).');
+  if(c.K==null||c.SBP==null)return R('cont',(ind||'Đang dùng')+'. Chưa có '+[c.K==null?'K':'',c.SBP==null?'HA':''].filter(Boolean).join(', ')+' – chưa tăng liều khi chưa có kết quả.');
   return ind?R('prio',ind+'. Đang dùng: tiếp tục, tăng đến liều tối đa dung nạp nếu HA, K, creatinin cho phép.'):R('cont','Đang dùng – tiếp tục nếu có chỉ định tim mạch/HA.');}
  if(!ind)return null;
- if(c.K==null)return R('notyet',ind+'. Cần kết quả K máu trước khi khởi trị.');
+ const miss=[c.K==null?'K máu':'',c.SBP==null?'huyết áp':''].filter(Boolean);if(miss.length)return R('nodata',ind+'. CHƯA ĐỦ DỮ LIỆU để khởi trị: cần '+miss.join(' và ')+' (NICE NG203: đo K, eGFR, HA trước khởi trị).');
  if(c.K>5.0)return R('notyet',ind+'. NHƯNG K '+f1(c.K)+' > 5,0 mmol/L: không khởi trị thường quy (NICE NG203) – điều trị tăng K trước, khởi trị khi K ≤ 5,0.');
  if(c.g5nd)return R('consult',ind+'. eGFR < 15 chưa lọc máu: khởi trị MỚI chưa có bằng chứng thử nghiệm, nguy cơ tăng K và mất chức năng thận còn lại – chuyên khoa thận quyết định.');
  if(c.sick)return R('notyet','Đang ốm cấp/mất nước – khởi trị khi ổn định.');
- if(c.hypot)return R('notyet','Tụt HA có triệu chứng.');
- if(c.ge(15)===null)return R('notyet',ind+'. Cần eGFR cụ thể.');
+ if(c.hypot)return R('notyet','Tụt HA có triệu chứng – chưa khởi trị.');
+ if(c.ge(15)===null)return R('nodata',ind+'. Cần eGFR cụ thể.');
  const low=c.ge(30)===false;return R(c.A==='A1'&&!c.hfr?'comb':'prio',ind+'.'+(low?' eGFR 15–29: khởi liều thấp, K + creatinin sau 1–2 tuần.':''));}
 function evalSGLT2(c){const onS=c.on('sglt2'),u200=c.A==='A3'||(c.UACR!=null&&c.UACR>=200);
- const ind=c.dm2?'ĐTĐ type 2 + CKD (KDIGO 2024 1A; ADA 2026)':u200?'Albumin niệu ≥ 200 mg/g (KDIGO 2024, 1A)':(c.hfr||c.hfp)?'Suy tim – mọi mức albumin niệu (KDIGO 2024, 1A)':(c.ge(20)!==false&&c.ge(45)===false)?'eGFR 20–45 dù albumin niệu < 200 mg/g (KDIGO 2024 gợi ý, 2B)':null;
+ const ind=c.dm2?'ĐTĐ type 2 + CKD – KDIGO 2024 Rec 3.7.1 (1A); ADA 2026':u200?'Albumin niệu ≥ 200 mg/g – KDIGO 2024 Rec 3.7.1 (1A)':(c.hfr||c.hfp)?'Suy tim, mọi mức albumin niệu – KDIGO 2024 Rec 3.7.1 (1A)':(c.ge(20)!==false&&c.ge(45)===false&&c.A&&c.A!=='NA')?'eGFR 20–45 với albumin niệu < 200 mg/g – KDIGO 2024 Rec 3.7.2 (2B)':null;
  if(c.preg)return onS?R('ci','Có thai – ngừng.'):null;
  if(c.dm1&&!c.dm2)return R('consult','ĐTĐ type 1: nguy cơ nhiễm toan ceton – không khuyến cáo thường quy.');
- if(c.dial)return onS?R('hold','Đã bắt đầu lọc máu: ngừng SGLT2i (KDIGO 2024; tờ HDSD).'):null;
- if(onS){if(c.sick)return R('hold','Ốm cấp/mất nước/nhịn ăn: tạm ngừng ("ngày ốm"), dùng lại khi ổn định.');
+ if(c.dial)return onS?R('hold','Đã bắt đầu lọc máu: ngừng SGLT2i (KDIGO 2024 PP 3.7.x; tờ HDSD).'):null;
+ if(onS){if(c.sick)return R('hold','Ốm cấp/mất nước/nhịn ăn: tạm ngừng ("ngày ốm"), dùng lại khi ăn uống bình thường.');
   return R(c.ge(20)===false?'cont':'prio',(ind||'Đang dùng')+(c.ge(20)===false?'. eGFR < 20: TIẾP TỤC nếu dung nạp đến khi lọc máu (ngưỡng tiếp tục khác ngưỡng khởi trị – KDIGO 2024).':'. Tiếp tục.'));}
  if(!ind)return null;
  if(c.sick)return R('notyet','Đang ốm cấp/mất nước – khởi trị khi ổn định.');
- const e20=c.ge(20);if(e20===false)return R('notyet',ind+'. eGFR < 20: KHÔNG khởi trị.');if(e20===null)return R('notyet',ind+'. Cần eGFR cụ thể (ngưỡng khởi trị 20).');
+ const e20=c.ge(20);if(e20===false)return R('notyet',ind+'. eGFR < 20: KHÔNG khởi trị.');if(e20===null)return R('nodata',ind+'. Cần eGFR cụ thể (ngưỡng khởi trị 20).');
  return R(ind.includes('2B')?'comb':'prio',ind+'.',{agent:c.ge(25)===true?'both':'empa'});}
 function evalFiner(c){const onF=c.on('finer');
  if(!c.dm2){if(onF)return R('consult','Không ĐTĐ type 2: chỉ định thận chưa có bằng chứng – xem lại chỉ định (suy tim LVEF ≥ 40% là chỉ định tim mạch).');return c.hfp&&!c.on('smra')&&!c.dial?R('consult','Suy tim LVEF ≥ 40%: finerenone có chỉ định tim mạch (FINEARTS-HF) – quyết định cùng chuyên khoa tim mạch.'):null;}
  if(c.preg)return R('ci','Có thai.');
  if(c.on('smra'))return R('ci','Đang dùng spironolacton/eplerenon – không phối hợp hai thuốc kháng thụ thể mineralocorticoid.');
+ if(c.on('cyp3a4'))return R('ci','Đang dùng thuốc ức chế CYP3A4 mạnh – chống chỉ định (tờ HDSD).');
  if(c.dial)return onF?R('hold','Đang lọc máu – ngừng.'):null;
- if(onF){if(c.K!=null&&c.K>5.5)return R('hold','K '+f1(c.K)+' > 5,5: tạm ngừng; dùng lại 10 mg khi K ≤ 5,0 (tờ HDSD).');if(c.ge(15)===false)return R('hold','eGFR < 15: ngừng khi tiến tới suy thận giai đoạn cuối (tờ HDSD EMA).',{rv:true});return R('cont','ĐTĐ type 2 + albumin niệu: tiếp tục; chỉnh liều theo K mỗi lần kiểm tra.');}
- if(!c.alb)return null;
- const miss=[];if(c.ge(25)===false)miss.push('eGFR < 25');else if(c.ge(25)===null)miss.push('cần eGFR cụ thể (ngưỡng 25)');
- if(c.K==null)miss.push('chưa có K máu');else if(c.K>5.0)miss.push('K '+f1(c.K)+' > 5,0');
- if(!(c.on('acei')||c.on('arb')))miss.push('chưa dùng ACEi/ARB liều tối đa dung nạp');
- if(miss.length)return R('notyet','Chưa đủ điều kiện: '+miss.join('; ')+'. Điều kiện (KDIGO 2024 2A; tờ HDSD): ĐTĐ type 2, eGFR ≥ 25, K ≤ 5,0, UACR ≥ 30 mg/g dù đã dùng ACEi/ARB liều tối đa dung nạp.');
- return R('comb','ĐTĐ type 2 + UACR ≥ 30 + eGFR ≥ 25 + K ≤ 5,0 + đang dùng ACEi/ARB (KDIGO 2024 2A; FIDELIO/FIGARO). Phối hợp được với SGLT2i.'+(c.K>4.8?' K 4,8–5,0: kiểm tra K sớm hơn trong 4 tuần đầu (tờ HDSD).':''));}
+ if(onF){if(c.K!=null&&c.K>5.5)return R('hold','K '+f1(c.K)+' > 5,5: tạm ngừng; dùng lại 10 mg khi K ≤ 5,0 (tờ HDSD).');if(c.ge(15)===false)return R('hold','eGFR < 15: ngừng khi tiến tới suy thận giai đoạn cuối (tờ HDSD EMA).',{rv:true});if(c.K==null)return R('cont','Đang dùng – cần K để chỉnh liều.');return R('cont','ĐTĐ type 2 + albumin niệu: tiếp tục; chỉnh liều theo K (K ≤ 4,8 → 20 mg; 4,8–5,5 giữ liều).');}
+ if(!c.alb)return c.A==='NA'||!c.A?R('nodata','Cần UACR (chỉ định khi ≥ 30 mg/g).'):null;
+ const nd=[],ny=[];if(c.ge(25)===null)nd.push('eGFR cụ thể (ngưỡng 25)');else if(c.ge(25)===false)ny.push('eGFR < 25');
+ if(c.K==null)nd.push('K máu');else if(c.K>5.0)ny.push('K '+f1(c.K)+' > 5,0');
+ if(!c.onRAS)ny.push('chưa dùng ACEi/ARB');else if(!c.on('rasmax'))ny.push('ACEi/ARB chưa đạt liều tối đa dung nạp (đánh dấu khi đã tối ưu)');
+ const cond=' Điều kiện (KDIGO 2024 Rec 3.8.1, 2A; tờ HDSD): ĐTĐ type 2, eGFR ≥ 25, K ≤ 5,0, UACR ≥ 30 mg/g dù đã dùng ACEi/ARB liều tối đa dung nạp.';
+ if(ny.length)return R('notyet','Chưa đủ điều kiện: '+ny.join('; ')+(nd.length?'; thiếu '+nd.join(', '):'')+'.'+cond);if(nd.length)return R('nodata','CHƯA ĐỦ DỮ LIỆU: cần '+nd.join(', ')+'.'+cond);
+ return R('comb','ĐTĐ type 2 + UACR ≥ 30 + eGFR ≥ 25 + K ≤ 5,0 + ACEi/ARB liều tối đa dung nạp (KDIGO 2024 Rec 3.8.1; FIDELIO/FIGARO). Phối hợp được với SGLT2i.'+(c.K>4.8?' K 4,8–5,0: tờ HDSD cho phép khởi trị kèm kiểm tra K sớm hơn trong 4 tuần đầu.':''));}
 function evalSMRA(c){const onM=c.on('smra');
  if(c.dial)return onM?R('consult','Đang lọc máu: nguy cơ tăng K – đơn vị thận/tim mạch quyết định.'):null;
- if(onM){if(c.K!=null&&c.K>6.0)return R('hold','K > 6,0 – ngừng (ESC).');if(c.K!=null&&c.K>5.5)return R('cont','K > 5,5: giảm ½ liều, kiểm tra lại K (ESC).');if(c.ge(30)===false)return R('consult','eGFR < 30: nguy cơ tăng K cao – hội chẩn tim mạch/thận về tiếp tục.');return R('cont','Suy tim/THA kháng trị: tiếp tục, theo dõi K.');}
+ if(onM){if(c.K!=null&&c.K>6.0)return R('hold','K > 6,0 – ngừng (ESC).');if(c.K!=null&&c.K>5.5)return R('reduce','K > 5,5: giảm ½ liều, kiểm tra lại K (ESC).');if(c.ge(30)===false)return R('consult','eGFR < 30: nguy cơ tăng K cao – hội chẩn tim mạch/thận về tiếp tục.');return R('cont','Suy tim/THA kháng trị: tiếp tục, theo dõi K.');}
  if(!c.hfr)return null;
- if(c.K==null)return R('notyet','Suy tim EF giảm: cần K máu trước khởi trị.');if(c.K>5.0)return R('notyet','Suy tim EF giảm nhưng K > 5,0 (ESC: không khởi trị).');if(c.ge(30)!==true)return R('notyet','Suy tim EF giảm nhưng eGFR < 30 hoặc chưa rõ (ESC: không khởi trị khi eGFR < 30).');
+ if(c.K==null)return R('nodata','Suy tim EF giảm: cần K máu trước khởi trị.');if(c.K>5.0)return R('notyet','Suy tim EF giảm nhưng K > 5,0 (ESC: không khởi trị).');if(c.ge(30)===null)return R('nodata','Cần eGFR cụ thể (ESC: không khởi trị khi eGFR < 30).');if(c.ge(30)===false)return R('notyet','Suy tim EF giảm nhưng eGFR < 30 (ESC; tờ HDSD).');
  return R('comb','Suy tim EF giảm, eGFR ≥ 30, K ≤ 5,0 (ESC 2021/2023).');}
 function evalGLP1(c){if(!c.dm2)return null;const onG=c.on('glp1');if(c.preg)return R('ci','Có thai.');
  if(onG)return R('cont','ĐTĐ type 2 + CKD: tiếp tục (giảm biến cố thận, tim mạch – FLOW).');
- return R('comb','ĐTĐ type 2 + CKD: thêm khi chưa đạt đích đường huyết dù metformin + SGLT2i, không dùng được các thuốc này, hoặc còn albumin niệu (KDIGO 2022; ADA 2026; FLOW).'+(c.dial||c.g5nd?' eGFR < 15/lọc máu: dữ liệu hạn chế.':''));}
+ return R('comb','ĐTĐ type 2 + CKD: thêm khi chưa đạt đích đường huyết dù metformin + SGLT2i, không dùng được các thuốc này, hoặc còn albumin niệu (KDIGO 2022 Rec 4.2.1; ADA 2026; FLOW).'+(c.dial||c.g5nd?' eGFR < 15/lọc máu: dữ liệu hạn chế.':''));}
 function evalMetf(c){if(!c.dm2)return null;const onM=c.on('metf');
- if(c.dial||c.ge(30)===false)return onM?R('ci','eGFR < 30/lọc máu: chống chỉ định – NGỪNG (nguy cơ nhiễm toan lactic).'):R('ci','eGFR < 30/lọc máu: chống chỉ định.');
+ if(c.dial||c.ge(30)===false)return R('ci','eGFR < 30/lọc máu: chống chỉ định (tờ HDSD; KDIGO 2022)'+(onM?' – NGỪNG.':'.'));
  if(c.sick)return onM?R('hold','Ốm cấp/mất nước: tạm ngừng.'):null;
- const e45=c.ge(45);if(e45===null&&!onM)return R('notyet','Cần eGFR cụ thể (ngưỡng 45 để khởi trị).');
- if(e45===false)return onM?R('cont','eGFR 30–44: tiếp tục với ½ liều, tối đa 1000 mg/ngày (KDIGO 2022).'):R('notyet','eGFR 30–44: không khởi trị mới (tờ HDSD; ADA).');
- return R(onM?'cont':'prio','ĐTĐ type 2, eGFR ≥ 45: thuốc nền (KDIGO 2022, 1B).');}
+ const e45=c.ge(45);if(e45===null)return R('nodata','Cần eGFR cụ thể (ngưỡng 30 và 45).');
+ if(e45===false)return onM?R('reduce','eGFR 30–44: giảm ½ liều, tối đa 1000 mg/ngày (KDIGO 2022 Fig. 9).'):R('notyet','eGFR 30–44: không khởi trị mới (tờ HDSD; ADA).');
+ return R(onM?'cont':'prio','ĐTĐ type 2, eGFR ≥ 45: thuốc nền (KDIGO 2022 Rec 4.1.1, 1B).');}
+function evalDPP4(c){if(!c.dm2||!c.on('dpp4'))return null;if(c.on('glp1'))return R('hold','Không phối hợp DPP-4i với GLP-1 RA (cùng cơ chế incretin, không thêm lợi ích – ADA 2026).');
+ if(c.dial||c.ge(30)===false)return R('reduce','eGFR < 30/lọc máu: linagliptin 5 mg không chỉnh liều; sitagliptin 25 mg/ngày; vildagliptin 50 mg/ngày (tờ HDSD).');
+ if(c.ge(45)===false)return R('reduce','eGFR 30–44: sitagliptin 50 mg/ngày; vildagliptin 50 mg/ngày; linagliptin không chỉnh liều (tờ HDSD).');
+ if(c.ge(45)===null)return R('nodata','Cần eGFR cụ thể để chỉnh liều.');return R('cont','eGFR ≥ 45: liều thường (vildagliptin 50 mg/ngày khi eGFR < 50).');}
+function evalSU(c){if(!c.on('su'))return null;if(c.dial||c.ge(30)===false)return R('ci','eGFR < 30/lọc máu: gliclazid chống chỉ định khi suy thận nặng (tờ HDSD) – chuyển insulin/thuốc khác; tránh glibenclamid ở mọi mức CKD.');
+ if(c.has('hypo'))return R('reduce','Hạ đường huyết gần đây: giảm liều hoặc ngừng (ưu tiên thuốc ít gây hạ đường huyết).');
+ return R('cont','eGFR ≥ 30: gliclazid dùng liều thường với theo dõi đường huyết (tờ HDSD); tránh glibenclamid.');}
+function evalIns(c){if(!c.on('ins'))return null;if(c.has('hypo')||c.dial||c.ge(30)===false)return R('reduce','Insulin thải chậm khi eGFR giảm – giảm liều theo đường huyết'+(c.has('hypo')?' (đã có hạ đường huyết)':'')+'; mục tiêu HbA1c cá thể hóa (KDIGO 2022).');return R('cont','Tiếp tục; chỉnh liều theo đường huyết.');}
 function evalCCB(c){if(!c.htn&&!c.on('ccb'))return null;const notAt=c.SBP==null||c.SBP>=120;
- if(c.on('ccb'))return R('cont','Đang dùng – '+(notAt?'tăng đến 10 mg nếu chưa đạt đích HA':'đã đạt đích HA'));
- if(!notAt)return null;return R('comb','Thêm khi chưa đạt đích HA với ACEi/ARB, hoặc chọn đầu tay khi không dùng được ACEi/ARB.');}
+ if(c.on('ccb'))return R('cont','Đang dùng – '+(c.SBP==null?'cần HA để chỉnh liều':notAt?'tăng đến 10 mg nếu chưa đạt đích HA':'đã đạt đích HA'));
+ if(c.SBP==null)return R('nodata','Cần HA để quyết định thêm thuốc hạ áp.');if(!notAt)return null;
+ return R('comb','HA chưa đạt đích: thêm sau ACEi/ARB, hoặc chọn đầu tay khi không dùng được ACEi/ARB (KDIGO 2021).');}
 function evalBB(c){if(c.on('bb'))return R('cont','Đang dùng – tiếp tục (suy tim EF giảm/bệnh mạch vành/kiểm soát nhịp).');
  return c.hfr?R('comb','Suy tim EF giảm: chẹn beta là thuốc nền (ESC) – bisoprolol, metoprolol succinat hoặc carvedilol; dùng được ở CKD.'):null;}
 function evalLoop(c){const onL=c.on('loop');
  if(c.dial&&c.anuric)return onL?R('noind','Vô niệu – lợi tiểu không còn tác dụng; kiểm soát dịch bằng lọc máu.'):null;
- if(c.over)return R(c.pe?'er':'prio','Phù/quá tải dịch'+(c.dial?' – còn nước tiểu tồn dư: lợi tiểu quai giúp duy trì bài niệu':'')+(c.ge(30)===false?'; eGFR < 30 cần liều cao hơn':'')+'.');
+ if(c.over)return R(c.pe?'er':'prio','Phù/quá tải dịch'+(c.dial?' – còn nước tiểu tồn dư: lợi tiểu quai giúp duy trì bài niệu':'')+(c.ge(30)===false?'; eGFR < 30 cần liều cao hơn':'')+' (KDIGO 2024).');
  if(c.htn&&c.ge(30)===false&&!c.dial)return R(onL?'cont':'comb','THA với eGFR < 30: lợi tiểu quai hiệu quả hơn thiazide.');
  return onL?R('cont','Đang dùng – đánh giá lại chỉ định, tránh giảm thể tích.'):null;}
 function evalThz(c){const onT=c.on('thz');if(c.dial)return onT?R('noind','Lọc máu: thiazide không còn hiệu quả.'):null;
- if(c.htn&&c.ge(30)===true&&!c.over&&(c.SBP==null||c.SBP>=120))return R(onT?'cont':'comb','THA chưa đạt đích, eGFR ≥ 30: bậc 3 sau ACEi/ARB + chẹn kênh calci.');
- if(c.htn&&c.ge(30)===false)return onT?R('cont','eGFR < 30: indapamid/HCTZ kém hiệu quả – cân nhắc lợi tiểu quai hoặc chlorthalidon (CLICK).'):null;
+ if(c.ge(30)===false)return onT?R('hold','eGFR < 30: indapamid chống chỉ định khi CrCl < 30 (tờ HDSD), HCTZ kém hiệu quả – chuyển lợi tiểu quai; chlorthalidon có bằng chứng ở G4 (CLICK) nếu đang dùng.'):null;
+ if(c.htn&&c.ge(30)===true&&!c.over&&c.SBP!=null&&c.SBP>=120)return R(onT?'cont':'comb','HA chưa đạt đích, eGFR ≥ 30: bậc 3 sau ACEi/ARB + chẹn kênh calci (KDIGO 2021).');
  return onT?R('cont','Đang dùng.'):null;}
 function evalStatin(c){const onS=c.on('statin');if(c.preg)return onS?R('ci','Có thai – ngừng.'):null;
- if(c.dial)return onS?R('cont','Lọc máu: tiếp tục nếu đang dùng (KDIGO 2013, 2C).'):R('noind','Lọc máu: KHÔNG khởi trị statin mới (KDIGO 2013, 2A).');
- if(onS)return R('cont','Tiếp tục.');const ok50=c.AGE!=null&&c.AGE>=50,ind=ok50||c.dm2||c.dm1||c.has('ascvd');
- if(!ind)return c.AGE==null?R('notyet','Nhập tuổi để xét chỉ định (≥ 50 tuổi: mọi CKD chưa lọc máu).'):R('noind','18–49 tuổi không ĐTĐ, không bệnh mạch vành/đột quỵ: statin khi nguy cơ tim mạch 10 năm > 10% (KDIGO 2013).');
- return R('prio',ok50?'Tuổi ≥ 50 + CKD'+(c.ge(60)===false?' eGFR < 60: statin hoặc statin/ezetimib (KDIGO 2013, 1A)':' (KDIGO 2013, 1B)'):'Có ĐTĐ/bệnh mạch vành/đột quỵ (KDIGO 2013).');}
+ if(c.dial)return onS?R('cont','Lọc máu: tiếp tục nếu đang dùng (KDIGO 2013 Rec 2.3.2).'):R('noind','Lọc máu: KHÔNG khởi trị statin mới (KDIGO 2013 Rec 2.3.1, 2A).');
+ if(onS)return R('cont','Tiếp tục.'+(c.ge(30)===false?' eGFR < 30: rosuvastatin chống chỉ định theo tờ HDSD châu Âu – nếu đang dùng rosuvastatin đổi sang atorvastatin.':''));const ok50=c.AGE!=null&&c.AGE>=50,ind=ok50||c.dm2||c.dm1||c.has('ascvd');
+ if(!ind)return c.AGE==null?R('nodata','Cần tuổi (≥ 50 tuổi: chỉ định cho mọi CKD chưa lọc máu – KDIGO 2013).'):R('noind','18–49 tuổi không ĐTĐ, không bệnh mạch vành/đột quỵ: statin khi nguy cơ tim mạch 10 năm > 10% (KDIGO 2013 Rec 2.2).');
+ return R('prio',ok50?'Tuổi ≥ 50 + CKD'+(c.ge(60)===false?' eGFR < 60: statin hoặc statin/ezetimib – KDIGO 2013 Rec 2.1.1 (1A)':' – KDIGO 2013 Rec 2.1.2 (1B)'):'Có ĐTĐ/bệnh mạch vành/đột quỵ – KDIGO 2013 Rec 2.2.');}
 function evalASA(c){if(!c.has('ascvd'))return null;return R(c.on('asa')?'cont':'comb','Bệnh tim mạch xơ vữa: phòng ngừa thứ phát nếu nguy cơ chảy máu chấp nhận được (KDIGO 2024).');}
-function evalBinder(c){if(!c.hk)return null;if(c.K==null)return R('notyet','Cần K máu để quyết định.');
- if(c.kLvl==='severe'||c.kLvl==='mod')return R('er','K '+f1(c.K)+' mmol/L: chất gắn K là một phần xử trí cấp (UKKA).');
- if(c.kLvl==='mild')return R('prio','K 5,5–5,9: chất gắn K để hạ K và duy trì ức chế RAS/MRA (KDIGO 2024; UKKA).');
+function evalBinder(c){if(!c.hk)return null;if(c.K==null)return R('nodata','Cần K máu để quyết định.');
+ if(c.kLvl==='severe'||c.kLvl==='mod')return R('er','K '+f1(c.K)+' mmol/L: UKKA 2023 – SZC 10 g × 3 lần/ngày tối đa 72 giờ cho tăng K vừa–nặng.');
+ if(c.kLvl==='mild')return R('prio','K 5,5–5,9 (nhẹ): không cần xử trí cấp; chất gắn K để hạ K và duy trì ức chế RAS/MRA (KDIGO 2024 PP 3.6.6; UKKA).');
  return R('comb','K 5,1–5,4: ưu tiên chế độ ăn, rà soát thuốc, lợi tiểu, điều chỉnh toan; chất gắn K khi K tiếp tục tăng hoặc để duy trì ức chế RAS.');}
-function evalBicarb(c){if(!c.acid)return null;if(c.HCO3==null)return R('notyet','Cần HCO3 (khí máu hoặc CO2 toàn phần).');
+function evalBicarb(c){if(!c.acid)return null;if(c.HCO3==null)return R('nodata','Cần HCO3 (khí máu hoặc CO2 toàn phần).');
  if(c.dial)return R('noind','Lọc máu: điều chỉnh toan bằng nồng độ bicarbonat dịch lọc.');
- if(c.HCO3<18)return R(c.on('bicarb')?'cont':'prio','HCO3 '+f1(c.HCO3)+' < 18 mmol/L – KDIGO 2024: cân nhắc điều trị thuốc ± chế độ ăn.'+(c.over||c.htn?' Theo dõi phù, HA (tải natri).':''));
+ if(c.HCO3<18)return R(c.on('bicarb')?'cont':'prio','HCO3 '+f1(c.HCO3)+' < 18 mmol/L – KDIGO 2024 PP 3.10.x: cân nhắc điều trị thuốc ± chế độ ăn, không để HCO3 vượt giới hạn trên.'+(c.over||c.htn?' Theo dõi phù, HA (tải natri).':''));
  return R('noind','HCO3 '+f1(c.HCO3)+' (18–21): ưu tiên chế độ ăn nhiều rau quả, giảm đạm động vật; theo dõi.');}
-function evalIron(c){if(!c.anemia)return null;if(c.FER==null||c.TSAT==null)return R('notyet','Cần ferritin và TSAT trước khi quyết định (chưa có ≠ bình thường).');
+/* thiếu máu – KDIGO 2026: ngưỡng sắt khác nhau giữa chưa lọc máu/lọc màng bụng và chạy thận nhân tạo */
+function evalIron(c){if(!c.anemia)return null;if(c.FER==null||c.TSAT==null)return R('nodata','CHƯA ĐỦ DỮ LIỆU: cần ferritin và TSAT (chưa có ≠ bình thường).');
  if(c.FER>700||c.TSAT>=40)return R(c.on('iron')?'hold':'noind','Ferritin > 700 hoặc TSAT ≥ 40% – ngừng/không bổ sung sắt (KDIGO 2026).');
- const need=c.dial?(c.FER<=500&&c.TSAT<=30):(c.FER<45||(c.FER<100&&c.TSAT<40)||(c.FER>=100&&c.FER<=300&&c.TSAT<25));
- if(!need)return R('noind','Ferritin '+f1(c.FER,0)+', TSAT '+f1(c.TSAT,0)+'%: chưa đạt ngưỡng bổ sung sắt (KDIGO 2026).');
+ const hd=c.dial==='HD',need=hd?(c.FER<=500&&c.TSAT<=30):(c.FER<45||(c.FER<100&&c.TSAT<40)||(c.FER>=100&&c.FER<=300&&c.TSAT<25));
+ if(!need)return R('noind','Ferritin '+f1(c.FER,0)+', TSAT '+f1(c.TSAT,0)+'%: chưa đạt ngưỡng bổ sung sắt ('+(hd?'chạy thận: ferritin ≤ 500 và TSAT ≤ 30%':'chưa lọc máu/lọc màng bụng: ferritin < 100 và TSAT < 40%, hoặc ferritin 100–300 và TSAT < 25%')+' – KDIGO 2026).');
  if(c.has('infx'))return R('hold','Đang nhiễm khuẩn hoạt động – tạm hoãn sắt (KDIGO 2026).');
- return R('prio',(c.dial?'Lọc máu: ferritin ≤ 500 và TSAT ≤ 30% – ưu tiên sắt TM':c.FER<45?'Thiếu sắt nặng (ferritin < 45) – bổ sung sắt và tìm nguồn chảy máu':'Đạt ngưỡng bổ sung sắt (KDIGO 2026)')+'.');}
-function evalESA(c){if(!c.anemia)return null;if(c.on('esa'))return R('cont','Đang dùng: chỉnh liều để tránh truyền máu; không duy trì Hb ≥ 11,5 g/dL; Hb mỗi 2–4 tuần.');
- if(c.HB==null)return R('notyet','Cần Hb.');if(c.HB>=10)return R('noind','Hb '+f1(c.HB)+' ≥ 10 g/dL – KDIGO 2026: cân nhắc ESA thường ở Hb ≈ 8,5–10 có triệu chứng.');
- if(c.FER==null||c.TSAT==null)return R('notyet','Chưa đánh giá sắt (ferritin, TSAT).');
- const ir=evalIron(c);if(ir&&(ir.status==='prio'||ir.status==='hold'))return R('notyet','Còn thiếu sắt – bổ sung sắt trước, đánh giá lại Hb.');
- if(!c.has('excl'))return R('notyet','Chưa loại trừ nguyên nhân thiếu máu khác (chảy máu, B12/folat, tan máu, bệnh tủy…). Không chỉ định ESA chỉ dựa vào Hb.');
- if(c.has('cancer'))return R('consult','Ung thư đang hoạt động/tiền sử đột quỵ: cân nhắc kỹ lợi ích – nguy cơ (hội chẩn).');
- return R('prio','Hb '+f1(c.HB)+' g/dL, đủ sắt, đã loại trừ nguyên nhân khác – cân nhắc theo triệu chứng (KDIGO 2026).');}
-function evalPbind(c){if(!c.mbd)return null;if(c.P==null)return R('notyet','Cần phosphat máu.');if(c.P<=1.45)return R('noind','Phosphat '+f1(c.P,2)+' mmol/L – chưa cần thuốc gắn phosphat.');
- return R('prio','Phosphat '+f1(c.P,2)+' mmol/L tăng: hạ về gần bình thường + giảm phosphat ăn vào (KDIGO 2017).',{caHi:c.CA!=null&&c.CA>2.6,caUnk:c.CA==null});}
-function evalCalcitriol(c){if(!c.mbd)return null;if(c.on('vitd'))return R('cont','Đang dùng – theo dõi Ca, P, PTH.');
- if(c.dial)return R('consult','Lọc máu: calcitriol/thuốc giống calci theo đích PTH 2–9 lần giới hạn trên – đơn vị thận.');
- if(c.PTH==null)return R('notyet','Cần PTH.');return R('consult','Chưa lọc máu: KHÔNG dùng calcitriol thường quy; chỉ G4–G5 cường cận giáp nặng, tiến triển (KDIGO 2017) – hội chẩn thận.');}
-function evalChole(c){if(!c.mbd||c.D25==null)return null;return c.D25<20?R('comb','25(OH)D '+f1(c.D25,0)+' ng/mL thấp: bổ sung như dân số chung (KDIGO 2017).'):null;}
+ return R('prio',(hd?'Chạy thận nhân tạo: ferritin ≤ 500 và TSAT ≤ 30% – KDIGO 2026 Rec 2.1: bắt đầu sắt, ưu tiên TM; kiểm tra Hb, ferritin, TSAT mỗi tháng':c.FER<45?'Thiếu sắt nặng (ferritin < 45) – bổ sung sắt và tìm nguồn chảy máu (KDIGO 2026)':(c.dial==='PD'?'Lọc màng bụng':'Chưa lọc máu')+': đạt ngưỡng bổ sung sắt – sắt uống hoặc TM theo lựa chọn người bệnh; kiểm tra chỉ số sắt mỗi 3 tháng (KDIGO 2026)')+'.',{hd});}
+function evalESA(c){if(!c.anemia)return null;
+ if(c.has('thromb'))return R(c.on('esa')?'hold':'ci','Đột quỵ/huyết khối đang diễn ra hoặc gần đây – tạm ngừng/không dùng ESA (KDIGO 2026).');
+ if(c.has('uhtn'))return R(c.on('esa')?'hold':'ci','Tăng huyết áp không kiểm soát – chống chỉ định epoetin (tờ HDSD); kiểm soát HA trước.');
+ if(c.on('esa'))return R('cont','Đang dùng: liều thấp nhất tránh truyền máu; KHÔNG dùng để duy trì Hb ≥ 11,5 g/dL; Hb mỗi 2–4 tuần khi chỉnh liều (KDIGO 2026).');
+ if(c.HB==null)return R('nodata','Cần Hb.');const thr=10;if(c.HB>thr)return R('noind','Hb '+f1(c.HB)+' > 10 g/dL – KDIGO 2026: cân nhắc ESA '+(c.dial==='HD'?'khi Hb ≤ 9–10 (chạy thận)':'theo triệu chứng, thường ở Hb ≤ 8,5–10')+'.');
+ if(c.FER==null||c.TSAT==null)return R('nodata','Chưa đánh giá sắt (ferritin, TSAT).');
+ const ir=evalIron(c);if(ir&&(ir.status==='prio'||ir.status==='hold'))return R('notyet','Còn thiếu sắt – bổ sung sắt trước, đánh giá lại Hb (KDIGO 2026).');
+ if(!c.has('excl'))return R('notyet','Chưa loại trừ nguyên nhân thiếu máu khác (chảy máu, B12/folat, tan máu, bệnh tủy, cường cận giáp…). Không chỉ định ESA chỉ dựa vào Hb.');
+ if(c.has('cancer'))return R('consult','Ung thư đang hoạt động: cân nhắc kỹ lợi ích – nguy cơ (KDIGO 2026) – hội chẩn.');
+ if(c.SBP==null)return R('nodata','Cần HA trước khởi trị ESA (chống chỉ định khi THA không kiểm soát).');
+ return R('prio','Hb '+f1(c.HB)+' g/dL, đủ sắt, đã loại trừ nguyên nhân khác – cân nhắc lợi ích/nguy cơ theo triệu chứng (KDIGO 2026 Rec 3.x).');}
+/* CKD-MBD – KDIGO 2017: quyết định dựa trên chuỗi P, Ca, PTH cùng nhau (Rec 4.1.1), hạ P khi tăng kéo dài/tiến triển (Rec 4.1.5) */
+function evalPbind(c){if(!c.mbd)return null;if(c.P==null)return R('nodata','Cần phosphat máu.');if(c.P<=1.45)return R('noind','Phosphat '+f1(c.P,2)+' mmol/L – chưa cần thuốc gắn phosphat.');
+ if(!c.has('ppers'))return R('notyet','Phosphat '+f1(c.P,2)+' mmol/L – mới 1 lần đo: giảm phosphat ăn vào, lặp lại; dùng thuốc gắn khi tăng KÉO DÀI/TIẾN TRIỂN (KDIGO 2017 Rec 4.1.1, 4.1.5).');
+ return R('prio','Phosphat tăng kéo dài/tiến triển: hạ về gần bình thường + giảm phosphat ăn vào (KDIGO 2017 Rec 4.1.5, 4.1.8).',{caHi:c.CA!=null&&c.CA>2.6,caUnk:c.CA==null});}
+function evalCalcitriol(c){if(!c.mbd)return null;if(c.CA!=null&&c.CA>2.6)return R(c.on('vitd')?'hold':'ci','Calci máu tăng – không dùng calcitriol (KDIGO 2017 Rec 4.1.3).');
+ if(c.on('vitd'))return R('cont','Đang dùng – theo dõi Ca, P, PTH.');
+ if(c.dial)return R('consult','Lọc máu: calcitriol/thuốc giống calci theo đích PTH ≈ 2–9 lần giới hạn trên (KDIGO 2017 Rec 4.2.3–4.2.4) – đơn vị thận.');
+ if(c.PTH==null)return R('nodata','Cần PTH.');
+ if(!c.has('pthup'))return R('noind','Chưa có PTH tăng tiến triển: đánh giá yếu tố điều chỉnh được (tăng P, hạ Ca, ăn nhiều phosphat, thiếu vitamin D) – KDIGO 2017 Rec 4.2.1.');
+ return R('consult','PTH tăng tiến triển: KHÔNG dùng calcitriol thường quy; chỉ G4–G5 cường cận giáp nặng, tiến triển (KDIGO 2017 Rec 4.2.2) – hội chẩn thận.');}
+function evalChole(c){if(!c.mbd||c.D25==null)return null;return c.D25<20?R('comb','25(OH)D '+f1(c.D25,0)+' ng/mL thấp: bổ sung như dân số chung (KDIGO 2017 Rec 3.1.3).'):null;}
 function evalAllo(c){if(c.on('allo'))return R('cont','Đang dùng: chỉnh liều theo acid uric và chức năng thận.');
- if(c.has('gout'))return R('prio','Gút có triệu chứng (cơn tái phát, hạt tophi): hạ acid uric bằng ức chế xanthin oxidase (KDIGO 2024; ACR 2020).');
+ if(c.has('gout'))return R('prio','Gút có triệu chứng (cơn tái phát, hạt tophi): hạ acid uric bằng ức chế xanthin oxidase (KDIGO 2024 Rec 3.12.x; ACR 2020).');
  if(c.has('hua'))return R('noind','Tăng acid uric KHÔNG triệu chứng: không điều trị hạ acid uric để làm chậm CKD (KDIGO 2024, 2D).');return null;}
-function evalNSAID(c){return c.on('nsaid')?R('hold','NSAID làm giảm eGFR, tăng K, giữ muối – ngừng/tránh dùng kéo dài (KDIGO 2024).'):null;}
+function evalNSAID(c){if(!c.on('nsaid'))return null;const tw=c.onRAS&&(c.on('loop')||c.on('thz'));return R('hold','NSAID làm giảm eGFR, tăng K, giữ muối – ngừng/tránh dùng kéo dài (KDIGO 2024).'+(tw?' Đang phối hợp ACEi/ARB + lợi tiểu ("triple whammy") – nguy cơ AKI cao.':''));}
 function evalKsup(c){return c.on('ksup')&&c.hk?R('hold','Đang bổ sung kali/muối thay thế chứa kali khi K tăng – ngừng.'):null;}
-
+/* lớp an toàn cuối: kiểm tra chống chỉ định theo thuốc cụ thể trước khi hiển thị thẻ */
+const GUARD={rosu:c=>c.ge(30)===false?'Rosuvastatin chống chỉ định khi CrCl < 30 (tờ HDSD châu Âu).':null,indap:c=>c.ge(30)===false?'Indapamid chống chỉ định khi CrCl < 30 (tờ HDSD).':null,
+ caco3:c=>c.CA!=null&&c.CA>2.6?'Calci máu tăng.':null,spiro:c=>c.on('finer')?'Không phối hợp với finerenone.':null,finer:c=>c.on('cyp3a4')?'Thuốc ức chế CYP3A4 mạnh.':null,
+ losar:c=>c.preg?'Có thai.':null,perin:c=>c.preg||c.has('angio')?'Có thai/tiền sử phù mạch.':null,empa:c=>c.dm1&&!c.dm2?'ĐTĐ type 1.':null,dapa:c=>c.ge(25)===false&&!c.on('sglt2')?'Tờ HDSD: không khởi trị khi eGFR < 25.':null,
+ metf:c=>c.ge(30)===false||c.dial?'eGFR < 30/lọc máu.':null,epo:c=>c.has('uhtn')?'THA không kiểm soát.':null,atorva:c=>c.preg?'Có thai.':null,sema:c=>c.preg?'Có thai.':null};
+RENALX.GUARD=GUARD;
 function ckdEngine(I){const c=ckdCtx(I);const out={ctx:c,alerts:[],sections:[],meds:{},miss:[],status:'ok',freq:null};
  if(!c.G)out.miss.push('Chọn giai đoạn (G1–G5, chạy thận nhân tạo, lọc màng bụng) hoặc nhập eGFR');
- if(!c.dial&&!c.A)out.miss.push('Chọn albumin niệu (A1–A3 hoặc "Chưa có kết quả")');
+ if(!c.dial&&!c.A)out.miss.push('Chọn albumin niệu (A1–A3 hoặc "Chưa có kết quả") hoặc nhập UACR');
  if(!I.dur)out.miss.push('Xác nhận bất thường thận kéo dài ≥ 3 tháng');
  if(I.dur==='n'){out.status='acute';return out;}
  if(out.miss.length){out.status='miss';return out;}
  if((c.G==='G1'||c.G==='G2')&&!c.alb&&!I.mk){out.status='notckd';return out;}
  const al=(lvl,t)=>out.alerts.push([lvl,t]);
- if(c.kLvl==='severe'||(c.K!=null&&c.K>=6.0&&c.ecg)||(c.ecg&&c.hk&&c.K==null))al('dang','<b>CẤP CỨU – tăng kali'+(c.K!=null?' '+f1(c.K)+' mmol/L':'')+(c.ecg?' có biến đổi điện tim':'')+'</b>: monitor điện tim, calci TM nếu biến đổi điện tim, insulin–glucose, salbutamol, chất gắn K'+(c.dial||c.g5nd?'; liên hệ lọc máu cấp':'')+'.');
- else if(c.kLvl==='mod')al('dang','<b>K '+f1(c.K)+' mmol/L (6,0–6,4)</b>: làm điện tim ngay; hạ K khẩn theo phác đồ tăng kali.');
+ /* 1. CẤP CỨU – phân mức tăng K theo UKKA 2023; calci TM CHỈ khi có biến đổi điện tim */
+ if(c.ecg&&c.hk)al('dang','<b>CẤP CỨU – tăng kali'+(c.K!=null?' '+f1(c.K)+' mmol/L':'')+' CÓ biến đổi điện tim</b>: calci gluconat 10% 30 mL TM trong 10 phút, insulin–glucose, salbutamol, chất gắn K'+(c.dial||c.g5nd?'; liên hệ lọc máu cấp':'')+' (UKKA 2023).');
+ else if(c.kLvl==='severe')al('dang','<b>CẤP CỨU – K '+f1(c.K)+' mmol/L (≥ 6,5)</b>: điện tim + monitor ngay; insulin–glucose, salbutamol, chất gắn K; calci TM CHỈ khi có biến đổi điện tim (UKKA 2023)'+(c.dial||c.g5nd?'; liên hệ lọc máu':'')+'.');
+ else if(c.kLvl==='mod')al('dang','<b>K '+f1(c.K)+' mmol/L (6,0–6,4)</b>: điện tim 12 chuyển đạo; điều trị theo lâm sàng, điện tim và tốc độ tăng K (UKKA 2023).');
  if(c.pe)al('dang','<b>PHÙ PHỔI CẤP</b>: oxy/thở máy không xâm nhập, furosemide TM'+(c.dial||c.g5nd||c.anuric?'; G5/lọc máu/vô niệu → LỌC MÁU CẤP (siêu lọc)':'; không đáp ứng → lọc máu cấp')+'.');
- if(c.uremic)al('dang','<b>Biến chứng ure huyết</b> (viêm màng ngoài tim, bệnh não, chảy máu, nôn ói không ăn được) – chỉ định lọc máu/hội chẩn thận KHẨN.');
- if(c.hk&&c.K==null)al('caut','Đã chọn tăng kali nhưng chưa có K máu – nhập K để phân mức cấp cứu/mạn tính.');
- if(!c.dial&&c.A==='NA')al('caut','Chưa có UACR: chưa phân tầng được chỉ định ức chế RAS/SGLT2i/finerenone theo albumin niệu – làm UACR.');
+ if(c.uremic)al('dang','<b>Triệu chứng ure huyết</b> – hội chẩn thận KHẨN; viêm màng ngoài tim, bệnh não, chảy máu là chỉ định lọc máu cấp.');
+ if(c.hk&&c.K==null)al('caut','Đã chọn tăng kali nhưng CHƯA ĐỦ DỮ LIỆU – nhập K để phân mức.');
+ if(!c.dial&&c.A==='NA')al('caut','Chưa có UACR: chưa phân tầng được chỉ định ức chế RAS/SGLT2i/finerenone theo albumin niệu.');
+ if(c.aAuto&&c.I.a&&c.I.a!==c.A&&c.I.a!=='NA')al('caut','UACR '+f1(c.UACR,0)+' mg/g tương ứng <b>'+c.A+'</b> – khác nhóm đã chọn ('+c.I.a+'); hệ thống dùng giá trị UACR.');
  if(c.preg)al('dang','<b>Có thai/dự định có thai</b>: chống chỉ định ACEi/ARB, finerenone; không dùng SGLT2i, GLP-1 RA, statin – hội chẩn thận – sản.');
  if(c.g5nd)al('caut','<b>G5 chưa lọc máu</b>: chiến lược khác G1–G4 – ưu tiên K, dịch, HA, bài niệu và quyết định điều trị thay thế thận; không khởi trị mới thuốc bảo vệ thận chỉ vì có albumin niệu.');
- const M={ras:evalRAS(c),sglt2:evalSGLT2(c),finer:evalFiner(c),smra:evalSMRA(c),glp1:evalGLP1(c),metf:evalMetf(c),ccb:evalCCB(c),bb:evalBB(c),loop:evalLoop(c),thz:evalThz(c),statin:evalStatin(c),asa:evalASA(c),binder:evalBinder(c),bicarb:evalBicarb(c),iron:evalIron(c),esa:evalESA(c),pbind:evalPbind(c),vitd:evalCalcitriol(c),chole:evalChole(c),allo:evalAllo(c),nsaid:evalNSAID(c),ksup:evalKsup(c)};
+ const M={ras:evalRAS(c),sglt2:evalSGLT2(c),finer:evalFiner(c),smra:evalSMRA(c),glp1:evalGLP1(c),metf:evalMetf(c),dpp4:evalDPP4(c),su:evalSU(c),ins:evalIns(c),ccb:evalCCB(c),bb:evalBB(c),loop:evalLoop(c),thz:evalThz(c),statin:evalStatin(c),asa:evalASA(c),binder:evalBinder(c),bicarb:evalBicarb(c),iron:evalIron(c),esa:evalESA(c),pbind:evalPbind(c),vitd:evalCalcitriol(c),chole:evalChole(c),allo:evalAllo(c),nsaid:evalNSAID(c),ksup:evalKsup(c)};
  for(const k in M)if(M[k])out.meds[k]=M[k].status;out.M=M;
  const sec=(key,title,icon,tone,items,notes)=>{const it=(items||[]).filter(x=>x&&x.r);if(!it.length&&!(notes||[]).length)return;out.sections.push({key,title,icon,tone,items:it,notes:notes||[]});};
- const D=(drug,r,o)=>r?Object.assign({d:drug,r},o||{}):null,X=(label,r)=>r?{d:null,r,label,nocard:true}:null,isCard=r=>r&&STS[r.status][2];
+ const isCard=r=>r&&STS[r.status][2];
+ const D=(drug,r,o)=>{if(!r)return null;if(isCard(r)&&GUARD[drug]){const g=GUARD[drug](c);if(g)return{d:drug,r:R('ci',g),label:RXD[drug].n,nocard:true,guard:true};}return Object.assign({d:drug,r},o||{});};
+ const X=(label,r)=>r?{d:null,r,label,nocard:true}:null;
  /* 1. Cấp cứu */
  const kEr=c.kLvl==='severe'||c.kLvl==='mod'||(c.ecg&&c.hk);
  if(kEr||c.pe||c.uremic){const n=[];
-  if(kEr)n.push('Tăng K: calci gluconat 10% 30 mL TM trong 10 phút NẾU có biến đổi điện tim; insulin nhanh 10 đơn vị + 25 g glucose TM 15 phút; salbutamol khí dung 10–20 mg; chất gắn K; ngừng thuốc làm tăng K – liều/pha/theo dõi: <button class="lnkb" data-act="open" data-id="hyperk" data-view="t:now">phác đồ tăng kali</button>.');
-  if(c.pe)n.push('Phù phổi: tư thế Fowler, oxy, furosemide TM 40–80 mg (cao hơn nếu đang dùng lợi tiểu/eGFR thấp); '+(c.dial?'liên hệ siêu lọc/chạy thận ngay':'không đáp ứng sau 1–2 giờ → lọc máu cấp')+'.');
-  if(c.uremic)n.push('Ure huyết có biến chứng: hội chẩn thận cấp – lọc máu.');
+  if(kEr)n.push('Tăng K (UKKA 2023): điện tim + monitor; <b>calci gluconat 10% 30 mL TM trong 10 phút CHỈ khi có biến đổi điện tim</b> (nhắc lại sau 5–10 phút nếu còn); K ≥ 6,5: insulin nhanh 10 đơn vị + 25 g glucose TM 15 phút, salbutamol khí dung 10–20 mg; K 6,0–6,4: theo lâm sàng, điện tim, tốc độ tăng; SZC 10 g × 3 lần/ngày ≤ 72 giờ; ngừng thuốc làm tăng K – <button class="lnkb" data-act="open" data-id="hyperk" data-view="t:now">phác đồ tăng kali</button>.');
+  if(c.pe)n.push('Phù phổi: tư thế Fowler, oxy, furosemide TM 40–80 mg (cao hơn nếu đang dùng lợi tiểu/eGFR thấp); '+(c.dial?'liên hệ siêu lọc/chạy thận ngay':'không đáp ứng → lọc máu cấp')+'.');
+  if(c.uremic)n.push('Ure huyết: hội chẩn thận khẩn; viêm màng ngoài tim, bệnh não ure huyết, chảy máu → lọc máu cấp.');
   sec('er','Xử trí cấp cứu','i-alert','dang',[D('furo',M.loop&&M.loop.status==='er'?M.loop:null),D('szc',M.binder&&M.binder.status==='er'?M.binder:null)],n);}
  /* 2. Chống chỉ định / cần ngừng */
- {const L={ras:'ACEi/ARB',sglt2:'SGLT2i',finer:'Finerenone',smra:'Spironolacton/eplerenon',metf:'Metformin',nsaid:'NSAID',ksup:'Bổ sung kali',statin:'Statin',glp1:'GLP-1 RA',iron:'Sắt'};const it=[];
-  for(const k in L){const r=M[k];if(r&&(r.status==='ci'&&(k!=='metf'||c.on('metf')))||(r&&r.status==='hold'))it.push(X(L[k],r));}
+ {const L={ras:'ACEi/ARB',sglt2:'SGLT2i',finer:'Finerenone',smra:'Spironolacton/eplerenon',metf:'Metformin',dpp4:'DPP-4i',su:'Sulfonylurê',nsaid:'NSAID',ksup:'Bổ sung kali',statin:'Statin',glp1:'GLP-1 RA',iron:'Sắt',esa:'ESA',thz:'Thiazide',vitd:'Calcitriol'};const it=[];
+  for(const k in L){const r=M[k];if(!r)continue;if(r.status==='hold'||(r.status==='ci'&&(k!=='metf'||c.on('metf'))&&(k!=='esa'||c.on('esa'))))it.push(X(L[k],r));}
   if(it.length)sec('ci','Chống chỉ định và thuốc cần ngừng','i-x2','dang',it,[]);}
  /* 3. Biến chứng nguy hiểm */
- if(c.hk){const n=['Rà soát và ngừng: NSAID, trimethoprim, heparin, bổ sung kali, muối thay thế chứa kali, lợi tiểu giữ kali không có chỉ định. Chế độ ăn hạn chế kali cá thể hóa; điều chỉnh toan; lợi tiểu nếu thể tích cho phép. <b>Giữ ACEi/ARB, SGLT2i nếu có thể</b> (KDIGO 2024).'];
-  if(c.K!=null)n.unshift('K '+f1(c.K)+' mmol/L – '+(c.kLvl==='severe'?'tăng nặng (≥ 6,5)':c.kLvl==='mod'?'tăng vừa (6,0–6,4)':c.kLvl==='mild'?'tăng nhẹ (5,5–5,9)':'trên giới hạn (5,1–5,4)')+' (phân mức UKKA/ERC).');
+ if(c.hk){const n=['Rà soát và ngừng: NSAID, trimethoprim, heparin, bổ sung kali, muối thay thế chứa kali, lợi tiểu giữ kali không có chỉ định. Chế độ ăn hạn chế kali cá thể hóa; điều chỉnh toan; lợi tiểu nếu thể tích cho phép. <b>Giữ ACEi/ARB, SGLT2i nếu có thể</b> (KDIGO 2024 PP 3.6.6).'];
+  if(c.K!=null)n.unshift('K '+f1(c.K)+' mmol/L – '+(c.kLvl==='severe'?'tăng nặng (≥ 6,5)':c.kLvl==='mod'?'tăng vừa (6,0–6,4)':c.kLvl==='mild'?'tăng nhẹ (5,5–5,9) – không cần xử trí cấp, tìm nguyên nhân':'trên giới hạn (5,1–5,4)')+' (phân mức UKKA 2023/ERC).');
   if(c.dial)n.push('Lọc máu: rà soát chế độ ăn, nồng độ K dịch lọc, liều lọc.');else if(c.g5nd)n.push('G5 chưa lọc máu kèm tăng K tái diễn/kháng trị → cân nhắc điều trị thay thế thận (hội chẩn thận).');
-  const b=M.binder;sec('hk','Tăng kali máu','i-bolt','dang',b&&b.status!=='er'&&b.status!=='notyet'?[D('szc',b),D('patir',R('alt','Thay thế SZC.')),D('cps',R('alt','Khi không có SZC/patiromer.'))]:b&&b.status==='er'?[D('patir',R('alt','Thay thế SZC.'))]:[X('Chất gắn kali',b)],n);}
- if(c.over&&!(M.loop&&M.loop.status==='er')){const n=[];if(c.UO!=null)n.push('Nước tiểu '+f1(c.UO,0)+' mL/24 giờ'+(c.anuric?' – vô niệu':c.oligo?' – thiểu niệu: đáp ứng lợi tiểu kém':'')+'.');if(c.I.edeg)n.push('Mức độ phù: '+({mild:'nhẹ',mod:'vừa',gen:'toàn thân'})[c.I.edeg]+'.');
+  const b=M.binder;sec('hk','Tăng kali máu','i-bolt','dang',b&&b.status!=='er'&&STS[b.status][2]?[D('szc',b),D('patir',R('alt','Thay thế SZC.')),D('cps',R('alt','Khi không có SZC/patiromer.'))]:b&&b.status==='er'?[D('patir',R('alt','Thay thế SZC.'))]:[X('Chất gắn kali',b)],n);}
+ if(c.over&&!(M.loop&&M.loop.status==='er')){const n=[];if(c.UO!=null)n.push('Nước tiểu '+f1(c.UO,0)+' mL/24 giờ'+(c.anuric?' – vô niệu':c.oligo?' – thiểu niệu: đáp ứng lợi tiểu kém':'')+'.');else n.push('Chưa nhập lượng nước tiểu 24 giờ.');if(c.I.edeg)n.push('Mức độ phù: '+({mild:'nhẹ',mod:'vừa',gen:'toàn thân'})[c.I.edeg]+'.');
   if(c.has('dysp'))n.push('<b>Có khó thở/ran phổi</b> – đánh giá phù phổi, SpO2, X-quang ngực.');
-  n.push('Hạn chế muối < 2 g natri/ngày; cân nặng hằng ngày; tránh NSAID. Protein niệu nhiều/albumin thấp → <button class="lnkb" data-act="open" data-id="nephrotic" data-view="t:now">hội chứng thận hư</button>.');
+  n.push('Hạn chế muối < 2 g natri/ngày (KDIGO 2024 Rec 3.4.1); cân nặng hằng ngày; tránh NSAID. Protein niệu nhiều/albumin thấp → <button class="lnkb" data-act="open" data-id="nephrotic" data-view="t:now">hội chứng thận hư</button>.');
   if((c.g5nd||c.dial)&&(c.oligo||c.I.edeg==='gen'||c.has('dysp')))n.push('<b>G5/lọc máu + quá tải nặng hoặc thiểu niệu</b>: đáp ứng lợi tiểu hạn chế – hội chẩn thận về siêu lọc/lọc máu.');
-  sec('vol','Phù và quá tải dịch','i-drop','caut',[isCard(M.loop)?D('furo',M.loop):X('Lợi tiểu quai',M.loop),D('thzadd',!c.dial&&M.loop&&M.loop.status==='prio'&&c.I.edeg==='gen'?R('comb','Phù toàn thân kháng lợi tiểu quai liều cao: thêm thiazide ngắn hạn, theo dõi điện giải sát.',{rv:true}):null)],n);}
+  sec('vol','Phù và quá tải dịch','i-drop','caut',[isCard(M.loop)?D('furo',M.loop):X('Lợi tiểu quai',M.loop),D('thzadd',!c.dial&&c.ge(30)!==null&&M.loop&&M.loop.status==='prio'&&c.I.edeg==='gen'?R('comb','Phù toàn thân kháng lợi tiểu quai liều cao: thêm thiazide ngắn hạn, theo dõi điện giải sát.',{rv:true}):null)],n);}
  if(c.acid)sec('acid','Toan chuyển hóa','i-scale','mon',[isCard(M.bicarb)?D('nahco3',M.bicarb):X('Natri bicarbonat',M.bicarb)],[]);
- if(c.anemia){const n=['Thiếu máu: Hb < 13 g/dL (nam), < 12 (nữ) – KDIGO 2026. Đánh giá: công thức máu, hồng cầu lưới, ferritin, TSAT; khi cần B12, folat, phết máu, LDH, haptoglobin, CRP, TSH, PTH, tìm chảy máu, protein M.'];if(c.HB!=null)n.unshift('Hb '+f1(c.HB)+' g/dL'+(c.I.sex?'':' (chọn giới để dùng đúng ngưỡng; mặc định ngưỡng 12)')+'.');
-  const it=[];const ir=M.iron;if(ir&&ir.status==='prio'){if(c.dial)it.push(D(c.dial==='HD'?'ironsuc':'fcm',ir));else{it.push(D('fes',ir));it.push(D('fcm',R('alt','Không đáp ứng/không dung nạp sắt uống, thiếu máu nặng hơn hoặc theo lựa chọn người bệnh.')));}}else if(ir&&ir.status!=='hold')it.push(X('Sắt',ir));
-  it.push(isCard(M.esa)?D('epo',M.esa):X('ESA',M.esa));sec('anemia','Thiếu máu do bệnh thận','i-drop','caut',it,n);}
- if(c.mbd){const n=['Đánh giá Ca, P, PTH, phosphatase kiềm, 25(OH)D từ G3a (KDIGO 2017).'];const it=[];const pb=M.pbind;
-  if(pb&&pb.status==='prio'){it.push(D(pb.caHi?'sevel':'caco3',pb));it.push(pb.caHi?X('Calci carbonat',R('ci','Calci máu tăng – không dùng thuốc gắn chứa calci.')):D('sevel',R('alt','Khi Ca tăng, vôi hóa mạch, PTH thấp.')));if(pb.caUnk)n.push('Chưa có calci máu – kiểm tra trước khi dùng thuốc gắn chứa calci.');}else it.push(X('Thuốc gắn phosphat',pb));
+ if(c.anemia){const n=['Thiếu máu: Hb < 13 g/dL (nam), < 12 (nữ) – KDIGO 2026. Đánh giá: công thức máu, hồng cầu lưới, ferritin, TSAT; khi cần B12, folat, phết máu, LDH, haptoglobin, CRP, TSH, PTH, tìm chảy máu, protein M.'];if(c.HB!=null)n.unshift('Hb '+f1(c.HB)+' g/dL'+(c.I.sex?'':' (chưa chọn giới – dùng ngưỡng 12)')+'.');
+  n.push(c.dial==='HD'?'Chạy thận nhân tạo: sắt khi ferritin ≤ 500 và TSAT ≤ 30% (ưu tiên TM), kiểm tra Hb, ferritin, TSAT mỗi tháng; ESA cân nhắc khi Hb ≤ 9–10 g/dL.':(c.dial==='PD'?'Lọc màng bụng':'Chưa lọc máu')+': sắt khi ferritin < 100 và TSAT < 40%, hoặc ferritin 100–300 và TSAT < 25% (uống hoặc TM theo lựa chọn); kiểm tra chỉ số sắt mỗi 3 tháng; ESA theo triệu chứng, thường ở Hb ≤ 8,5–10.');
+  const it=[];const ir=M.iron;if(ir&&ir.status==='prio'){if(c.dial==='HD')it.push(D('ironsuc',ir));else{it.push(D('fes',ir));it.push(D('fcm',R('alt','Không đáp ứng/không dung nạp sắt uống, thiếu máu nặng hơn hoặc theo lựa chọn người bệnh.')));}}else if(ir&&ir.status!=='hold')it.push(X('Sắt',ir));
+  it.push(isCard(M.esa)?D('epo',M.esa):M.esa&&!(['ci','hold'].includes(M.esa.status)&&c.on('esa'))?X('ESA',M.esa):null);sec('anemia','Thiếu máu do bệnh thận','i-drop','caut',it,n);}
+ if(c.mbd){const n=['KDIGO 2017: quyết định dựa trên <b>chuỗi xét nghiệm</b> Ca, P, PTH đánh giá cùng nhau (Rec 4.1.1); tránh tăng calci (Rec 4.1.3).'];const it=[];const pb=M.pbind;
+  if(pb&&pb.status==='prio'){if(pb.caUnk){it.push(D('sevel',pb));it.push(X('Calci carbonat',R('nodata','Chưa có calci máu – kiểm tra trước khi dùng thuốc gắn chứa calci.')));}else{it.push(D(pb.caHi?'sevel':'caco3',pb));it.push(pb.caHi?X('Calci carbonat',R('ci','Calci máu tăng – không dùng thuốc gắn chứa calci.')):D('sevel',R('alt','Khi Ca tăng, vôi hóa mạch, PTH thấp (KDIGO 2017 Rec 4.1.6: hạn chế thuốc gắn chứa calci).')));}}else it.push(X('Thuốc gắn phosphat',pb));
   it.push(isCard(M.vitd)?D('calcitriol',M.vitd):X('Calcitriol',M.vitd));it.push(D('chole',M.chole));sec('mbd','Rối loạn khoáng chất – xương','i-layers','spec',it,n);}
  /* 4. Nguyên nhân */
  sec('cause','Nguyên nhân và yếu tố làm nặng','i-target','mon',[],['Xác định nguyên nhân CKD (ĐTĐ, THA, bệnh cầu thận, thận đa nang, tắc nghẽn, thuốc…): tổng phân tích nước tiểu + cặn, UACR, siêu âm thận. Tìm yếu tố đảo ngược được: giảm thể tích, thuốc độc thận, tắc nghẽn, nhiễm khuẩn, AKI chồng lấp. Nghi bệnh cầu thận → <button class="lnkb" data-act="open" data-id="gn" data-view="t:now">viêm cầu thận</button>.']);
  /* 5. Bệnh đồng mắc */
- if(c.htn){const n=[c.dial?'Lọc máu: kiểm soát HA chủ yếu bằng cân nặng khô; thuốc theo đơn vị lọc máu.':'Đích HA: <b>tâm thu < 120 mmHg nếu dung nạp</b> (đo chuẩn – KDIGO 2021); ADA 2026 (người ĐTĐ): < 130/80. Nới lỏng ở người cao tuổi yếu, hạ HA tư thế.'];
-  n.push(c.SBP!=null?'HA tâm thu '+f1(c.SBP,0)+' mmHg – '+(c.SBP>=120?'chưa đạt đích':'đạt đích')+'.':'Chưa nhập HA.');
+ if(c.htn){const n=[c.dial?'Lọc máu: kiểm soát HA chủ yếu bằng cân nặng khô; thuốc theo đơn vị lọc máu.':'Đích HA: <b>tâm thu < 120 mmHg nếu dung nạp</b> (đo chuẩn – KDIGO 2021 Rec 3.1.1); ADA 2026 (người ĐTĐ): < 130/80. Nới lỏng ở người cao tuổi yếu, hạ HA tư thế.'];
+  n.push(c.SBP!=null?'HA tâm thu '+f1(c.SBP,0)+' mmHg – '+(c.SBP>=120?'chưa đạt đích':'đạt đích')+'.':'<b>CHƯA ĐỦ DỮ LIỆU</b>: chưa nhập HA.');
   if(!c.dial)n.push('Bậc: ACEi/ARB nếu có albumin niệu/ĐTĐ (xem mục bảo vệ thận) → + chẹn kênh calci → + lợi tiểu (thiazide nếu eGFR ≥ 30; quai nếu < 30 hoặc quá tải) → kháng trị: hội chẩn.');
-  sec('htn','Tăng huyết áp','i-pulse','mon',[D('amlo',M.ccb),D('indap',isCard(M.thz)?M.thz:null),M.thz&&!isCard(M.thz)?X('Thiazide',M.thz):null,D('furo',M.loop&&!c.over&&isCard(M.loop)?M.loop:null)],n);}
+  sec('htn','Tăng huyết áp','i-pulse','mon',[isCard(M.ccb)?D('amlo',M.ccb):X('Chẹn kênh calci',M.ccb),isCard(M.thz)?D('indap',M.thz):(M.thz&&M.thz.status!=='hold'?X('Thiazide',M.thz):null),D('furo',M.loop&&!c.over&&isCard(M.loop)?M.loop:null)],n);}
  if(c.hfr||c.hfp)sec('hf','Suy tim','i-pulse','dang',[D('biso',M.bb),isCard(M.smra)?D('spiro',M.smra):X('Spironolacton/eplerenon',M.smra&&M.smra.status!=='hold'?M.smra:null)],['Phối hợp chuyên khoa tim mạch: ức chế RAS/ARNI, chẹn beta, MRA, SGLT2i (mục bảo vệ thận) theo ESC – điều chỉnh theo K và eGFR.'+(c.hfp?' LVEF ≥ 40%: SGLT2i; finerenone theo chuyên khoa tim mạch.':'')]);
- if(c.dm2||c.dm1){const n=['Đích HbA1c cá thể hóa 6,5% – < 8% (KDIGO 2022). eGFR thấp: nguy cơ hạ đường huyết – giảm liều insulin, sulfonylurê (tránh glibenclamid); DPP-4i: linagliptin không chỉnh liều, sitagliptin 50 mg (eGFR 30–44), 25 mg (< 30).','ĐTĐ type 2: metformin (theo eGFR) + SGLT2i + ACEi/ARB khi có albumin niệu/THA + statin; finerenone khi còn albumin niệu; GLP-1 RA khi chưa đạt đích. <button class="lnkb" data-act="open" data-id="t2d" data-view="t:tx">ĐTĐ type 2</button>.'];
-  if(c.on('ins')||c.on('su'))n.unshift('<b>Đang dùng '+[c.on('ins')?'insulin':'',c.on('su')?'sulfonylurê':''].filter(Boolean).join(' + ')+'</b>: '+(c.ge(30)===false||c.dial?'eGFR < 30/lọc máu – giảm liều theo đường huyết, tránh glibenclamid.':'theo dõi hạ đường huyết khi eGFR giảm.'));
-  sec('dm','Đái tháo đường','i-drop','spec',[isCard(M.metf)?D('metf',M.metf):(M.metf&&!(M.metf.status==='hold'||(M.metf.status==='ci'&&c.on('metf')))?X('Metformin',M.metf):null),isCard(M.glp1)?D('sema',M.glp1):X('GLP-1 RA',M.glp1)],n);}
+ if(c.dm2||c.dm1){const n=['Đích HbA1c cá thể hóa 6,5% – < 8% (KDIGO 2022 Rec 2.2.1). eGFR thấp/lọc máu: nguy cơ hạ đường huyết tăng.','ĐTĐ type 2: metformin (theo eGFR) + SGLT2i + ACEi/ARB khi có albumin niệu/THA + statin; finerenone khi còn albumin niệu; GLP-1 RA khi chưa đạt đích. <button class="lnkb" data-act="open" data-id="t2d" data-view="t:tx">ĐTĐ type 2</button>.'];
+  const dmIt=[isCard(M.metf)?D('metf',M.metf):(M.metf&&!(M.metf.status==='ci'&&c.on('metf'))&&M.metf.status!=='hold'?X('Metformin',M.metf):null),isCard(M.glp1)?D('sema',M.glp1):X('GLP-1 RA',M.glp1)];
+  for(const[k,l]of[['dpp4','DPP-4i (đang dùng)'],['su','Sulfonylurê (đang dùng)'],['ins','Insulin (đang dùng)']]){const r=M[k];if(r&&!(r.status==='hold'||r.status==='ci'))dmIt.push(X(l,r));}
+  sec('dm','Đái tháo đường','i-drop','spec',dmIt,n);}
  if(M.statin||M.asa)sec('cv','Giảm nguy cơ tim mạch','i-pulse','prio',[isCard(M.statin)?D('atorva',M.statin):X('Statin',M.statin),D('rosu',M.statin&&M.statin.status==='prio'?R('alt','Thay thế atorvastatin.'):null),D('asa',M.asa)],['Ngừng hút thuốc; vận động ≥ 150 phút/tuần.']);
  if(M.allo)sec('ua','Gút / tăng acid uric','i-target','mon',[isCard(M.allo)?D('allo',M.allo):X('Thuốc hạ acid uric',M.allo)],c.has('gout')?['Cơn gút cấp ở CKD: tránh NSAID; colchicin giảm liều theo eGFR hoặc corticoid ngắn ngày. Febuxostat là thay thế (thận trọng khi có bệnh tim mạch).']:[]);
  /* 6. Bảo vệ thận */
  if(!c.dial){const it=[];const ras=M.ras,sg=M.sglt2;
-  if(ras&&ras.status!=='ci'&&ras.status!=='hold'){if(isCard(ras)){it.push(D('losar',ras));it.push(D('perin',R('alt','Thay thế ARB. KHÔNG phối hợp ACEi với ARB.')));}else it.push(X('ACEi/ARB',ras));}
-  if(sg&&sg.status!=='ci'&&sg.status!=='hold'){if(isCard(sg)){it.push(D('empa',sg));if(sg.agent==='both'||sg.status==='cont')it.push(D('dapa',R('alt','Thay thế (tờ HDSD: khởi trị khi eGFR ≥ 25).')));}else it.push(X('SGLT2i',sg));}
+  if(ras&&ras.status!=='ci'&&ras.status!=='hold'){if(isCard(ras)){it.push(D('losar',ras));it.push(D('perin',R('alt','Thay thế ARB – chọn MỘT, KHÔNG phối hợp ACEi với ARB.')));}else it.push(X('ACEi/ARB',ras));}
+  if(sg&&sg.status!=='ci'&&sg.status!=='hold'){if(isCard(sg)){it.push(D('empa',sg));if(sg.agent==='both'||sg.status==='cont')it.push(D('dapa',R('alt','Thay thế – chọn MỘT SGLT2i (tờ HDSD dapagliflozin: khởi trị khi eGFR ≥ 25).')));}else it.push(X('SGLT2i',sg));}
   if(M.finer&&M.finer.status!=='ci'&&M.finer.status!=='hold')it.push(isCard(M.finer)?D('finer',M.finer):X('Finerenone',M.finer));
-  const n=['Muối < 2 g natri/ngày; đạm 0,8 g/kg/ngày ở G3–G5 (tránh > 1,3); bỏ thuốc lá; tránh thuốc độc thận (KDIGO 2024).'];
+  const n=['Muối < 2 g natri/ngày; đạm 0,8 g/kg/ngày ở G3–G5 (tránh > 1,3) – KDIGO 2024 Rec 3.3.1; bỏ thuốc lá; tránh thuốc độc thận.'];
   if(c.g5nd)n.unshift('G5 chưa lọc máu: thuốc bảo vệ thận <b>đang dùng và dung nạp</b> → có thể tiếp tục (CKM 2026; KDIGO); <b>khởi trị mới</b> → hội chẩn thận.');
   sec('reno','Bảo vệ chức năng thận','i-shield','prio',it,n);}
  else sec('dial','Đặc thù '+(c.dial==='HD'?'chạy thận nhân tạo':'lọc màng bụng'),'i-shield','mon',[],c.dial==='HD'?['HA và dịch: cân nặng khô; hạn chế dịch giữa các lần lọc. Thuốc bị loại qua lọc: dùng sau buổi lọc. Bảo vệ đường lấy máu (không lấy máu/đo HA tay có AVF). Sắt TM thường dùng trong buổi lọc. Không dùng SGLT2i, finerenone, metformin; statin không khởi trị mới.']:['Bảo tồn chức năng thận tồn dư: tránh NSAID, thuốc độc thận, cản quang không cần thiết; lợi tiểu quai khi còn nước tiểu (ISPD 2020). Hạ kali máu gặp nhiều ở lọc màng bụng – kiểm tra K. Theo dõi viêm phúc mạc (dịch đục, đau bụng, sốt).']);
  /* 7. Theo dõi */
  {const n=[];const fq=!c.dial&&c.A&&c.A!=='NA'&&FREQ[c.G]?FREQ[c.G][c.A]:null;out.freq=fq;
-  if(fq)n.push('Theo dõi eGFR + UACR: <b>'+(fq>=4?'≥ 4':fq)+' lần/năm</b> (bảng KDIGO, '+c.G+' '+c.A+').');
-  const why=[];if(!c.dial&&c.ge(30)===false)why.push('eGFR < 30');if(c.A==='A3')why.push('UACR ≥ 300 mg/g');if(c.K!=null&&c.K>=6.0)why.push('tăng K');if(c.uremic)why.push('ure huyết');
-  if(why.length||c.dial)n.push('<b>Hội chẩn/quản lý bởi chuyên khoa thận</b>'+(why.length?': '+why.join(', '):'')+'. Tiêu chí chuyển (KDIGO 2024): eGFR < 30; UACR ≥ 300 mg/g; KFRE 5 năm ≥ 3–5%; eGFR giảm nhanh; tiểu máu cầu thận; THA kháng trị; rối loạn K kéo dài; sỏi tái phát; bệnh thận di truyền.');
-  if(!c.dial&&c.ge(30)===false)n.push('Chuẩn bị điều trị thay thế thận: KFRE 2 năm > 10% → chăm sóc đa chuyên khoa; > 40% → tư vấn phương thức (chạy thận, lọc màng bụng, ghép, điều trị bảo tồn), làm AVF – <button class="lnkb" data-act="rpcalc" data-id="kfre">tính KFRE</button>.');
+  if(fq)n.push('Theo dõi eGFR + UACR: <b>'+(fq>=4?'≥ 4':fq)+' lần/năm</b> (bảng nhiệt KDIGO 2024, '+c.G+' '+c.A+').');
+  const why=[];if(!c.dial&&c.ge(30)===false)why.push('eGFR < 30');if(c.A==='A3')why.push('UACR > 300 mg/g');if(c.K!=null&&c.K>=6.0)why.push('tăng K');if(c.uremic)why.push('ure huyết');
+  if(why.length||c.dial)n.push('<b>Hội chẩn/quản lý bởi chuyên khoa thận</b>'+(why.length?': '+why.join(', '):'')+'. Tiêu chí chuyển (KDIGO 2024 PP 5.1.x): eGFR < 30; UACR ≥ 300 mg/g; KFRE 5 năm ≥ 3–5%; eGFR giảm nhanh; tiểu máu cầu thận; THA kháng trị; rối loạn K kéo dài; sỏi tái phát; bệnh thận di truyền.');
+  if(!c.dial&&c.ge(30)===false)n.push('Chuẩn bị điều trị thay thế thận: KFRE 2 năm > 10% → chăm sóc đa chuyên khoa; > 40% → tư vấn phương thức, làm AVF (KDIGO 2024 PP 2.2.2–2.2.3) – <button class="lnkb" data-act="rpcalc" data-id="kfre">tính KFRE</button>.');
   if(c.g5nd)n.push('<b>Không khởi động lọc máu chỉ dựa vào eGFR</b>: quyết định tổng hợp triệu chứng, dấu hiệu, chất lượng sống, mong muốn người bệnh, eGFR và xét nghiệm (KDIGO 2024 PP 5.4.1).');
   n.push('Hiệu chỉnh liều thuốc thải qua thận theo eGFR/CrCl (<button class="lnkb" data-act="rpcalc" data-id="crcl">tính CrCl</button>). Tiêm phòng cúm, phế cầu, viêm gan B.');
   sec('fu','Theo dõi, tái khám và điều trị thay thế thận','i-clock','mon',[],n);}
  return out;}
-
-/* =============================== TỔN THƯƠNG THẬN CẤP =============================== */
 function akiStage(I){const v=I.v||{},cb=nv(v.cb),cc=nv(v.cc),wt=nv(v.wt),uml=nv(v.uml),uh=nv(v.uh);const toMg=x=>I.u==='mg'?x:x/88.4;const crit=[],info=[];let s=0,pres=false;
  if(cb!=null&&cc!=null&&cb>0){const b=toMg(cb),c=toMg(cc),d=c-b,r=c/b;
   if(!I.tw)info.push('Chọn thời gian giữa hai lần creatinin.');
@@ -1063,45 +1098,67 @@ function akiStage(I){const v=I.v||{},cb=nv(v.cb),cc=nv(v.cc),wt=nv(v.wt),uml=nv(
  const st=new Set(I.st||[]);if(st.has('anur')&&uh!=null&&uh>=12){s=3;crit.push('Vô niệu ≥ 12 giờ → GĐ 3');}
  if(I.krt){s=3;crit.push('Đã điều trị thay thế thận → GĐ 3');}
  const hasData=(cb!=null&&cc!=null&&!!I.tw)||rt!=null||!!I.krt||(st.has('anur')&&uh!=null);return{s,crit,info,pres,hasData,rt};}
-function akiEngine(I){const v=I.v||{},st=new Set(I.st||[]),med=new Set(I.med||[]),K=nv(v.k),SBP=nv(v.sbp),PH=nv(v.ph),HCO3=nv(v.hco3),G=akiStage(I),out={G,alerts:[],sections:[],meds:{},status:'ok',miss:[]};
- const vol=I.vol||null,pe=st.has('pe'),over=vol==='over'||pe||st.has('edema'),hypo=(vol==='hypo'||st.has('dehyd'))&&!over,shock=st.has('shock')||(SBP!=null&&SBP<90)||st.has('hypot'),sepsis=st.has('sepsis'),
+function akiEngine(I){const v=I.v||{},st=new Set(I.st||[]),med=new Set(I.med||[]),K=nv(v.k),SBP=nv(v.sbp),PH=nv(v.ph),HCO3=nv(v.hco3),PCO2=nv(v.pco2),G=akiStage(I),out={G,alerts:[],sections:[],meds:{},status:'ok',miss:[]};
+ const vol=I.vol||null,pe=st.has('pe'),over=vol==='over'||pe||st.has('edema'),hypo=(vol==='hypo'||st.has('dehyd'))&&!over,shock=st.has('shock')||(SBP!=null&&SBP<90)||st.has('hypot'),sepsis=st.has('sepsis'),hf=st.has('hf'),refr=st.has('refr'),
   hk=K!=null?K>=5.5:st.has('hk'),acid=st.has('acid')||(PH!=null&&PH<7.35)||(HCO3!=null&&HCO3<22),ecg=st.has('ecg'),obst=st.has('post'),drugtox=st.has('drug'),onckd=st.has('ckd'),
-  oligo=st.has('olig')||(G.rt!=null&&G.rt<0.5),anur=st.has('anur');
- const al=(l,t)=>out.alerts.push([l,t]);
- if((K!=null&&K>=6.5)||(ecg&&(K==null||K>=6.0)))al('dang','<b>CẤP CỨU – tăng kali'+(K!=null?' '+f1(K)+' mmol/L':'')+(ecg?' có biến đổi điện tim':'')+'</b>: calci TM, insulin–glucose, salbutamol; không đáp ứng → lọc máu cấp.');
- else if(K!=null&&K>=6.0)al('dang','<b>K '+f1(K)+' mmol/L (6,0–6,4)</b>: điện tim, hạ kali khẩn.');
- if(pe)al('dang','<b>PHÙ PHỔI</b>: oxy/thở máy không xâm nhập, furosemide TM; KHÔNG bù dịch; không đáp ứng → lọc máu cấp.');
- if(PH!=null&&PH<7.15)al('dang','<b>Toan nặng pH '+f1(PH,2)+'</b> – cân nhắc lọc máu cấp nếu không kiểm soát.');
+  oligo=st.has('olig')||(G.rt!=null&&G.rt<0.5),anur=st.has('anur'),kSev=K!=null&&K>=6.5,kMod=K!=null&&K>=6.0&&K<6.5;
+ const al=(l,t)=>out.alerts.push([l,t]),isCard=r=>r&&STS[r.status][2];
+ if(ecg&&(hk||K==null))al('dang','<b>CẤP CỨU – tăng kali CÓ biến đổi điện tim</b>'+(K!=null?' (K '+f1(K)+')':'')+': calci gluconat 10% 30 mL TM trong 10 phút, insulin–glucose, salbutamol (UKKA 2023).');
+ else if(kSev)al('dang','<b>CẤP CỨU – K '+f1(K)+' mmol/L (≥ 6,5)</b>: điện tim + monitor; insulin–glucose, salbutamol; calci TM chỉ khi có biến đổi điện tim (UKKA 2023).');
+ else if(kMod)al('dang','<b>K '+f1(K)+' mmol/L (6,0–6,4)</b>: điện tim; điều trị theo lâm sàng, điện tim, tốc độ tăng (UKKA 2023).');
+ if(pe)al('dang','<b>PHÙ PHỔI</b>: oxy/thở máy không xâm nhập, furosemide TM; KHÔNG bù dịch.');
+ if(PH!=null&&PH<7.15)al('dang','<b>Toan nặng pH '+f1(PH,2)+'</b>.');
  if(shock)al('dang','<b>Tụt HA/SỐC</b>'+(SBP!=null?' (HA tâm thu '+f1(SBP,0)+')':'')+': hồi sức huyết động ngay.');
- if(st.has('uremic'))al('dang','<b>Biến chứng ure huyết</b> (viêm màng ngoài tim, bệnh não, chảy máu) – lọc máu cấp.');
+ if(st.has('uremic'))al('dang','<b>Biến chứng ure huyết</b> (viêm màng ngoài tim, bệnh não, chảy máu) – chỉ định lọc máu cấp.');
  if(st.has('tox'))al('dang','<b>Ngộ độc chất lọc được</b> (methanol, ethylen glycol, lithi, salicylat…) – hội chẩn lọc máu/chống độc.');
  if(obst&&sepsis)al('dang','<b>Tắc nghẽn + nhiễm khuẩn</b> (nghi thận ứ mủ) – dẫn lưu KHẨN.');
- if(vol==='hypo'&&over)al('caut','Chọn đồng thời giảm thể tích và quá tải/phù phổi – ưu tiên an toàn: KHÔNG bù dịch; đánh giá lại tình trạng dịch.');
+ if(vol==='hypo'&&over)al('caut','Dữ liệu mâu thuẫn: vừa giảm thể tích vừa quá tải/phù phổi – ưu tiên an toàn: KHÔNG bù dịch; đánh giá lại tình trạng dịch.');
  const emerg=out.alerts.some(a=>a[0]==='dang');
  if(!G.hasData&&!emerg){out.status='miss';out.miss=['Nhập creatinin nền + hiện tại và chọn khoảng thời gian, HOẶC nước tiểu + số giờ + cân nặng.'];return out;}
  if(G.hasData&&G.s===0&&!emerg){out.status='none';return out;}
  const sec=(key,title,icon,tone,items,notes)=>{const it=(items||[]).filter(x=>x&&x.r);if(!it.length&&!(notes||[]).length)return;out.sections.push({key,title,icon,tone,items:it,notes:notes||[]});},D=(d,r,o)=>r?Object.assign({d,r},o||{}):null,X=(label,r)=>r?{d:null,r,label,nocard:true}:null;
  const M={};
- M.fluid=over?R('ci',pe?'Phù phổi – KHÔNG bù dịch.':'Đang quá tải dịch – KHÔNG bù dịch.'):hypo||(shock&&vol!=='eu')?R('prio','Giảm thể tích/giảm tưới máu: dịch tinh thể đẳng trương thay vì keo (KDIGO 2012); đánh giá đáp ứng sau mỗi bolus.'):!vol?R('notyet','Chưa xác định tình trạng dịch – đánh giá trước khi bù.'):R('noind','Thể tích bình thường: không bù dịch thường quy.');
- M.vaso=shock?R('er','Tụt HA/sốc: noradrenalin đầu tay, đích HA trung bình ≥ 65 mmHg; dùng cùng bù dịch khi còn giảm thể tích (KDIGO 2012; SSC).'):null;
- M.loop=over?R(pe?'er':'prio','Chỉ để điều trị QUÁ TẢI DỊCH (KDIGO 2012).'):R('noind','Không dùng lợi tiểu để phòng/điều trị AKI hoặc "tăng nước tiểu" khi không quá tải (KDIGO 2012).');
- M.abx=sepsis?R('er','Nhiễm trùng huyết: kháng sinh sớm theo ổ nhiễm (trong 1 giờ nếu sốc) – liều nạp KHÔNG giảm theo chức năng thận.'):R('noind','Không có nhiễm khuẩn: không dùng kháng sinh.');
- M.kacute=(K!=null&&K>=6.0)||ecg?R('er','Tăng kali'+(K!=null?' '+f1(K):'')+(ecg?' + biến đổi điện tim':'')+'.'):hk?R(K==null?'notyet':'prio',K==null?'Cần K máu.':'K 5,5–5,9: ngừng nguồn kali/thuốc làm tăng K, chất gắn K, theo dõi K mỗi 4–6 giờ.'):null;
- M.bicarb=!acid?null:(PH==null&&HCO3==null)?R('notyet','Cần khí máu (pH, HCO3).'):(PH!=null&&PH<=7.2&&G.s>=2)?(over?R('consult','pH ≤ 7,20 nhưng đang quá tải/phù phổi: tải natri – dịch nguy hiểm, ưu tiên lọc máu (hội chẩn).'):R('comb','pH ≤ 7,20 + AKI GĐ 2–3: BICARICU-2 – không giảm tử vong nhưng giảm nhu cầu lọc máu; có thể cân nhắc, đích pH ≥ 7,30.',{rv:true})):(PH!=null&&PH<=7.2&&G.s<2)?R('noind','pH ≤ 7,20 nhưng AKI < GĐ 2: bằng chứng bicarbonat (BICARICU-2) chỉ ở GĐ 2–3 – điều trị nguyên nhân.'):R('noind','Toan nhẹ–vừa: điều trị nguyên nhân, theo dõi khí máu.');
- const H=(k,w)=>med.has(k)?R('hold',w):null;
- M.h_ras=H('ras','Giảm tưới máu cầu thận – tạm ngừng; dùng lại khi creatinin ổn định, đủ thể tích.');M.h_mra=H('mra','Tăng K – tạm ngừng.');M.h_sglt2=H('sglt2','Ốm cấp/giảm thể tích – tạm ngừng; dùng lại khi hồi phục.');M.h_diu=med.has('diu')?(over?R('cont','Đang quá tải – lợi tiểu là điều trị (xem mục quá tải).'):R('hold','Không quá tải – tạm ngừng (tránh giảm thể tích).')):null;
- M.h_nsaid=H('nsaid','Độc thận – ngừng.');M.h_metf=H('metf','Nguy cơ nhiễm toan lactic – tạm ngừng.');M.h_amg=H('amg','Độc thận – đổi kháng sinh nếu có thể; nếu bắt buộc: định lượng nồng độ.');M.h_vanco=med.has('vanco')?R('consult','Vancomycin: liều theo AUC/nồng độ – hội chẩn dược lâm sàng.'):null;M.h_contrast=H('contrast','Hoãn chụp cản quang lặp lại nếu được.');
+ M.fluid=over?R('ci',pe?'Phù phổi – KHÔNG bù dịch.':'Đang quá tải dịch – KHÔNG bù dịch.'):hypo||(shock&&vol!=='eu')?R('prio','Giảm thể tích/giảm tưới máu: dịch tinh thể đẳng trương thay vì keo (KDIGO 2012 Rec 3.1.1); bolus nhỏ và đánh giá đáp ứng sau mỗi lần'+(hf?' – suy tim: bolus 250 mL, đánh giá lại sát (nguy cơ phù phổi)':'')+'.',{rv:true}):!vol?R('nodata','CHƯA ĐỦ DỮ LIỆU: chưa xác định tình trạng dịch – đánh giá trước khi bù.'):R('noind','Thể tích bình thường: không bù dịch thường quy.');
+ M.vaso=shock?R('er','Tụt HA/sốc: noradrenalin đầu tay, đích HA trung bình ≥ 65 mmHg (SSC); dùng cùng bù dịch khi còn giảm thể tích (KDIGO 2012 Rec 3.1.2).'):null;
+ M.loop=over?R(pe?'er':'prio','Chỉ để điều trị QUÁ TẢI DỊCH (KDIGO 2012 Rec 3.4.2).'):R('noind','Không dùng lợi tiểu để phòng/điều trị AKI hoặc "tăng nước tiểu" khi không quá tải (KDIGO 2012 Rec 3.4.1–3.4.2).');
+ M.abx=sepsis?R('er','Nhiễm trùng huyết: kháng sinh sớm theo ổ nhiễm (trong 1 giờ nếu sốc – SSC) – liều nạp KHÔNG giảm theo chức năng thận.'):R('noind','Không có nhiễm khuẩn: không dùng kháng sinh.');
+ /* tăng K – UKKA 2023 */
+ M.ca=ecg&&(hk||K==null)?R('er','Biến đổi điện tim do tăng K: ổn định màng tế bào cơ tim (UKKA 2023).'):null;
+ M.insg=kSev||(ecg&&hk)?R('er','K ≥ 6,5 hoặc có biến đổi điện tim: chuyển K vào tế bào (UKKA 2023).'):kMod?R('comb','K 6,0–6,4: cân nhắc theo lâm sàng, điện tim, tốc độ tăng K (UKKA 2023).'):null;
+ M.salb=M.insg?R('comb','Phối hợp insulin–glucose (không dùng đơn độc).'):null;
+ M.kbind=(kSev||kMod||(ecg&&hk))?R('comb','UKKA 2023: SZC 10 g × 3 lần/ngày ≤ 72 giờ cho tăng K vừa–nặng.'):hk?(K==null?R('nodata','Cần K máu.'):R('comb','K 5,5–5,9 (nhẹ): không cần xử trí cấp – tìm nguyên nhân, ngừng nguồn K; cân nhắc chất gắn K, theo dõi K (UKKA 2023).')):null;
+ /* bicarbonat – theo loại toan và tình trạng */
+ if(acid){const ty=st.has('dka')?'dka':st.has('gi')?'gi':st.has('lactic')?'lactic':null;
+  M.bicarb=(PH==null&&HCO3==null)?R('nodata','CHƯA ĐỦ DỮ LIỆU: cần khí máu (pH, PaCO2, HCO3).')
+  :ty==='dka'?R('noind','Toan ceton ĐTĐ: bicarbonat chỉ khi pH < 7,0 (đồng thuận 2024) – xử trí theo bài DKA.')
+  :PCO2!=null&&PCO2>45?R('noind','PaCO2 > 45 mmHg: có thành phần toan hô hấp – tối ưu thông khí; bicarbonat làm tăng CO2 (BICARICU-2 loại trừ PaCO2 > 45).')
+  :ty==='gi'?(over?R('consult','Mất HCO3 (tiêu chảy, toan ống thận) nhưng đang quá tải – cân nhắc lọc máu/hội chẩn.'):R('comb','Toan khoảng trống anion bình thường do mất HCO3 (tiêu chảy, toan ống thận): bù bicarbonat hợp lý – chỉnh theo khí máu.',{rv:true}))
+  :(PH!=null&&PH<=7.2&&G.s>=2)?(PCO2==null?R('nodata','pH ≤ 7,20 + AKI GĐ 2–3: cần PaCO2 (BICARICU-2: PaCO2 ≤ 45, HCO3 ≤ 20).'):HCO3!=null&&HCO3>20?R('noind','HCO3 > 20 mmol/L – không thuộc tiêu chí BICARICU-2.'):over?R('consult','pH ≤ 7,20 nhưng đang quá tải/phù phổi: tải natri – dịch nguy hiểm, ưu tiên lọc máu (hội chẩn).'):R('comb','pH ≤ 7,20, PaCO2 ≤ 45, AKI GĐ 2–3: BICARICU-2 – không giảm tử vong ngày 90 nhưng giảm nhu cầu lọc máu; có thể cân nhắc, đích pH ≥ 7,30.',{rv:true}))
+  :(PH!=null&&PH<=7.2)?R('noind','pH ≤ 7,20 nhưng AKI < GĐ 2: bằng chứng (BICARICU-2) chỉ ở GĐ 2–3 – điều trị nguyên nhân.'):R('noind','Toan nhẹ–vừa: điều trị nguyên nhân, theo dõi khí máu.');}
+ /* thuốc đang dùng – tạm ngừng/khởi lại cá thể hóa */
+ const sev=G.s>=2||shock||hypo||sepsis||hk;
+ if(med.has('ras'))M.h_ras=sev?R('hold','Tạm ngừng ('+[G.s>=2?'AKI GĐ '+G.s:'',shock?'tụt HA':'',hypo?'giảm thể tích':'',sepsis?'nhiễm trùng huyết':'',hk?'tăng K':''].filter(Boolean).join(', ')+'). <b>Khởi lại</b> khi creatinin ổn định/về gần nền, đủ thể tích, HA và K cho phép – đặc biệt cần khởi lại nếu có CKD có albumin niệu hoặc suy tim EF giảm.'):R('consult','AKI GĐ 1, huyết động ổn, K bình thường: cân nhắc giảm liều/tạm ngừng theo bối cảnh (suy tim EF giảm có thể duy trì liều thấp) – theo dõi creatinin, K mỗi 24–48 giờ.',{rv:true});
+ if(med.has('mra'))M.h_mra=(hk||G.s>=2||K==null)?R('hold','Tạm ngừng (nguy cơ tăng K'+(K==null?'; chưa có K':'')+'). Khởi lại khi K < 5,0 và creatinin ổn định.'):R('consult','AKI GĐ 1, K bình thường: đánh giá lợi ích (suy tim) – theo dõi K sát.',{rv:true});
+ if(med.has('sglt2'))M.h_sglt2=R('hold','Ốm cấp/AKI: tạm ngừng ("ngày ốm"). Khởi lại khi ăn uống bình thường, thể tích ổn định.');
+ if(med.has('diu'))M.h_diu=over?R('cont','Đang quá tải – lợi tiểu là điều trị (xem mục quá tải).'):hypo||shock?R('hold','Giảm thể tích/tụt HA – tạm ngừng. Khởi lại khi có dấu hiệu tích dịch.'):hf?R('consult','Suy tim, thể tích bình thường: giảm liều thay vì ngừng hẳn – đánh giá cân nặng, phù hằng ngày.',{rv:true}):R('hold','Không quá tải – tạm ngừng (tránh giảm thể tích).');
+ if(med.has('nsaid'))M.h_nsaid=R('hold','Độc thận – ngừng; không dùng lại khi có CKD/AKI tái diễn.');
+ if(med.has('metf'))M.h_metf=R('hold','Nguy cơ nhiễm toan lactic – tạm ngừng. Khởi lại khi eGFR ổn định ≥ 30 (tờ HDSD).');
+ if(med.has('amg'))M.h_amg=R('hold','Độc thận – đổi kháng sinh nếu có lựa chọn; nếu bắt buộc: liều 1 lần/ngày, định lượng nồng độ đáy.');
+ if(med.has('vanco'))M.h_vanco=R('consult','Vancomycin: liều theo AUC/nồng độ – hội chẩn dược lâm sàng.');
+ if(med.has('contrast'))M.h_contrast=R('hold','Hoãn chụp cản quang lặp lại nếu được.');
  for(const k in M)if(M[k])out.meds[k]=M[k].status;out.M=M;
- if(M.kacute){sec('hk','Điều trị tăng kali máu','i-bolt','dang',M.kacute.status==='er'?[D('cagluc',ecg||(K!=null&&K>=6.5)?R('er','Biến đổi điện tim/K ≥ 6,5: ổn định màng tế bào cơ tim.'):null),D('insglu',R('er','Chuyển K vào tế bào.')),D('salb',R('comb','Phối hợp insulin–glucose.')),D('szck',R('comb','Loại K khỏi cơ thể.'))]:M.kacute.status==='prio'?[D('szck',M.kacute)]:[X('Hạ kali',M.kacute)],['Ngừng nguồn K và thuốc làm tăng K. Chi tiết: <button class="lnkb" data-act="open" data-id="hyperk" data-view="t:now">phác đồ tăng kali</button>. Tăng K kháng trị → lọc máu cấp.']);}
+ if(M.insg||M.ca||M.kbind){const it=M.insg||M.ca?[D('cagluc',M.ca),D('insglu',M.insg),D('salb',M.salb),isCard(M.kbind)?D('szck',M.kbind):X('Chất gắn kali',M.kbind)]:[isCard(M.kbind)?D('szck',M.kbind):X('Chất gắn kali',M.kbind)];
+  if(!M.ca&&(M.insg||kSev))it.unshift(X('Calci gluconat',R('noind','Không có biến đổi điện tim – calci TM không chỉ định (UKKA 2023: chỉ dùng khi có biến đổi điện tim).')));
+  sec('hk','Điều trị tăng kali máu','i-bolt','dang',it,['Ngừng nguồn K và thuốc làm tăng K. K ≥ 6,0: điện tim 12 chuyển đạo + monitor. Chi tiết: <button class="lnkb" data-act="open" data-id="hyperk" data-view="t:now">phác đồ tăng kali</button>.']);}
  if(shock)sec('shock','Tụt huyết áp và sốc','i-pulse','dang',[D('norepi',M.vaso)],['Bù dịch song song nếu còn giảm thể tích – <button class="lnkb" data-act="open" data-id="sepsis" data-view="t:vaso">vận mạch</button>.']);
- if(over)sec('over','Quá tải dịch / phù phổi','i-drop','dang',[D('furoiv',M.loop)],['Hạn chế dịch, muối; cân bằng dịch, cân nặng hằng ngày. Đánh giá đáp ứng nước tiểu sau 2–6 giờ – không đáp ứng → lọc máu.']);
- if(acid&&M.bicarb)sec('acid','Toan chuyển hóa','i-scale','mon',[M.bicarb.status==='comb'?D('bicariv',M.bicarb):X('Bicarbonat TM',M.bicarb)],['pH < 7,15 hoặc toan không kiểm soát → lọc máu. <button class="lnkb" data-act="open" data-id="metacid" data-view="t:now">Toan chuyển hóa</button>.']);
- sec('fluid','Bù dịch và đánh giá đáp ứng','i-drop','prio',M.fluid.status==='prio'?[D('lr',M.fluid),D('nacl',R('alt','Truyền lượng lớn gây toan tăng clo.'))]:[X('Bù dịch',M.fluid)],M.fluid.status==='prio'?['Đánh giá trước/sau mỗi bolus: HA, mạch, nước tiểu, ran phổi, SpO2, tĩnh mạch cổ, siêu âm TM chủ dưới/test nâng chân. Dừng khi hết đáp ứng dịch hoặc có dấu quá tải. Không dùng HES.'+(sepsis?' Nhiễm trùng huyết: 30 mL/kg trong 3 giờ đầu – <button class="lnkb" data-act="open" data-id="sepsis" data-view="t:fluid">nhiễm khuẩn huyết</button>.':'')]:[]);
- if(sepsis)sec('sep','Nhiễm trùng huyết','i-shield','dang',[{d:null,r:M.abx,label:'Kháng sinh',nocard:true}],['Kháng sinh theo ổ nhiễm, nguy cơ đa kháng – <button class="lnkb" data-act="open" data-id="sepsis" data-view="t:abx">kháng sinh trong nhiễm khuẩn huyết</button>; kiểm soát ổ nhiễm. Ưu tiên kháng sinh không độc thận; vancomycin theo AUC (<button class="lnkb" data-act="rpcalc" data-id="vauc">công cụ AUC</button>).']);
+ if(over)sec('over','Quá tải dịch / phù phổi','i-drop','dang',[D('furoiv',M.loop)],['Hạn chế dịch, muối; cân bằng dịch, cân nặng hằng ngày. Đánh giá đáp ứng nước tiểu sau mỗi liều – không đáp ứng → lọc máu (siêu lọc).']);
+ if(acid&&M.bicarb)sec('acid','Toan chuyển hóa','i-scale','mon',[M.bicarb.status==='comb'?D('bicariv',M.bicarb):X('Bicarbonat TM',M.bicarb)],['Phân loại toan: khoảng trống anion, PaCO2 (toan hô hấp phối hợp?), nguyên nhân (lactic, ceton, mất HCO3, ure huyết). <button class="lnkb" data-act="open" data-id="metacid" data-view="t:now">Toan chuyển hóa</button>.']);
+ sec('fluid','Bù dịch và đánh giá đáp ứng','i-drop','prio',M.fluid.status==='prio'?[D('lr',M.fluid),D('nacl',R('alt','Thay thế – chọn MỘT; truyền lượng lớn gây toan tăng clo.'))]:[X('Bù dịch',M.fluid)],M.fluid.status==='prio'?['Đánh giá trước/sau mỗi bolus: HA, mạch, nước tiểu, ran phổi, SpO2, tĩnh mạch cổ, siêu âm TM chủ dưới/test nâng chân. Dừng khi hết đáp ứng dịch hoặc có dấu quá tải. Không dùng HES.'+(sepsis?' Nhiễm trùng huyết CÓ giảm tưới máu/sốc: SSC khuyến cáo ≥ 30 mL/kg dịch tinh thể trong 3 giờ đầu (khuyến cáo điều kiện) – <b>cá thể hóa</b> theo đáp ứng dịch động, thận trọng ở suy tim, CKD nặng; không áp dụng khi đã quá tải – <button class="lnkb" data-act="open" data-id="sepsis" data-view="t:fluid">nhiễm khuẩn huyết</button>.':'')]:[]);
+ if(sepsis)sec('sep','Nhiễm trùng huyết','i-shield','dang',[{d:null,r:M.abx,label:'Kháng sinh',nocard:true}],['Kháng sinh theo ổ nhiễm, nguy cơ đa kháng – <button class="lnkb" data-act="open" data-id="sepsis" data-view="t:abx">kháng sinh trong nhiễm khuẩn huyết</button>; kiểm soát ổ nhiễm. Ưu tiên kháng sinh không độc thận; vancomycin theo AUC.']);
  if(obst)sec('obst','Tắc nghẽn đường tiết niệu','i-send','caut',[],['Siêu âm thận – bàng quang. Bí tiểu/tắc dưới bàng quang: <b>đặt sonde tiểu</b>. Tắc niệu quản có ứ nước: hội chẩn tiết niệu – dẫn lưu thận qua da hoặc JJ (khẩn khi nhiễm khuẩn).','Sau giải tắc: theo dõi đa niệu – bù dịch theo lượng nước tiểu; Na, K, Mg mỗi 6–12 giờ.']);
  {const it=[['h_ras','ACEi/ARB/ARNI'],['h_mra','Kháng aldosteron'],['h_sglt2','SGLT2i'],['h_diu','Lợi tiểu'],['h_nsaid','NSAID'],['h_metf','Metformin'],['h_amg','Aminoglycosid'],['h_vanco','Vancomycin'],['h_contrast','Thuốc cản quang']].map(([k,l])=>X(l,M[k]));
   if(!sepsis)it.push(X('Kháng sinh',M.abx));if(!over)it.push(X('Lợi tiểu để "tăng nước tiểu"',M.loop));
-  sec('drug','Rà soát thuốc độc thận và thuốc cần tạm ngừng','i-pill','caut',it,['Tạm ngừng trong giai đoạn cấp (nếu đang dùng): ACEi/ARB/ARNI, kháng aldosteron, SGLT2i, lợi tiểu khi giảm thể tích, metformin, NSAID. Tránh: aminoglycosid, amphotericin B, colistin, acyclovir TM liều cao, cản quang, lithi, bơm thụt phosphat. Ghi lại thuốc đã ngừng để <b>khởi lại khi hồi phục</b>.'+(drugtox?' <b>Nghi độc tính thuốc</b>: ngừng thuốc nghi ngờ; nghi viêm thận kẽ → hội chẩn thận.':'')]);}
+  sec('drug','Rà soát thuốc: tạm ngừng – khởi lại','i-pill','caut',it,['Tránh: aminoglycosid, amphotericin B, colistin, acyclovir TM liều cao, cản quang, lithi, bơm thụt phosphat. Ghi lại thuốc đã ngừng để <b>khởi lại khi hồi phục</b>.'+(drugtox?' <b>Nghi độc tính thuốc</b>: ngừng thuốc nghi ngờ; nghi viêm thận kẽ → hội chẩn thận.':'')]);}
  sec('dose','Hiệu chỉnh liều theo diễn biến chức năng thận','i-calc','mon',[],['Creatinin đang thay đổi: <b>eGFR/CrCl không phản ánh đúng</b> (thường ước tính quá cao khi creatinin tăng) – không phân độ, không chỉnh liều máy móc theo eGFR. Liều nạp đầy đủ; liều duy trì theo mức chức năng thận thấp hơn khi creatinin đang tăng, đánh giá lại hằng ngày; định lượng nồng độ thuốc khi có.']);
  {const n=[];if(st.has('gn'))n.push('<b>Nghi viêm cầu thận</b> (tiểu máu, trụ hồng cầu, protein niệu): ANA, anti-dsDNA, C3/C4, ANCA, anti-GBM; hội chẩn thận KHẨN – <button class="lnkb" data-act="open" data-id="gn" data-view="t:now">viêm cầu thận</button>.');
   if(st.has('ain'))n.push('<b>Nghi viêm thận kẽ</b>: ngừng thuốc nghi ngờ (β-lactam, PPI, NSAID, rifampicin, allopurinol…); corticoid chỉ theo hội chẩn thận.');
@@ -1109,12 +1166,21 @@ function akiEngine(I){const v=I.v||{},st=new Set(I.st||[]),med=new Set(I.med||[]
   if(onckd)n.push('<b>AKI trên nền CKD</b>: dùng creatinin nền ổn định gần nhất; nguy cơ cần lọc máu cao hơn; sau hồi phục khởi lại ACEi/ARB, SGLT2i – <button class="lnkb" data-act="open" data-id="ckd" data-view="t:now">bệnh thận mạn</button>.');
   if(!n.length&&!obst&&!sepsis)n.push('<b>Tìm nguyên nhân</b>: tổng phân tích nước tiểu + cặn, Na/creatinin niệu (FENa), siêu âm thận – bàng quang, rà soát thuốc, đánh giá thể tích.');
   sec('cause','Điều trị nguyên nhân','i-target','spec',[],n);}
- {const why=[];if((K!=null&&K>=6.5)||ecg)why.push('tăng K nặng/biến đổi điện tim (nếu không đáp ứng nội khoa)');if(PH!=null&&PH<7.15)why.push('toan nặng');if(pe)why.push('phù phổi/quá tải không đáp ứng lợi tiểu');if(st.has('uremic'))why.push('biến chứng ure huyết');if(st.has('tox'))why.push('ngộ độc chất lọc được');
-  const n=['Chỉ định <b>lọc máu cấp</b>: tăng K kháng trị, toan nặng kháng trị, quá tải/phù phổi không đáp ứng lợi tiểu, biến chứng ure huyết, ngộ độc chất lọc được.','<b>Không chỉ định lọc máu chỉ dựa vào một giá trị creatinin hoặc ure</b> – khởi động sớm không cải thiện sống còn (STARRT-AKI 2020).','Hội chẩn thận: GĐ 3; nguyên nhân chưa rõ; nghi viêm cầu thận/viêm thận kẽ/bệnh mạch thận; AKI trên CKD G4–G5; không cải thiện sau điều trị nguyên nhân.'];
-  if(why.length)n.unshift('<b class="tdang">Đang có chỉ định lọc máu/hội chẩn cấp: '+why.join('; ')+'.</b>');out.krtNow=why.length>0;
+ /* phân tầng: lọc máu cấp cứu / hội chẩn khẩn / theo dõi đáp ứng nội khoa */
+ {const em=[],ur=[];
+  if(st.has('uremic'))em.push('biến chứng ure huyết');if(st.has('tox'))em.push('ngộ độc chất lọc được');
+  if((kSev||(ecg&&hk))&&refr)em.push('tăng K nặng không đáp ứng điều trị nội khoa');else if(kSev||(ecg&&hk))ur.push('tăng K nặng/biến đổi điện tim – điều trị nội khoa, đánh giá lại K sau 1–2 giờ');
+  if(pe&&refr)em.push('phù phổi/quá tải không đáp ứng lợi tiểu');else if(pe)ur.push('phù phổi – đánh giá đáp ứng lợi tiểu');
+  if(PH!=null&&PH<7.15&&refr)em.push('toan nặng không kiểm soát');else if(PH!=null&&PH<7.15)ur.push('toan nặng');
+  if(anur)ur.push('vô niệu');if(G.s===3)ur.push('AKI giai đoạn 3');if(oligo&&over)ur.push('thiểu niệu kèm quá tải');
+  out.krt=em.length?'emerg':ur.length?'urgent':'monitor';out.krtNow=em.length>0;
+  const n=[];if(em.length)n.push('<b class="tdang">LỌC MÁU CẤP CỨU: '+em.join('; ')+'.</b>');
+  if(ur.length)n.push('<b>Hội chẩn chuyên khoa thận KHẨN</b>: '+ur.join('; ')+'.');
+  if(!em.length&&!ur.length)n.push('<b>Theo dõi đáp ứng điều trị nội khoa</b>; hội chẩn thận nếu nặng lên, nguyên nhân chưa rõ, nghi viêm cầu thận/viêm thận kẽ, AKI trên CKD G4–G5.');
+  n.push('Chỉ định lọc máu cấp (KDIGO 2012 Rec 5.1.1): đe dọa tính mạng do rối loạn dịch, điện giải, toan kiềm – tăng K, toan, quá tải không đáp ứng điều trị nội khoa; biến chứng ure huyết; ngộ độc chất lọc được. <b>Không chỉ định lọc máu chỉ dựa vào một giá trị creatinin hoặc ure</b> (STARRT-AKI 2020).');
   if(anur||oligo)n.push((anur?'Vô niệu':'Thiểu niệu')+': đặt sonde tiểu (loại trừ bí tiểu), đo nước tiểu mỗi giờ.');
-  sec('krt','Hội chẩn chuyên khoa và lọc máu cấp','i-send','dang',[],n);}
- sec('fu','Theo dõi và phục hồi','i-clock','mon',[],['Creatinin, K, Na, HCO3 mỗi 24 giờ (mỗi 6–12 giờ khi K tăng, GĐ 3, đang hồi sức); nước tiểu mỗi giờ; cân bằng dịch, cân nặng.','Pha hồi phục: theo dõi đa niệu, hạ K/Na. Sau ra viện: đánh giá lại sau <b>3 tháng</b> (KDIGO 2012) – hồi phục, CKD mới hoặc CKD nặng lên. Khởi lại thuốc đã tạm ngừng khi ổn định.']);
+  sec('krt','Lọc máu cấp cứu / hội chẩn / theo dõi','i-send','dang',[],n);}
+ sec('fu','Theo dõi và phục hồi','i-clock','mon',[],['Creatinin, K, Na, HCO3 mỗi 24 giờ (dày hơn khi K tăng, GĐ 3, đang hồi sức); nước tiểu mỗi giờ; cân bằng dịch, cân nặng.','Pha hồi phục: theo dõi đa niệu, hạ K/Na. Sau ra viện: đánh giá lại sau <b>3 tháng</b> (KDIGO 2012 Rec 2.5) – hồi phục, CKD mới hoặc nặng lên. Khởi lại thuốc đã tạm ngừng khi ổn định.']);
  return out;}
 Object.assign(RXD,{
  lr:{n:'Ringer lactat (dịch tinh thể cân bằng)',k:'lr',str:'Chai 500 mL',start:'Bolus 250–500 mL trong 15–30 phút',maint:'Nhắc lại bolus nếu còn đáp ứng dịch',max:'Dừng khi hết đáp ứng dịch hoặc có dấu quá tải',route:'Truyền TM',freq:'Theo đáp ứng',renal:'Chứa K 4 mmol/L – dùng được khi K tăng nhẹ',ci:'Quá tải dịch, phù phổi',lab:'Đánh giá lâm sàng sau MỖI bolus; creatinin, điện giải sau 6–12 giờ',rv:true,src:['kdigo_aki12']},
@@ -1147,11 +1213,12 @@ function outHTML(out,c,deep){let h=out.alerts.map(a=>'<div class="note t-'+a[0]+
  return h;}
 const strip=t=>String(t).replace(/<\/?[a-zA-Z][^>]*>/g,'').replace(/\s+/g,' ').trim();
 function outText(title,head,out,c){const L=[title+' – '+new Date().toLocaleDateString('vi-VN'),head,'(Hỗ trợ quyết định – bác sĩ kiểm tra trước khi kê đơn; mục "Chờ kiểm duyệt" chưa được thẩm định chuyên môn)'];
- out.alerts.forEach(a=>L.push('! '+strip(a[1])));const rx=[],hold=[],cons=[];
+ out.alerts.forEach(a=>L.push('! '+strip(a[1])));const rx=[],alt=[],hold=[],cons=[];
  out.sections.forEach(s=>s.items.forEach(it=>{const st=it.r.status,o=drugObj(it,c);
-  if(!it.nocard&&STS[st][2])rx.push('• ['+STS[st][0]+'] '+o.n+(o.start?' – khởi đầu '+strip(o.start):'')+(o.maint?'; duy trì '+strip(o.maint):'')+(o.use?'; '+o.use:'')+(o.lab?'. Kiểm tra: '+strip(o.lab):'')+((o.rv||it.r.rv)?' [chờ kiểm duyệt]':''));
+  if(!it.nocard&&st==='alt')alt.push('• '+o.n+(o.start?' – khởi đầu '+strip(o.start):'')+(o.use?'; '+o.use:'')+' ('+strip(it.r.why)+')');
+  else if(!it.nocard&&STS[st][2])rx.push('• ['+STS[st][0]+'] '+o.n+(o.start?' – khởi đầu '+strip(o.start):'')+(o.maint?'; duy trì '+strip(o.maint):'')+(o.use?'; '+o.use:'')+(o.lab?'. Kiểm tra: '+strip(o.lab):'')+((o.rv||it.r.rv)?' [chờ kiểm duyệt]':''));
   else if(st==='hold')hold.push((it.label||o.n)+': '+strip(it.r.why));else if(st==='consult')cons.push((it.label||o.n)+': '+strip(it.r.why));}));
- if(rx.length){L.push('','THUỐC ĐỀ XUẤT');L.push(...rx);}if(hold.length){L.push('','TẠM NGỪNG / NGỪNG');[...new Set(hold)].forEach(x=>L.push('• '+x));}if(cons.length){L.push('','CẦN HỘI CHẨN');[...new Set(cons)].forEach(x=>L.push('• '+x));}
+ if(rx.length){L.push('','THUỐC ĐỀ XUẤT');L.push(...rx);}if(alt.length){L.push('','LỰA CHỌN THAY THẾ (chỉ dùng MỘT thuốc thay cho thuốc ưu tiên cùng nhóm – không phối hợp)');L.push(...alt);}if(hold.length){L.push('','TẠM NGỪNG / NGỪNG');[...new Set(hold)].forEach(x=>L.push('• '+x));}if(cons.length){L.push('','CẦN HỘI CHẨN');[...new Set(cons)].forEach(x=>L.push('• '+x));}
  L.push('','XỬ TRÍ KHÁC');out.sections.forEach(s=>{if(s.notes.length)L.push('- '+s.title+': '+s.notes.map(strip).join(' '));});return L.join('\n');}
 RENALX.outText=outText;
 const chip=(w,k,v,l,on,tone,rad)=>'<button class="chip'+(rad?' rad':'')+(tone?' t-'+tone:'')+(on?' on':'')+'" data-act="w:'+w+':'+k+'~'+v+'" aria-pressed="'+!!on+'"><span class="bx"></span>'+l+'</button>';
@@ -1162,8 +1229,8 @@ function bindInputs(el,get,draw){el.oninput=ev=>{const t=ev.target;if(!t.dataset
 const deep=()=>typeof store!=='undefined'&&store.mode==='deep';
 /* ---------- CKD UI ---------- */
 const GL=[['G1','G1 ≥ 90'],['G2','G2 60–89'],['G3a','G3a 45–59'],['G3b','G3b 30–44'],['G4','G4 15–29'],['G5','G5 < 15'],['HD','Chạy thận nhân tạo'],['PD','Lọc màng bụng']];
-const CM=[['htn','Tăng huyết áp'],['t2d','ĐTĐ type 2'],['t1d','ĐTĐ type 1'],['hfr','Suy tim EF < 40%'],['hfp','Suy tim EF ≥ 40%'],['ascvd','Bệnh tim mạch xơ vữa'],['edema','Phù, quá tải dịch'],['hk','Tăng kali máu'],['anemia','Thiếu máu'],['acid','Toan chuyển hóa'],['mbd','Rối loạn khoáng chất – xương'],['gout','Gút có triệu chứng'],['hua','Tăng acid uric không triệu chứng'],['sick','Ốm cấp / mất nước'],['hypot','Tụt HA có triệu chứng'],['uremic','Triệu chứng ure huyết'],['preg','Có thai / dự định có thai']];
-const MED=[['acei','ACEi'],['arb','ARB'],['sglt2','SGLT2i'],['finer','Finerenone'],['smra','Spironolacton/eplerenon'],['glp1','GLP-1 RA'],['metf','Metformin'],['ins','Insulin'],['su','Sulfonylurê'],['ccb','Chẹn kênh calci'],['bb','Chẹn beta'],['loop','Lợi tiểu quai'],['thz','Thiazide'],['statin','Statin'],['asa','Aspirin'],['bicarb','Natri bicarbonat'],['iron','Sắt'],['esa','ESA'],['vitd','Calcitriol'],['allo','Allopurinol'],['nsaid','NSAID'],['ksup','Bổ sung kali']];
+const CM=[['htn','Tăng huyết áp'],['t2d','ĐTĐ type 2'],['t1d','ĐTĐ type 1'],['hfr','Suy tim EF < 40%'],['hfp','Suy tim EF ≥ 40%'],['ascvd','Bệnh tim mạch xơ vữa'],['edema','Phù, quá tải dịch'],['hk','Tăng kali máu'],['anemia','Thiếu máu'],['acid','Toan chuyển hóa'],['mbd','Rối loạn khoáng chất – xương'],['gout','Gút có triệu chứng'],['hua','Tăng acid uric không triệu chứng'],['sick','Ốm cấp / mất nước'],['hypot','Tụt HA có triệu chứng'],['uremic','Triệu chứng ure huyết'],['preg','Có thai / dự định có thai'],['angio','Tiền sử phù mạch']];
+const MED=[['acei','ACEi'],['arb','ARB'],['sglt2','SGLT2i'],['finer','Finerenone'],['smra','Spironolacton/eplerenon'],['glp1','GLP-1 RA'],['metf','Metformin'],['ins','Insulin'],['su','Sulfonylurê'],['ccb','Chẹn kênh calci'],['bb','Chẹn beta'],['loop','Lợi tiểu quai'],['thz','Thiazide'],['statin','Statin'],['asa','Aspirin'],['bicarb','Natri bicarbonat'],['iron','Sắt'],['esa','ESA'],['vitd','Calcitriol'],['allo','Allopurinol'],['nsaid','NSAID'],['ksup','Bổ sung kali'],['dpp4','DPP-4i'],['cyp3a4','Thuốc ức chế CYP3A4 mạnh']];
 const C0=()=>({dur:null,g:null,a:null,mk:false,cm:new Set(),med:new Set(),v:{},sex:null,cru:'umol',showCalc:false,edeg:null,pe:false});let C=C0(),lastC=null;
 const ckIn=()=>({dur:C.dur,g:C.g,a:C.a,mk:C.mk,cm:[...C.cm],med:[...C.med],v:C.v,sex:C.sex,cru:C.cru,edeg:C.edeg,pe:C.pe});
 function ckdDraw(){const el=document.getElementById('ckdW');if(!el)return;const v=C.v,W='ckdplan',has=k=>C.cm.has(k);const out=ckdEngine(ckIn()),c=out.ctx;lastC=out;const dial=['HD','PD'].includes(C.g);
@@ -1173,7 +1240,7 @@ function ckdDraw(){const el=document.getElementById('ckdW');if(!el)return;const 
  if(!dial){h+='<div class="pfrow">'+fld('ck_egfr','Nhập eGFR','',v.egfr,'hoặc chọn nhóm')+'<button class="ibtn pcalcb" data-act="w:ckdplan:calc~1" aria-expanded="'+C.showCalc+'">'+ic('i-calc','sm')+'Tính từ creatinin</button></div>';
   if(C.showCalc)h+='<div class="psub">'+grp('Giới',chip(W,'sex','m','Nam',C.sex==='m','',1)+chip(W,'sex','f','Nữ',C.sex==='f','',1))+'<div class="pfrow">'+fld('ck_age','Tuổi','năm',v.age)+fld('ck_cr','Creatinin',C.cru==='umol'?'µmol/L':'mg/dL',v.cr)+'<div class="chips">'+chip(W,'cru','umol','µmol/L',C.cru==='umol','',1)+chip(W,'cru','mg','mg/dL',C.cru==='mg','',1)+'</div></div>'+(c.eg!=null&&c.egSrc!=='nhập'?'<p class="pres">eGFR <b>'+f1(c.eg,0)+'</b> mL/phút/1,73 m² (CKD-EPI 2021) → <b>'+c.G+'</b></p>':'')+'</div>';
   h+=grp('Albumin niệu (UACR)',chip(W,'a','A1','A1 < 30 mg/g',C.a==='A1','',1)+chip(W,'a','A2','A2 30–300',C.a==='A2','caut',1)+chip(W,'a','A3','A3 > 300',C.a==='A3','dang',1)+chip(W,'a','NA','Chưa có kết quả',C.a==='NA','',1));
-  if(C.a==='A2')h+='<div class="pfrow">'+fld('ck_uacr','UACR (nếu có)','mg/g',v.uacr,'tùy chọn')+'</div>';
+  h+='<div class="pfrow">'+fld('ck_uacr','UACR (nếu có – tự xếp A1–A3)','mg/g',v.uacr,'tùy chọn')+'</div>';
   if((c.G==='G1'||c.G==='G2')&&C.a!=='A2'&&C.a!=='A3')h+=grp('Dấu tổn thương thận khác',chip(W,'mk','1','Có (cặn niệu, hình ảnh, mô học, ghép thận…)',C.mk,'',0));}
  h+='<div class="cgrp"><span>Thông số chính <small>ô trống = chưa có kết quả</small></span><div class="pfgrid">'+fld('ck_sbp','HA tâm thu','mmHg',v.sbp)+fld('ck_k','Kali máu','mmol/L',v.k)+(C.showCalc?'':fld('ck_age','Tuổi','năm',v.age))+'</div></div>';
  h+=grp('Tình trạng kèm theo',CM.map(x=>chip(W,'cm',x[0],x[1],has(x[0]),['hk','preg','uremic'].includes(x[0])?'dang':['edema','anemia','sick','hypot'].includes(x[0])?'caut':'',0)).join(''),'chọn nhiều');
@@ -1181,7 +1248,10 @@ function ckdDraw(){const el=document.getElementById('ckdW');if(!el)return;const 
  if(has('edema')){h+=grp('Quá tải dịch',chip(W,'edeg','mild','Phù nhẹ',C.edeg==='mild','',1)+chip(W,'edeg','mod','Phù vừa',C.edeg==='mod','caut',1)+chip(W,'edeg','gen','Phù toàn thân',C.edeg==='gen','dang',1)+chip(W,'cm','dysp','Khó thở/ran phổi',has('dysp'),'caut',0)+chip(W,'pe','1','Phù phổi cấp',C.pe,'dang',0));h+='<div class="pfgrid">'+fld('ck_uo','Nước tiểu','mL/24 giờ',v.uo)+'</div>';}
  let L='';if(has('acid')||c.acid)L+=fld('ck_hco3','HCO3','mmol/L',v.hco3);if(has('anemia')||c.anemia)L+=fld('ck_hb','Hb','g/dL',v.hb)+fld('ck_ferr','Ferritin','ng/mL',v.ferr)+fld('ck_tsat','TSAT','%',v.tsat);if(has('mbd')||c.mbd)L+=fld('ck_p','Phosphat','mmol/L',v.p)+fld('ck_ca','Calci hiệu chỉnh','mmol/L',v.ca)+fld('ck_pth','PTH','pg/mL',v.pth)+fld('ck_d25','25(OH)D','ng/mL',v.d25);
  if(L)h+='<div class="cgrp"><span>Xét nghiệm theo biến chứng</span><div class="pfgrid">'+L+'</div></div>';
- if(has('anemia')||c.anemia)h+=grp('Thiếu máu',chip(W,'cm','excl','Đã loại trừ nguyên nhân khác',has('excl'),'prio',0)+chip(W,'cm','infx','Đang nhiễm khuẩn',has('infx'),'caut',0)+chip(W,'cm','cancer','Ung thư/tiền sử đột quỵ',has('cancer'),'caut',0)+(C.showCalc?'':chip(W,'sex','m','Nam',C.sex==='m','',1)+chip(W,'sex','f','Nữ',C.sex==='f','',1)));
+ if(has('anemia')||c.anemia)h+=grp('Thiếu máu',chip(W,'cm','excl','Đã loại trừ nguyên nhân khác',has('excl'),'prio',0)+chip(W,'cm','infx','Đang nhiễm khuẩn',has('infx'),'caut',0)+chip(W,'cm','cancer','Ung thư đang hoạt động',has('cancer'),'caut',0)+chip(W,'cm','thromb','Đột quỵ/huyết khối gần đây',has('thromb'),'dang',0)+chip(W,'cm','uhtn','THA không kiểm soát',has('uhtn'),'dang',0)+(C.showCalc?'':chip(W,'sex','m','Nam',C.sex==='m','',1)+chip(W,'sex','f','Nữ',C.sex==='f','',1)));
+ if(C.med.has('acei')||C.med.has('arb')){h+=grp('ACEi/ARB đang dùng',chip(W,'med','rasmax','Đã ở liều tối đa dung nạp',C.med.has('rasmax'),'prio',0));h+='<div class="pfgrid">'+fld('ck_crr','Creatinin tăng sau khởi trị/tăng liều','%',v.crr,'nếu có')+'</div>';}
+ if(has('t2d')||has('t1d'))h+=grp('Đái tháo đường',chip(W,'cm','hypo','Hạ đường huyết gần đây',has('hypo'),'caut',0));
+ if(has('mbd')||c.mbd)h+=grp('Diễn biến khoáng – xương',chip(W,'cm','ppers','P tăng kéo dài/tiến triển (≥ 2 lần đo)',has('ppers'),'caut',0)+chip(W,'cm','pthup','PTH tăng tiến triển',has('pthup'),'caut',0));
  h+=grp('Thuốc đang dùng',MED.map(x=>chip(W,'med',x[0],x[1],C.med.has(x[0]),x[0]==='nsaid'?'caut':'',0)).join(''),'để quyết định tiếp tục hay khởi trị');
  h+='<div class="pout">';
  if(out.status==='acute')h+='<div class="note t-caut">'+ic('i-alert','sm')+'<span><b>Chưa đủ 3 tháng – chưa chẩn đoán bệnh thận mạn.</b> Đánh giá như <button class="lnkb" data-act="open" data-id="aki" data-view="t:now">tổn thương thận cấp</button> hoặc bệnh thận cấp; lặp lại creatinin, UACR, xác nhận sau 3 tháng.</span></div>';
@@ -1203,7 +1273,7 @@ EXTW.ckdplan={html:()=>'<div class="card pw" id="ckdW"></div>',after(){const el=
   else C[k]=C[k]===val?null:val;
   ckdDraw();}};
 /* ---------- AKI UI ---------- */
-const AST=[['dehyd','Mất nước / giảm thể tích'],['hypot','Tụt huyết áp'],['shock','Sốc'],['sepsis','Nhiễm trùng huyết'],['olig','Thiểu niệu'],['anur','Vô niệu'],['edema','Phù, quá tải dịch'],['pe','Phù phổi'],['hk','Tăng kali máu'],['ecg','Biến đổi điện tim do K'],['acid','Toan chuyển hóa'],['post','Tắc nghẽn đường tiết niệu'],['drug','Nghi độc tính thuốc'],['ckd','AKI trên nền CKD'],['gn','Nghi viêm cầu thận'],['ain','Nghi viêm thận kẽ'],['uremic','Biến chứng ure huyết'],['tox','Ngộ độc chất lọc được']];
+const AST=[['dehyd','Mất nước / giảm thể tích'],['hypot','Tụt huyết áp'],['shock','Sốc'],['sepsis','Nhiễm trùng huyết'],['olig','Thiểu niệu'],['anur','Vô niệu'],['edema','Phù, quá tải dịch'],['pe','Phù phổi'],['hk','Tăng kali máu'],['ecg','Biến đổi điện tim do K'],['acid','Toan chuyển hóa'],['post','Tắc nghẽn đường tiết niệu'],['drug','Nghi độc tính thuốc'],['ckd','AKI trên nền CKD'],['gn','Nghi viêm cầu thận'],['ain','Nghi viêm thận kẽ'],['uremic','Biến chứng ure huyết'],['tox','Ngộ độc chất lọc được'],['hf','Suy tim'],['refr','Không đáp ứng điều trị nội khoa']];
 const AMED=[['ras','ACEi/ARB/ARNI'],['mra','Kháng aldosteron'],['sglt2','SGLT2i'],['diu','Lợi tiểu'],['nsaid','NSAID'],['metf','Metformin'],['amg','Aminoglycosid'],['vanco','Vancomycin'],['contrast','Cản quang gần đây']];
 const A0=()=>({u:'umol',tw:null,vol:null,st:new Set(),med:new Set(),krt:false,v:{}});let K_=A0(),lastA=null;
 const akIn=()=>({u:K_.u,tw:K_.tw,vol:K_.vol,st:[...K_.st],med:[...K_.med],krt:K_.krt,v:K_.v});
@@ -1215,7 +1285,7 @@ function akiDraw(){const el=document.getElementById('akiW');if(!el)return;const 
  h+='<div class="pfgrid">'+fld('ak_uml','Nước tiểu','mL',v.uml)+fld('ak_uh','Trong','giờ',v.uh)+((nv(v.uml)!=null||nv(v.uh)!=null||nv(v.wt)!=null)?fld('ak_wt','Cân nặng','kg',v.wt):'')+fld('ak_sbp','HA tâm thu','mmHg',v.sbp)+fld('ak_k','Kali máu','mmol/L',v.k)+'</div>';
  h+=grp('Tình trạng dịch',chip(W,'vol','hypo','Giảm thể tích',K_.vol==='hypo','caut',1)+chip(W,'vol','eu','Bình thường',K_.vol==='eu','',1)+chip(W,'vol','over','Quá tải',K_.vol==='over','dang',1));
  h+=grp('Tình trạng lâm sàng',AST.map(x=>chip(W,'st',x[0],x[1],st(x[0]),['shock','pe','ecg','uremic','tox','anur'].includes(x[0])?'dang':['dehyd','hypot','sepsis','hk','edema'].includes(x[0])?'caut':'',0)).join('')+chip(W,'krt','1','Đã lọc máu',K_.krt,'dang',0),'chọn nhiều');
- if(st('acid')||nv(v.ph)!=null||nv(v.hco3)!=null)h+='<div class="pfgrid">'+fld('ak_ph','pH máu','',v.ph)+fld('ak_hco3','HCO3','mmol/L',v.hco3)+'</div>';
+ if(st('acid')||nv(v.ph)!=null||nv(v.hco3)!=null){h+='<div class="pfgrid">'+fld('ak_ph','pH máu','',v.ph)+fld('ak_pco2','PaCO2','mmHg',v.pco2)+fld('ak_hco3','HCO3','mmol/L',v.hco3)+'</div>';h+=grp('Loại toan',chip(W,'st','lactic','Toan lactic',st('lactic'),'',0)+chip(W,'st','dka','Toan ceton ĐTĐ',st('dka'),'',0)+chip(W,'st','gi','Mất HCO3 (tiêu chảy, toan ống thận)',st('gi'),'',0));}
  h+=grp('Thuốc đang dùng',AMED.map(x=>chip(W,'med',x[0],x[1],K_.med.has(x[0]),'',0)).join(''));
  h+='<div class="pout">';
  if(out.status==='miss')h+=out.alerts.map(a=>'<div class="note t-'+a[0]+'">'+ic('i-alert','sm')+'<span>'+a[1]+'</span></div>').join('')+'<div class="pmiss">'+ic('i-info')+'<div><b>Chưa đủ dữ liệu – chưa hiển thị phác đồ</b><ul>'+out.miss.map(m=>'<li>'+m+'</li>').join('')+'</ul>'+(G.info.length?'<p>'+G.info.join(' ')+'</p>':'')+'</div></div>';
@@ -1243,98 +1313,154 @@ D.aki.summary='Xây dựng lại theo KDIGO 2012 (bản chính thức hiện hà
 D.aki.refs=[...new Set(['kdigo_aki12','ukka_k26','bicaricu2','starrt20','byt3931',...(D.aki.refs||[])])];
 D.aki.calcs=[...new Set([...(D.aki.calcs||[]),'vasopump','vauc','crcl','fena'])];D.ckd.calcs=[...new Set([...(D.ckd.calcs||[]),'kfre','crcl','egfr'])];
 
-/* Bộ tình huống kiểm thử CKD/AKI – dùng chung cho node và trang kiểm duyệt */
+/* Bộ tình huống kiểm thử CKD/AKI v2.9.1 – kết quả kỳ vọng lấy từ tài liệu ghi ở trường "src" (không suy ra từ thuật toán) */
 const SCN=[];(()=>{const R=RENALX;
-const m=(k,s)=>o=>o.meds[k]===s, no=k=>o=>!(k in o.meds), st=s=>o=>o.status===s;
+const m=(k,s)=>o=>o.meds[k]===s, mi=(k,a)=>o=>a.includes(o.meds[k]), no=k=>o=>!(k in o.meds), st=s=>o=>o.status===s;
 const cards=o=>o.sections.flatMap(s=>s.items.filter(i=>!i.nocard&&R.STS[i.r.status][2]).map(i=>i.d));
 const secs=o=>o.sections.map(s=>s.key);const txt=o=>R.outText('T','h',o,o.ctx||{eg:null});
-const XC=[['mỗi thẻ đề xuất có trạng thái đề xuất',x=>x.sections.every(s=>s.items.every(i=>i.nocard||R.STS[i.r.status][2]))],['không thuốc nào xuất hiện ở 2 thẻ',x=>{const c=cards(x).filter(d=>d!=='furo');return new Set(c).size===c.length}]];
-SCN.push({e:'ck',name:'C01 ca của bác sĩ: G5 eGFR9 A3 K5.6 THA ĐTĐ phù, chưa ACEi/ARB',inp:{g:'G5',a:'A3',cm:['htn','t2d','edema'],v:{egfr:9,k:5.6}},checks:[['RAS chưa đủ điều kiện (K>5.0)',m('ras','notyet')],['không có thẻ losartan',x=>!cards(x).includes('losar')],['SGLT2i không khởi trị',m('sglt2','notyet')],['finerenone không khởi trị',m('finer','notyet')],['metformin CCĐ',m('metf','ci')],['lợi tiểu quai ưu tiên',m('loop','prio')],['chất gắn K ưu tiên',m('binder','prio')],['bản sao chép không có Losartan',x=>!txt(x).includes('Losartan')],['cảnh báo G5 chưa lọc máu',x=>x.alerts.some(a=>a[1].includes('G5 chưa lọc máu'))],['mục tăng K trước mục bảo vệ thận',x=>secs(x).indexOf('hk')<secs(x).indexOf('reno')]]});
-SCN.push({e:'ck',name:'C02 như C01 nhưng ĐANG dùng ARB',inp:{g:'G5',a:'A3',cm:['htn','t2d','edema'],med:['arb'],v:{egfr:9,k:5.6}},checks:[['RAS tiếp tục',m('ras','cont')],['có thẻ losartan (tiếp tục)',x=>cards(x).includes('losar')]]});
-SCN.push({e:'ck',name:'C03 G5 chưa lọc, K 4,5, chưa dùng RAS',inp:{g:'G5',a:'A3',cm:['htn'],v:{egfr:9,k:4.5}},checks:[['RAS cần hội chẩn',m('ras','consult')],['không thẻ losartan',x=>!cards(x).includes('losar')]]});
-SCN.push({e:'ck',name:'C04 G3a A2 ĐTĐ K4,5 đang ARB',inp:{a:'A2',cm:['t2d'],med:['arb','metf'],v:{egfr:50,k:4.5,age:60}},checks:[['RAS ưu tiên',m('ras','prio')],['SGLT2i ưu tiên',m('sglt2','prio')],['finerenone phối hợp',m('finer','comb')],['GLP1 phối hợp',m('glp1','comb')],['metformin tiếp tục',m('metf','cont')],['statin ưu tiên',m('statin','prio')],['liều finerenone 10 mg',x=>R.drugObj({d:'finer'},x.ctx).start.startsWith('10')]]});
-SCN.push({e:'ck',name:'C05 như C04, K 5,2',inp:{a:'A2',cm:['t2d'],med:['arb'],v:{egfr:50,k:5.2}},checks:[['finerenone chưa đủ ĐK',m('finer','notyet')],['RAS tiếp tục (không tăng liều)',m('ras','cont')]]});
-SCN.push({e:'ck',name:'C06 eGFR 22 ĐTĐ A3',inp:{a:'A3',cm:['t2d'],v:{egfr:22,k:4.6}},checks:[['SGLT2i ưu tiên',m('sglt2','prio')],['chỉ empagliflozin (dapa cần ≥25)',x=>cards(x).includes('empa')&&!cards(x).includes('dapa')],['RAS ưu tiên liều thấp',x=>x.meds.ras==='prio'&&R.drugObj({d:'losar'},x.ctx).start.startsWith('25')]]});
-SCN.push({e:'ck',name:'C07a eGFR 18 chưa dùng SGLT2i',inp:{a:'A3',cm:['t2d'],v:{egfr:18,k:4.6}},checks:[['không khởi trị',m('sglt2','notyet')]]});
-SCN.push({e:'ck',name:'C07b eGFR 18 đang dùng SGLT2i',inp:{a:'A3',cm:['t2d'],med:['sglt2'],v:{egfr:18,k:4.6}},checks:[['tiếp tục',m('sglt2','cont')]]});
-SCN.push({e:'ck',name:'C08 sát ngưỡng eGFR = 20',inp:{a:'A1',cm:['t2d'],v:{egfr:20,k:4.6}},checks:[['SGLT2i khởi trị được',m('sglt2','prio')]]});
-SCN.push({e:'ck',name:'C09a finerenone eGFR 25, K 5,0',inp:{a:'A2',cm:['t2d'],med:['arb'],v:{egfr:25,k:5.0}},checks:[['đủ điều kiện',m('finer','comb')]]});
-SCN.push({e:'ck',name:'C09b finerenone K 5,1',inp:{a:'A2',cm:['t2d'],med:['arb'],v:{egfr:25,k:5.1}},checks:[['chưa đủ',m('finer','notyet')]]});
-SCN.push({e:'ck',name:'C09c finerenone eGFR 24',inp:{a:'A2',cm:['t2d'],med:['arb'],v:{egfr:24,k:4.5}},checks:[['chưa đủ',m('finer','notyet')]]});
-SCN.push({e:'ck',name:'C10 G1 A1 không dấu tổn thương',inp:{g:'G1',a:'A1'},checks:[['không đủ tiêu chuẩn CKD',st('notckd')]]});
-SCN.push({e:'ck',name:'C11 G2 A1 có dấu tổn thương + THA',inp:{g:'G2',a:'A1',mk:true,cm:['htn'],v:{k:4.2,sbp:145}},checks:[['phác đồ',st('ok')],['RAS phối hợp (lựa chọn đầu tay)',m('ras','comb')],['CCB phối hợp',m('ccb','comb')]]});
-SCN.push({e:'ck',name:'C12 G3a A1 không ĐTĐ/THA',inp:{a:'A1',v:{egfr:50,k:4.2}},checks:[['không RAS',no('ras')],['không SGLT2i',no('sglt2')]]});
-SCN.push({e:'ck',name:'C13 G3b A1 không ĐTĐ',inp:{a:'A1',v:{egfr:40,k:4.2}},checks:[['SGLT2i phối hợp (2B)',m('sglt2','comb')]]});
-SCN.push({e:'ck',name:'C14 thiếu xác nhận 3 tháng',inp:{dur:null,g:'G3a',a:'A2'},checks:[['thiếu dữ liệu',st('miss')]]});
-SCN.push({e:'ck',name:'C15 chưa đủ 3 tháng',inp:{dur:'n',g:'G3a',a:'A2'},checks:[['chuyển AKI/AKD',st('acute')]]});
-SCN.push({e:'ck',name:'C16 chạy thận + ĐTĐ + thiếu máu',inp:{g:'HD',cm:['t2d','anemia'],med:['metf','sglt2'],v:{hb:9,ferr:300,tsat:20,k:5.0}},checks:[['metformin CCĐ',m('metf','ci')],['SGLT2i tạm ngừng/ngừng',m('sglt2','hold')],['statin không khởi trị',m('statin','noind')],['sắt TM ưu tiên',m('iron','prio')],['thẻ sắt sucrose',x=>cards(x).includes('ironsuc')],['ESA chưa (còn thiếu sắt)',m('esa','notyet')],['không mục bảo vệ thận',x=>!secs(x).includes('reno')]]});
-SCN.push({e:'ck',name:'C17 lọc màng bụng đang ARB',inp:{g:'PD',cm:['htn'],med:['arb'],v:{k:4.0}},checks:[['tiếp tục',m('ras','cont')],['mục đặc thù PD',x=>secs(x).includes('dial')]]});
-SCN.push({e:'ck',name:'C18 chạy thận vô niệu đang lợi tiểu',inp:{g:'HD',cm:['edema'],med:['loop'],v:{uo:50}},checks:[['lợi tiểu không có chỉ định',m('loop','noind')]]});
-SCN.push({e:'ck',name:'C19 K 6,7',inp:{a:'A3',cm:['htn'],med:['arb'],v:{egfr:35,k:6.7}},checks:[['cảnh báo cấp cứu',x=>x.alerts.some(a=>a[1].includes('CẤP CỨU'))],['chất gắn K cấp cứu',m('binder','er')],['mục cấp cứu đứng đầu',x=>secs(x)[0]==='er'],['RAS tạm ngừng',m('ras','hold')]]});
-SCN.push({e:'ck',name:'C20 K 6,2 đang ARB',inp:{a:'A3',cm:['htn'],med:['arb'],v:{egfr:35,k:6.2}},checks:[['RAS tạm ngừng',m('ras','hold')],['cảnh báo 6,0–6,4',x=>x.alerts.some(a=>a[1].includes('6,0–6,4'))]]});
-SCN.push({e:'ck',name:'C21 có thai + A3',inp:{a:'A3',cm:['preg'],v:{egfr:60,k:4}},checks:[['RAS CCĐ',m('ras','ci')],['không thẻ losartan',x=>!cards(x).includes('losar')]]});
-SCN.push({e:'ck',name:'C22 đang ACEi + ARB',inp:{a:'A2',cm:['htn'],med:['acei','arb'],v:{egfr:60,k:4}},checks:[['CCĐ phối hợp',m('ras','ci')]]});
-SCN.push({e:'ck',name:'C23 suy tim EF giảm eGFR 45',inp:{a:'A1',cm:['hfr'],v:{egfr:45,k:4.6}},checks:[['MRA phối hợp',m('smra','comb')],['chẹn beta phối hợp',m('bb','comb')],['SGLT2i ưu tiên',m('sglt2','prio')],['RAS ưu tiên',m('ras','prio')]]});
-SCN.push({e:'ck',name:'C24 suy tim eGFR 28',inp:{a:'A1',cm:['hfr'],v:{egfr:28,k:4.6}},checks:[['MRA chưa đủ',m('smra','notyet')]]});
-SCN.push({e:'ck',name:'C25 finerenone + spironolacton',inp:{a:'A2',cm:['t2d'],med:['finer','smra','arb'],v:{egfr:50,k:4.5}},checks:[['finerenone CCĐ',m('finer','ci')]]});
-SCN.push({e:'ck',name:'C26 thiếu máu thiếu sắt ND',inp:{a:'A2',cm:['anemia'],v:{egfr:40,hb:9.5,ferr:80,tsat:18}},checks:[['sắt ưu tiên',m('iron','prio')],['ESA chưa',m('esa','notyet')],['thẻ sắt uống',x=>cards(x).includes('fes')]]});
-SCN.push({e:'ck',name:'C27a đủ sắt, chưa loại trừ nguyên nhân',inp:{a:'A2',cm:['anemia'],v:{egfr:40,hb:9.5,ferr:400,tsat:30}},checks:[['ESA chưa',m('esa','notyet')]]});
-SCN.push({e:'ck',name:'C27b đủ sắt, đã loại trừ',inp:{a:'A2',cm:['anemia','excl'],v:{egfr:40,hb:9.5,ferr:400,tsat:30}},checks:[['ESA ưu tiên',m('esa','prio')]]});
-SCN.push({e:'ck',name:'C28 Hb 10,5',inp:{a:'A2',cm:['anemia','excl'],v:{egfr:40,hb:10.5,ferr:400,tsat:30}},checks:[['ESA không chỉ định',m('esa','noind')]]});
-SCN.push({e:'ck',name:'C29 ferritin 800',inp:{a:'A2',cm:['anemia'],v:{egfr:40,hb:9,ferr:800,tsat:30}},checks:[['không bổ sung sắt',m('iron','noind')]]});
-SCN.push({e:'ck',name:'C30a HCO3 16 tự kích hoạt',inp:{a:'A2',v:{egfr:40,hco3:16}},checks:[['bicarbonat ưu tiên',m('bicarb','prio')]]});
-SCN.push({e:'ck',name:'C30b HCO3 20',inp:{a:'A2',v:{egfr:40,hco3:20}},checks:[['không thuốc',m('bicarb','noind')]]});
-SCN.push({e:'ck',name:'C30c chọn toan chưa có HCO3',inp:{a:'A2',cm:['acid'],v:{egfr:40}},checks:[['cần HCO3',m('bicarb','notyet')]]});
-SCN.push({e:'ck',name:'C31 tăng P + tăng Ca',inp:{a:'A2',cm:['mbd'],v:{egfr:20,p:1.9,ca:2.7,pth:300}},checks:[['gắn P ưu tiên',m('pbind','prio')],['thẻ sevelamer',x=>cards(x).includes('sevel')],['không thẻ calci carbonat',x=>!cards(x).includes('caco3')],['calcitriol hội chẩn',m('vitd','consult')]]});
-SCN.push({e:'ck',name:'C32a 55 tuổi eGFR 50',inp:{a:'A1',cm:['htn'],v:{egfr:50,age:55,k:4}},checks:[['statin ưu tiên',m('statin','prio')]]});
-SCN.push({e:'ck',name:'C32b 40 tuổi không ĐTĐ',inp:{a:'A2',v:{egfr:50,age:40,k:4}},checks:[['statin không chỉ định',m('statin','noind')]]});
-SCN.push({e:'ck',name:'C32c chưa có tuổi',inp:{a:'A2',v:{egfr:50,k:4}},checks:[['statin cần tuổi',m('statin','notyet')]]});
-SCN.push({e:'ck',name:'C33a gút',inp:{a:'A2',cm:['gout'],v:{egfr:25}},checks:[['allopurinol ưu tiên',m('allo','prio')],['liều 50 mg khi eGFR<30',x=>R.drugObj({d:'allo'},x.ctx).start.startsWith('50')]]});
-SCN.push({e:'ck',name:'C33b tăng acid uric không triệu chứng',inp:{a:'A2',cm:['hua'],v:{egfr:25}},checks:[['không điều trị',m('allo','noind')]]});
-SCN.push({e:'ck',name:'C34 đang NSAID',inp:{a:'A2',med:['nsaid'],v:{egfr:40}},checks:[['ngừng NSAID',m('nsaid','hold')],['mục CCĐ/ngừng có',x=>secs(x).includes('ci')]]});
-SCN.push({e:'ck',name:'C35 ĐTĐ type 1',inp:{a:'A3',cm:['t1d'],v:{egfr:40,k:4.5}},checks:[['SGLT2i hội chẩn',m('sglt2','consult')],['RAS ưu tiên',m('ras','prio')]]});
-SCN.push({e:'ck',name:'C36 ốm cấp',inp:{a:'A3',cm:['t2d','sick'],med:['sglt2','arb','metf'],v:{egfr:50,k:4.5}},checks:[['SGLT2i tạm ngừng',m('sglt2','hold')],['RAS tạm ngừng',m('ras','hold')],['metformin tạm ngừng',m('metf','hold')]]});
-SCN.push({e:'ck',name:'C37 eGFR từ creatinin',inp:{a:'A2',sex:'m',v:{cr:130,age:60}},checks:[['G3a',x=>x.ctx.G==='G3a'&&Math.round(x.ctx.eg)>=50&&Math.round(x.ctx.eg)<=58]]});
-SCN.push({e:'ck',name:'C38a HA đạt đích',inp:{a:'A1',cm:['htn'],v:{egfr:50,sbp:115,k:4}},checks:[['không thêm CCB',no('ccb')]]});
-SCN.push({e:'ck',name:'C38b HA 150',inp:{a:'A1',cm:['htn'],v:{egfr:50,sbp:150,k:4}},checks:[['CCB phối hợp',m('ccb','comb')],['thiazide phối hợp',m('thz','comb')]]});
-SCN.push({e:'ck',name:'C39 K 5,6 không tích ô',inp:{a:'A2',v:{egfr:40,k:5.6}},checks:[['tự nhận diện tăng K',x=>secs(x).includes('hk')],['chất gắn K ưu tiên',m('binder','prio')]]});
-SCN.push({e:'ck',name:'C40 Hb 9 không tích ô',inp:{a:'A2',v:{egfr:40,hb:9}},checks:[['tự mở mục thiếu máu',x=>secs(x).includes('anemia')],['sắt cần ferritin/TSAT',m('iron','notyet')]]});
-SCN.push({e:'ck',name:'C41a metformin eGFR 40 đang dùng',inp:{a:'A2',cm:['t2d'],med:['metf'],v:{egfr:40,k:4}},checks:[['tiếp tục ½ liều',m('metf','cont')]]});
-SCN.push({e:'ck',name:'C41b metformin eGFR 40 chưa dùng',inp:{a:'A2',cm:['t2d'],v:{egfr:40,k:4}},checks:[['không khởi trị',m('metf','notyet')]]});
-SCN.push({e:'ck',name:'C41c metformin eGFR 50',inp:{a:'A2',cm:['t2d'],v:{egfr:50,k:4}},checks:[['ưu tiên',m('metf','prio')]]});
-SCN.push({e:'ck',name:'C42 G5 phù phổi',inp:{a:'A3',cm:['htn','edema'],pe:true,v:{egfr:12,k:5.0,uo:300}},checks:[['cảnh báo phù phổi',x=>x.alerts.some(a=>a[1].includes('PHÙ PHỔI'))],['lợi tiểu cấp cứu',m('loop','er')],['mục cấp cứu đầu',x=>secs(x)[0]==='er']]});
-SCN.push({e:'ck',name:'C43 triệu chứng ure huyết',inp:{a:'A2',cm:['uremic'],v:{egfr:8,k:5}},checks:[['cảnh báo lọc máu',x=>x.alerts.some(a=>a[1].includes('ure huyết'))]]});
-SCN.push({e:'ck',name:'C44 chọn G4 không có eGFR cụ thể',inp:{g:'G4',a:'A3',cm:['t2d'],v:{k:4.5}},checks:[['SGLT2i cần eGFR cụ thể',m('sglt2','notyet')],['finerenone cần eGFR',m('finer','notyet')]]});
-SCN.push({e:'ck',name:'C45 chưa có K',inp:{a:'A3',v:{egfr:40}},checks:[['RAS cần K',m('ras','notyet')]]});
-SCN.push({e:'ak',name:'A01 không dữ liệu',inp:{},checks:[['thiếu dữ liệu',st('miss')]]});
-SCN.push({e:'ak',name:'A02 mất nước 90→200/48h',inp:{tw:'48h',vol:'hypo',v:{cb:90,cc:200,k:5.1,sbp:100},st:['dehyd']},checks:[['GĐ 2',x=>x.G.s===2],['bù dịch ưu tiên',m('fluid','prio')],['lợi tiểu không chỉ định',m('loop','noind')],['kháng sinh không chỉ định',m('abx','noind')]]});
-SCN.push({e:'ak',name:'A03 phù phổi + K 6,8 + pH 7,1',inp:{tw:'7d',vol:'over',st:['pe','acid'],v:{cb:100,cc:350,k:6.8,ph:7.1}},checks:[['GĐ 3',x=>x.G.s===3],['bù dịch CCĐ',m('fluid','ci')],['lợi tiểu cấp cứu',m('loop','er')],['tăng K cấp cứu',m('kacute','er')],['bicarbonat → hội chẩn (quá tải)',m('bicarb','consult')],['mục đầu = tăng K',x=>secs(x)[0]==='hk'],['chỉ định lọc máu cấp',x=>x.krtNow]]});
-SCN.push({e:'ak',name:'A04 sốc nhiễm khuẩn',inp:{tw:'48h',vol:'hypo',st:['sepsis','shock'],v:{cb:80,cc:190}},checks:[['vận mạch cấp cứu',m('vaso','er')],['bù dịch ưu tiên',m('fluid','prio')],['kháng sinh',m('abx','er')],['mục sốc đầu',x=>secs(x)[0]==='shock']]});
-SCN.push({e:'ak',name:'A05 tắc nghẽn',inp:{tw:'48h',vol:'eu',st:['post'],v:{cb:90,cc:180}},checks:[['mục tắc nghẽn',x=>secs(x).includes('obst')],['không bù dịch thường quy',m('fluid','noind')]]});
-SCN.push({e:'ak',name:'A06 AKI trên CKD 180→400',inp:{tw:'7d',vol:'eu',st:['ckd'],v:{cb:180,cc:400}},checks:[['GĐ 3 (≥ 4 mg/dL)',x=>x.G.s===3]]});
-SCN.push({e:'ak',name:'A07 tăng 15 µmol/48h',inp:{tw:'48h',v:{cb:90,cc:105}},checks:[['chưa đủ tiêu chuẩn',st('none')]]});
-SCN.push({e:'ak',name:'A08 sát ngưỡng +26,5 µmol/48h',inp:{tw:'48h',v:{cb:100,cc:126.5}},checks:[['GĐ 1',x=>x.G.s===1]]});
-SCN.push({e:'ak',name:'A08b +26 µmol',inp:{tw:'48h',v:{cb:100,cc:126}},checks:[['chưa đủ',st('none')]]});
-SCN.push({e:'ak',name:'A09a nước tiểu 0,42/12h',inp:{v:{wt:60,uml:300,uh:12}},checks:[['GĐ 2',x=>x.G.s===2]]});
-SCN.push({e:'ak',name:'A09b nước tiểu 0,42/6h',inp:{v:{wt:60,uml:150,uh:6}},checks:[['GĐ 1',x=>x.G.s===1]]});
-SCN.push({e:'ak',name:'A09c nước tiểu 0,28/24h',inp:{v:{wt:60,uml:400,uh:24}},checks:[['GĐ 3',x=>x.G.s===3]]});
-SCN.push({e:'ak',name:'A09d chỉ 4 giờ',inp:{v:{wt:60,uml:300,uh:4}},checks:[['chưa đủ',st('none')]]});
-SCN.push({e:'ak',name:'A10 vô niệu 12h',inp:{st:['anur'],v:{uh:12,wt:60,uml:0}},checks:[['GĐ 3',x=>x.G.s===3]]});
-SCN.push({e:'ak',name:'A11 đã lọc máu',inp:{krt:true},checks:[['GĐ 3',x=>x.G.s===3]]});
-SCN.push({e:'ak',name:'A12a pH 7,15 GĐ 2',inp:{tw:'48h',vol:'eu',st:['acid'],v:{cb:80,cc:180,ph:7.15}},checks:[['bicarbonat phối hợp',m('bicarb','comb')]]});
-SCN.push({e:'ak',name:'A12b pH 7,15 GĐ 1',inp:{tw:'48h',vol:'eu',st:['acid'],v:{cb:80,cc:130,ph:7.15}},checks:[['không chỉ định',m('bicarb','noind')]]});
-SCN.push({e:'ak',name:'A13 thuốc đang dùng',inp:{tw:'48h',vol:'hypo',med:['ras','nsaid','metf','diu','amg'],v:{cb:80,cc:180}},checks:[['ACEi/ARB tạm ngừng',m('h_ras','hold')],['NSAID ngừng',m('h_nsaid','hold')],['metformin ngừng',m('h_metf','hold')],['lợi tiểu tạm ngừng (giảm thể tích)',m('h_diu','hold')],['aminoglycosid',m('h_amg','hold')]]});
-SCN.push({e:'ak',name:'A13b lợi tiểu khi quá tải',inp:{tw:'48h',vol:'over',med:['diu'],v:{cb:80,cc:180}},checks:[['tiếp tục',m('h_diu','cont')]]});
-SCN.push({e:'ak',name:'A14 nền cũ',inp:{tw:'old',vol:'eu',v:{cb:80,cc:160}},checks:[['tạm tính',x=>x.G.pres&&x.G.s===2]]});
-SCN.push({e:'ak',name:'A15 chỉ có K 7,0',inp:{v:{k:7.0}},checks:[['vẫn hiện xử trí cấp cứu',x=>x.status==='ok'&&secs(x)[0]==='hk']]});
-SCN.push({e:'ak',name:'A16 chưa chọn tình trạng dịch',inp:{tw:'48h',v:{cb:80,cc:180}},checks:[['bù dịch chưa đủ ĐK',m('fluid','notyet')]]});
-SCN.push({e:'ak',name:'A17 vừa giảm thể tích vừa phù phổi',inp:{tw:'48h',vol:'hypo',st:['pe'],v:{cb:80,cc:180}},checks:[['không bù dịch',m('fluid','ci')]]});
-SCN.push({e:'ak',name:'A18 nhiễm khuẩn không sốc',inp:{tw:'48h',vol:'hypo',st:['sepsis'],v:{cb:80,cc:180,sbp:110}},checks:[['kháng sinh',m('abx','er')],['không vận mạch',no('vaso')]]});
-SCN.push({e:'ak',name:'A19 K 5,7 tự nhận diện',inp:{tw:'48h',vol:'eu',v:{cb:80,cc:180,k:5.7}},checks:[['hạ K ưu tiên',m('kacute','prio')]]});
-SCN.push({e:'ak',name:'A20 ure huyết',inp:{tw:'7d',vol:'eu',v:{cb:80,cc:180},st:['uremic']},checks:[['chỉ định lọc máu',x=>x.krtNow]]});
-SCN.push({e:'ck',name:'X1 Toàn vẹn – ca G5 của bác sĩ',inp:{g:'G5',a:'A3',cm:['htn','t2d','edema'],v:{egfr:9,k:5.6}},checks:XC});
-SCN.push({e:'ck',name:'X2 Toàn vẹn – đa bệnh G3b',inp:{a:'A3',cm:['htn','t2d','hfr','edema','anemia','acid','mbd'],med:['arb'],v:{egfr:35,k:5.3,hb:9,ferr:80,tsat:15,hco3:16,p:1.7,ca:2.3,age:70}},checks:XC});
+const has=t=>o=>o.alerts.some(a=>a[1].includes(t));
+const A=(e,name,src,inp,checks)=>SCN.push({e,name,src,inp,checks});
+const XC=[['mỗi thẻ đề xuất mang trạng thái đề xuất',x=>x.sections.every(s=>s.items.every(i=>i.nocard||R.STS[i.r.status][2]))],['không thuốc nào xuất hiện ở 2 thẻ',x=>{const c=cards(x).filter(d=>d!=='furo');return new Set(c).size===c.length}],['bản sao chép không chứa thuốc chống chỉ định/chưa đủ điều kiện',x=>{const t=txt(x).split('THUỐC ĐỀ XUẤT')[1]||'';const bad=x.sections.flatMap(s=>s.items.filter(i=>['ci','notyet','nodata'].includes(i.r.status)&&i.d).map(i=>R.RXD[i.d].n));return bad.every(n=>!t.split('LỰA CHỌN THAY THẾ')[0].includes(n))}]];
+/* ===================== CKD – ACEi/ARB ===================== */
+A('ck','CK01 Ca bác sĩ báo lỗi: G5 eGFR 9, A3, K 5,6, THA, ĐTĐ, phù, CHƯA dùng ACEi/ARB','NICE NG203 (K > 5,0 không khởi trị); KDIGO 2024 PP 5.4.1',{a:'A3',cm:['htn','t2d','edema'],v:{egfr:9,k:5.6,sbp:160}},[['ACEi/ARB: chưa đủ điều kiện khởi trị',m('ras','notyet')],['không có thẻ losartan',x=>!cards(x).includes('losar')],['SGLT2i không khởi trị (eGFR < 20)',m('sglt2','notyet')],['metformin chống chỉ định',m('metf','ci')],['lợi tiểu quai ưu tiên',m('loop','prio')],['mục tăng K đứng trước bảo vệ thận',x=>secs(x).indexOf('hk')<secs(x).indexOf('reno')],['bản sao chép không có Losartan',x=>!txt(x).includes('Losartan')]]);
+A('ck','CK02 Như CK01 nhưng ĐANG dùng ARB','KDIGO 2024 PP 3.6.5–3.6.6 (tiếp tục khi eGFR < 30; xử trí K thay vì ngừng)',{a:'A3',cm:['htn','t2d','edema'],med:['arb'],v:{egfr:9,k:5.6,sbp:160}},[['tiếp tục',m('ras','cont')]]);
+A('ck','CK03 G5 chưa lọc, K 4,5, HA đo được, chưa dùng ACEi/ARB','KDIGO 2024 (thử nghiệm không gồm eGFR < 15) → hội chẩn thận',{a:'A3',cm:['htn'],v:{egfr:9,k:4.5,sbp:150}},[['cần hội chẩn',m('ras','consult')]]);
+A('ck','CK04 K đúng 5,0 – ngưỡng khởi trị','NICE NG203: không khởi trị khi K > 5,0',{a:'A3',v:{egfr:50,k:5.0,sbp:140}},[['được khởi trị (ưu tiên)',m('ras','prio')]]);
+A('ck','CK05 K 5,1 – ngay trên ngưỡng','NICE NG203',{a:'A3',v:{egfr:50,k:5.1,sbp:140}},[['chưa đủ điều kiện',m('ras','notyet')]]);
+A('ck','CK06 Chưa có K','NICE NG203: đo K trước khởi trị',{a:'A3',v:{egfr:50,sbp:140}},[['chưa đủ dữ liệu',m('ras','nodata')]]);
+A('ck','CK07 Chưa có HA','NICE NG203: đo HA trước khởi trị',{a:'A3',v:{egfr:50,k:4.5}},[['chưa đủ dữ liệu',m('ras','nodata')]]);
+A('ck','CK08 Đang dùng ARB, K 6,0','NICE NG203: ngừng khi K ≥ 6,0',{a:'A3',med:['arb'],v:{egfr:40,k:6.0,sbp:140}},[['tạm ngừng',m('ras','hold')]]);
+A('ck','CK09 Đang dùng ARB, K 5,9','KDIGO 2024 PP 3.6.6',{a:'A3',med:['arb'],v:{egfr:40,k:5.9,sbp:140}},[['tiếp tục, không tăng liều',m('ras','cont')]]);
+A('ck','CK10 Đang dùng ARB, creatinin tăng 35% sau tăng liều','KDIGO 2024 PP 3.6.4 (> 30% trong 4 tuần)',{a:'A3',med:['arb'],v:{egfr:40,k:4.5,sbp:130,crr:35}},[['tạm ngừng/giảm liều',m('ras','hold')]]);
+A('ck','CK11 Đang dùng ARB, creatinin tăng 30%','KDIGO 2024 PP 3.6.4 (chỉ > 30%)',{a:'A3',med:['arb'],v:{egfr:40,k:4.5,sbp:130,crr:30}},[['không ngừng',mi('ras',['prio','cont'])]]);
+A('ck','CK12 Đang dùng ARB, eGFR 22','KDIGO 2024 PP 3.6.5; STOP-ACEi',{a:'A3',med:['arb'],v:{egfr:22,k:4.6,sbp:130}},[['tiếp tục',m('ras','cont')]]);
+A('ck','CK13 Đang dùng cả ACEi và ARB','KDIGO 2024 Rec 3.6.x: tránh phối hợp',{a:'A2',cm:['htn'],med:['acei','arb'],v:{egfr:60,k:4,sbp:140}},[['chống chỉ định',m('ras','ci')]]);
+A('ck','CK14 Có thai + A3','Tờ HDSD ACEi/ARB',{a:'A3',cm:['preg'],v:{egfr:60,k:4,sbp:130}},[['chống chỉ định',m('ras','ci')],['không thẻ losartan',x=>!cards(x).includes('losar')]]);
+A('ck','CK15 Triệu chứng ure huyết, chưa dùng ACEi/ARB','KDIGO 2024 PP 5.4.1',{a:'A3',cm:['uremic'],v:{egfr:12,k:4.8,sbp:150}},[['hội chẩn, không khởi trị',m('ras','consult')],['cảnh báo ure huyết',has('ure huyết')]]);
+A('ck','CK16 Ốm cấp đang dùng ARB + SGLT2i + metformin','KDIGO 2024/2022 – "ngày ốm"',{a:'A3',cm:['t2d','sick'],med:['arb','sglt2','metf'],v:{egfr:50,k:4.5,sbp:120}},[['ACEi/ARB tạm ngừng',m('ras','hold')],['SGLT2i tạm ngừng',m('sglt2','hold')],['metformin tạm ngừng',m('metf','hold')]]);
+A('ck','CK17 A1 + THA, K và HA đủ','KDIGO 2021: ACEi/ARB là một lựa chọn đầu tay khi A1',{a:'A1',cm:['htn'],v:{egfr:50,k:4.2,sbp:145}},[['có thể phối hợp (lựa chọn)',m('ras','comb')]]);
+A('ck','CK18 A1, không THA/ĐTĐ/suy tim','KDIGO 2024 Rec 3.6.1–3.6.3 (không áp dụng)',{a:'A1',v:{egfr:50,k:4.2,sbp:118}},[['không đề xuất',no('ras')]]);
+/* ===================== CKD – UACR ===================== */
+A('ck','CK19 Nhập UACR 29 mg/g','KDIGO: A1 < 30',{v:{egfr:50,uacr:29,k:4,sbp:118}},[['tự xếp A1',x=>x.ctx.A==='A1']]);
+A('ck','CK20 UACR 30','KDIGO: A2 30–300',{v:{egfr:50,uacr:30,k:4,sbp:118}},[['A2',x=>x.ctx.A==='A2']]);
+A('ck','CK21 UACR 300','KDIGO: A2 30–300',{v:{egfr:50,uacr:300,k:4,sbp:118}},[['A2',x=>x.ctx.A==='A2']]);
+A('ck','CK22 UACR 301','KDIGO: A3 > 300',{v:{egfr:50,uacr:301,k:4,sbp:118}},[['A3',x=>x.ctx.A==='A3']]);
+A('ck','CK23 Chọn A1 nhưng UACR 450','Dữ liệu mâu thuẫn – ưu tiên giá trị đo',{a:'A1',v:{egfr:50,uacr:450,k:4,sbp:118}},[['dùng A3',x=>x.ctx.A==='A3'],['cảnh báo mâu thuẫn',has('khác nhóm')]]);
+A('ck','CK24 UACR 250, không ĐTĐ, eGFR 50','KDIGO 2024 Rec 3.7.1: SGLT2i khi UACR ≥ 200',{v:{egfr:50,uacr:250,k:4,sbp:118}},[['SGLT2i ưu tiên',m('sglt2','prio')]]);
+A('ck','CK25 UACR 150, không ĐTĐ, eGFR 50','KDIGO 2024 Rec 3.7.1–3.7.2 (không đủ)',{v:{egfr:50,uacr:150,k:4,sbp:118}},[['không đề xuất SGLT2i',no('sglt2')]]);
+/* ===================== CKD – SGLT2i ===================== */
+A('ck','CK26 ĐTĐ, eGFR 20 (ngưỡng)','KDIGO 2024 Rec 3.7.1: eGFR ≥ 20',{a:'A1',cm:['t2d'],v:{egfr:20,k:4.6,sbp:118}},[['khởi trị được',m('sglt2','prio')],['chỉ empagliflozin (dapagliflozin cần ≥ 25)',x=>cards(x).includes('empa')&&!cards(x).includes('dapa')]]);
+A('ck','CK27 ĐTĐ, eGFR 19','KDIGO 2024 Rec 3.7.1',{a:'A1',cm:['t2d'],v:{egfr:19,k:4.6,sbp:118}},[['không khởi trị',m('sglt2','notyet')]]);
+A('ck','CK28 Đang dùng SGLT2i, eGFR 15','KDIGO 2024 PP 3.7.x: tiếp tục đến khi lọc máu',{a:'A3',cm:['t2d'],med:['sglt2'],v:{egfr:15,k:4.6,sbp:118}},[['tiếp tục',m('sglt2','cont')]]);
+A('ck','CK29 eGFR 40, A1, không ĐTĐ','KDIGO 2024 Rec 3.7.2 (2B)',{a:'A1',v:{egfr:40,k:4.2,sbp:118}},[['có thể phối hợp',m('sglt2','comb')]]);
+A('ck','CK30 ĐTĐ type 1, A3','KDIGO 2024 (thử nghiệm loại trừ ĐTĐ type 1)',{a:'A3',cm:['t1d'],v:{egfr:40,k:4.5,sbp:130}},[['hội chẩn',m('sglt2','consult')]]);
+A('ck','CK31 Chọn G4 không có eGFR số','Ngưỡng khởi trị 20 nằm trong G4',{g:'G4',a:'A3',cm:['t2d'],v:{k:4.5,sbp:130}},[['chưa đủ dữ liệu',m('sglt2','nodata')]]);
+/* ===================== CKD – finerenone ===================== */
+A('ck','CK32 Finerenone đủ điều kiện: ĐTĐ, A2, eGFR 50, K 4,5, ARB liều tối đa','KDIGO 2024 Rec 3.8.1; tờ HDSD Kerendia',{a:'A2',cm:['t2d'],med:['arb','rasmax'],v:{egfr:50,k:4.5,sbp:130}},[['có thể phối hợp',m('finer','comb')],['liều 10 mg (eGFR < 60)',x=>R.drugObj({d:'finer'},x.ctx).start.startsWith('10')]]);
+A('ck','CK33 Finerenone eGFR 60','Tờ HDSD: eGFR ≥ 60 → 20 mg',{a:'A2',cm:['t2d'],med:['arb','rasmax'],v:{egfr:60,k:4.5,sbp:130}},[['liều 20 mg',x=>R.drugObj({d:'finer'},x.ctx).start.startsWith('20')]]);
+A('ck','CK34 Finerenone K 5,0','Tờ HDSD: khởi trị khi K ≤ 5,0 (4,8–5,0 theo dõi sát)',{a:'A2',cm:['t2d'],med:['arb','rasmax'],v:{egfr:30,k:5.0,sbp:130}},[['có thể phối hợp',m('finer','comb')]]);
+A('ck','CK35 Finerenone K 5,1','Tờ HDSD: K > 5,0 không khởi trị',{a:'A2',cm:['t2d'],med:['arb','rasmax'],v:{egfr:30,k:5.1,sbp:130}},[['chưa đủ điều kiện',m('finer','notyet')]]);
+A('ck','CK36 Finerenone eGFR 24','Tờ HDSD: eGFR < 25 không khởi trị',{a:'A2',cm:['t2d'],med:['arb','rasmax'],v:{egfr:24,k:4.5,sbp:130}},[['chưa đủ điều kiện',m('finer','notyet')]]);
+A('ck','CK37 Finerenone khi ARB CHƯA tối ưu liều','KDIGO 2024 Rec 3.8.1: "dù đã dùng liều tối đa dung nạp"',{a:'A2',cm:['t2d'],med:['arb'],v:{egfr:50,k:4.5,sbp:130}},[['chưa đủ điều kiện',m('finer','notyet')]]);
+A('ck','CK38 Finerenone + thuốc ức chế CYP3A4 mạnh','Tờ HDSD Kerendia 4.3',{a:'A2',cm:['t2d'],med:['arb','rasmax','cyp3a4'],v:{egfr:50,k:4.5,sbp:130}},[['chống chỉ định',m('finer','ci')]]);
+A('ck','CK39 Finerenone + spironolacton','Tờ HDSD Kerendia',{a:'A2',cm:['t2d'],med:['arb','rasmax','smra'],v:{egfr:50,k:4.5,sbp:130}},[['chống chỉ định',m('finer','ci')]]);
+A('ck','CK40 Đang dùng finerenone, K 5,6','Tờ HDSD: K > 5,5 tạm ngừng',{a:'A2',cm:['t2d'],med:['arb','finer'],v:{egfr:50,k:5.6,sbp:130}},[['tạm ngừng',m('finer','hold')]]);
+/* ===================== CKD – ĐTĐ ===================== */
+A('ck','CK41 Metformin eGFR 45','KDIGO 2022 Fig. 9; tờ HDSD',{a:'A2',cm:['t2d'],v:{egfr:45,k:4,sbp:120}},[['ưu tiên',m('metf','prio')]]);
+A('ck','CK42 Metformin eGFR 44, đang dùng','KDIGO 2022: 30–44 giảm ½ liều',{a:'A2',cm:['t2d'],med:['metf'],v:{egfr:44,k:4,sbp:120}},[['cần giảm liều',m('metf','reduce')]]);
+A('ck','CK43 Metformin eGFR 44, chưa dùng','Tờ HDSD/ADA: không khởi trị 30–45',{a:'A2',cm:['t2d'],v:{egfr:44,k:4,sbp:120}},[['không khởi trị',m('metf','notyet')]]);
+A('ck','CK44 Metformin eGFR 29','Tờ HDSD: chống chỉ định < 30',{a:'A2',cm:['t2d'],med:['metf'],v:{egfr:29,k:4,sbp:120}},[['chống chỉ định',m('metf','ci')]]);
+A('ck','CK45 DPP-4i + GLP-1 RA','ADA 2026: không phối hợp',{a:'A2',cm:['t2d'],med:['dpp4','glp1'],v:{egfr:50,k:4,sbp:120}},[['DPP-4i tạm ngừng',m('dpp4','hold')]]);
+A('ck','CK46 DPP-4i, eGFR 25','Tờ HDSD sitagliptin/vildagliptin',{a:'A2',cm:['t2d'],med:['dpp4'],v:{egfr:25,k:4,sbp:120}},[['cần giảm liều',m('dpp4','reduce')]]);
+A('ck','CK47 Sulfonylurê, eGFR 25','Tờ HDSD gliclazid: CCĐ suy thận nặng',{a:'A2',cm:['t2d'],med:['su'],v:{egfr:25,k:4,sbp:120}},[['chống chỉ định',m('su','ci')]]);
+A('ck','CK48 Insulin + hạ đường huyết gần đây','KDIGO 2022',{a:'A2',cm:['t2d','hypo'],med:['ins'],v:{egfr:40,k:4,sbp:120}},[['cần giảm liều',m('ins','reduce')]]);
+/* ===================== CKD – tăng K ===================== */
+A('ck','CK49 K 5,6 không tích ô tăng K','Giá trị nhập tự kích hoạt (yêu cầu) – UKKA: nhẹ 5,5–5,9',{a:'A2',v:{egfr:40,k:5.6,sbp:120}},[['tự mở mục tăng K',x=>secs(x).includes('hk')],['không có cảnh báo cấp cứu',x=>!x.alerts.some(a=>a[1].includes('CẤP CỨU'))]]);
+A('ck','CK50 K 6,4 không biến đổi điện tim','UKKA 2023: vừa 6,0–6,4',{a:'A2',v:{egfr:40,k:6.4,sbp:120}},[['cảnh báo mức vừa',has('6,0–6,4')],['không phải CẤP CỨU',x=>!x.alerts.some(a=>a[1].includes('CẤP CỨU'))]]);
+A('ck','CK51 K 6,5','UKKA 2023: nặng ≥ 6,5 – cấp cứu',{a:'A2',v:{egfr:40,k:6.5,sbp:120}},[['CẤP CỨU',has('CẤP CỨU')],['calci CHỈ khi có biến đổi điện tim',has('calci TM CHỈ khi')],['mục cấp cứu đứng đầu',x=>secs(x)[0]==='er']]);
+A('ck','CK52 K 5,8 + biến đổi điện tim','UKKA 2023: biến đổi điện tim → điều trị cấp, calci TM',{a:'A2',cm:['hk','ecg'],v:{egfr:40,k:5.8,sbp:120}},[['CẤP CỨU có calci',has('CÓ biến đổi điện tim')]]);
+/* ===================== CKD – thiếu máu ===================== */
+A('ck','CK53 Chưa lọc máu: ferritin 99, TSAT 39','KDIGO 2026 (chưa lọc máu): ferritin < 100 và TSAT < 40',{a:'A2',cm:['anemia'],v:{egfr:40,hb:9.5,ferr:99,tsat:39,sbp:120}},[['bổ sung sắt',m('iron','prio')],['thẻ sắt uống',x=>cards(x).includes('fes')]]);
+A('ck','CK54 Chưa lọc máu: ferritin 100, TSAT 25','KDIGO 2026: ferritin 100–300 cần TSAT < 25',{a:'A2',cm:['anemia'],v:{egfr:40,hb:9.5,ferr:100,tsat:25,sbp:120}},[['chưa đạt ngưỡng',m('iron','noind')]]);
+A('ck','CK55 Chưa lọc máu: ferritin 300, TSAT 24','KDIGO 2026',{a:'A2',cm:['anemia'],v:{egfr:40,hb:9.5,ferr:300,tsat:24,sbp:120}},[['bổ sung sắt',m('iron','prio')]]);
+A('ck','CK56 Chưa lọc máu: ferritin 400, TSAT 20','KDIGO 2026 (> 300 không đạt ngưỡng ở chưa lọc máu)',{a:'A2',cm:['anemia'],v:{egfr:40,hb:9.5,ferr:400,tsat:20,sbp:120}},[['chưa đạt ngưỡng',m('iron','noind')]]);
+A('ck','CK57 Chạy thận: ferritin 400, TSAT 20','KDIGO 2026 Rec 2.1 (chạy thận): ferritin ≤ 500 và TSAT ≤ 30',{g:'HD',cm:['anemia'],v:{hb:9.5,ferr:400,tsat:20,sbp:130}},[['bổ sung sắt TM',m('iron','prio')],['thẻ sắt sucrose',x=>cards(x).includes('ironsuc')]]);
+A('ck','CK58 Chạy thận: ferritin 500, TSAT 31','KDIGO 2026: TSAT ≤ 30',{g:'HD',cm:['anemia'],v:{hb:9.5,ferr:500,tsat:31,sbp:130}},[['chưa đạt ngưỡng',m('iron','noind')]]);
+A('ck','CK59 Lọc màng bụng: ferritin 400, TSAT 20','KDIGO 2026 (lọc màng bụng dùng ngưỡng như chưa lọc máu)',{g:'PD',cm:['anemia'],v:{hb:9.5,ferr:400,tsat:20,sbp:130}},[['chưa đạt ngưỡng',m('iron','noind')]]);
+A('ck','CK60 Ferritin 701','KDIGO 2026: ngừng khi ferritin > 700',{a:'A2',cm:['anemia'],v:{egfr:40,hb:9,ferr:701,tsat:30,sbp:120}},[['không bổ sung sắt',m('iron','noind')]]);
+A('ck','CK61 TSAT 40','KDIGO 2026: ngừng khi TSAT ≥ 40',{a:'A2',cm:['anemia'],v:{egfr:40,hb:9,ferr:50,tsat:40,sbp:120}},[['không bổ sung sắt',m('iron','noind')]]);
+A('ck','CK62 Hb 9,5 – thiếu ferritin/TSAT','Yêu cầu: thiếu dữ liệu không coi là bình thường',{a:'A2',cm:['anemia'],v:{egfr:40,hb:9.5,sbp:120}},[['sắt: chưa đủ dữ liệu',m('iron','nodata')],['ESA: chưa đủ dữ liệu',m('esa','nodata')]]);
+A('ck','CK63 Đủ sắt, chưa loại trừ nguyên nhân khác','KDIGO 2026: chỉ ESA khi không còn nguyên nhân điều chỉnh được',{a:'A2',cm:['anemia'],v:{egfr:40,hb:9.5,ferr:400,tsat:30,sbp:120}},[['ESA chưa đủ điều kiện',m('esa','notyet')]]);
+A('ck','CK64 Đủ sắt, đã loại trừ, Hb 10,0','KDIGO 2026: thường ở Hb ≤ 8,5–10',{a:'A2',cm:['anemia','excl'],v:{egfr:40,hb:10.0,ferr:400,tsat:30,sbp:120}},[['ESA ưu tiên',m('esa','prio')]]);
+A('ck','CK65 Hb 10,1','KDIGO 2026',{a:'A2',cm:['anemia','excl'],v:{egfr:40,hb:10.1,ferr:400,tsat:30,sbp:120}},[['ESA không chỉ định',m('esa','noind')]]);
+A('ck','CK66 ESA khi THA không kiểm soát','Tờ HDSD epoetin: chống chỉ định',{a:'A2',cm:['anemia','excl','uhtn'],v:{egfr:40,hb:9,ferr:400,tsat:30,sbp:185}},[['chống chỉ định',m('esa','ci')],['không thẻ ESA',x=>!cards(x).includes('epo')]]);
+A('ck','CK67 ESA khi đột quỵ/huyết khối','KDIGO 2026: tạm ngừng ESA khi đột quỵ/huyết khối',{a:'A2',cm:['anemia','excl','thromb'],v:{egfr:40,hb:9,ferr:400,tsat:30,sbp:130}},[['chống chỉ định',m('esa','ci')]]);
+A('ck','CK68 ESA khi ung thư đang hoạt động','KDIGO 2026: cân nhắc kỹ',{a:'A2',cm:['anemia','excl','cancer'],v:{egfr:40,hb:9,ferr:400,tsat:30,sbp:130}},[['hội chẩn',m('esa','consult')]]);
+/* ===================== CKD – MBD ===================== */
+A('ck','CK69 P 1,8 – mới 1 lần đo','KDIGO 2017 Rec 4.1.1, 4.1.5: quyết định theo chuỗi, P tăng kéo dài/tiến triển',{a:'A2',cm:['mbd'],v:{egfr:20,p:1.8,ca:2.3,pth:200,sbp:120}},[['thuốc gắn: chưa đủ điều kiện',m('pbind','notyet')]]);
+A('ck','CK70 P 1,8 tăng kéo dài, Ca 2,3','KDIGO 2017 Rec 4.1.5–4.1.6',{a:'A2',cm:['mbd','ppers'],v:{egfr:20,p:1.8,ca:2.3,pth:200,sbp:120}},[['thuốc gắn ưu tiên',m('pbind','prio')]]);
+A('ck','CK71 P tăng kéo dài + Ca 2,7','KDIGO 2017 Rec 4.1.3, 4.1.6: tránh tăng Ca, hạn chế thuốc gắn chứa Ca',{a:'A2',cm:['mbd','ppers'],v:{egfr:20,p:1.9,ca:2.7,pth:300,sbp:120}},[['thẻ sevelamer',x=>cards(x).includes('sevel')],['không thẻ calci carbonat',x=>!cards(x).includes('caco3')],['calcitriol chống chỉ định',m('vitd','ci')]]);
+A('ck','CK72 P tăng kéo dài, chưa có Ca','Yêu cầu: không mặc định bình thường',{a:'A2',cm:['mbd','ppers'],v:{egfr:20,p:1.9,pth:300,sbp:120}},[['không thẻ calci carbonat',x=>!cards(x).includes('caco3')]]);
+A('ck','CK73 Chưa lọc, PTH tăng tiến triển','KDIGO 2017 Rec 4.2.2: không calcitriol thường quy',{a:'A2',cm:['mbd','pthup'],v:{egfr:20,p:1.3,ca:2.3,pth:400,sbp:120}},[['calcitriol hội chẩn',m('vitd','consult')]]);
+/* ===================== CKD – khác ===================== */
+A('ck','CK74 Suy tim EF giảm, eGFR 45, K 4,6','ESC 2021/2023',{a:'A1',cm:['hfr'],v:{egfr:45,k:4.6,sbp:115,age:60}},[['MRA phối hợp',m('smra','comb')],['chẹn beta phối hợp',m('bb','comb')],['SGLT2i ưu tiên',m('sglt2','prio')]]);
+A('ck','CK75 Suy tim EF giảm, eGFR 29','ESC: không khởi MRA khi eGFR < 30',{a:'A1',cm:['hfr'],v:{egfr:29,k:4.6,sbp:115}},[['MRA chưa đủ điều kiện',m('smra','notyet')]]);
+A('ck','CK76 Statin 50 tuổi, eGFR 50','KDIGO 2013 Rec 2.1.1',{a:'A1',v:{egfr:50,age:50,k:4,sbp:118}},[['ưu tiên',m('statin','prio')]]);
+A('ck','CK77 Statin 49 tuổi, không ĐTĐ','KDIGO 2013 Rec 2.2',{a:'A2',v:{egfr:50,age:49,k:4,sbp:118}},[['không chỉ định (theo nguy cơ 10 năm)',m('statin','noind')]]);
+A('ck','CK78 Rosuvastatin khi eGFR 25','Tờ HDSD châu Âu: CCĐ CrCl < 30',{a:'A2',v:{egfr:25,age:60,k:4,sbp:118}},[['không thẻ rosuvastatin',x=>!cards(x).includes('rosu')]]);
+A('ck','CK79 Chạy thận, chưa dùng statin','KDIGO 2013 Rec 2.3.1',{g:'HD',v:{age:60,k:5}},[['không khởi trị',m('statin','noind')]]);
+A('ck','CK80 Gút','KDIGO 2024; ACR 2020',{a:'A2',cm:['gout'],v:{egfr:25,k:4,sbp:118}},[['allopurinol ưu tiên',m('allo','prio')],['liều 50 mg khi eGFR < 30',x=>R.drugObj({d:'allo'},x.ctx).start.startsWith('50')]]);
+A('ck','CK81 Tăng acid uric không triệu chứng','KDIGO 2024 (2D)',{a:'A2',cm:['hua'],v:{egfr:25,k:4,sbp:118}},[['không điều trị',m('allo','noind')]]);
+A('ck','CK82 HCO3 18','KDIGO 2024: điều trị khi < 18',{a:'A2',v:{egfr:40,hco3:18,sbp:118}},[['không thuốc',m('bicarb','noind')]]);
+A('ck','CK83 HCO3 17','KDIGO 2024',{a:'A2',v:{egfr:40,hco3:17,sbp:118}},[['bicarbonat ưu tiên',m('bicarb','prio')]]);
+A('ck','CK84 Thiazide đang dùng, eGFR 25','Tờ HDSD indapamid: CCĐ CrCl < 30',{a:'A2',cm:['htn'],med:['thz'],v:{egfr:25,k:4,sbp:150}},[['tạm ngừng/đổi',m('thz','hold')]]);
+A('ck','CK85 NSAID + ARB + lợi tiểu','KDIGO 2024; "triple whammy"',{a:'A2',cm:['htn'],med:['nsaid','arb','loop'],v:{egfr:40,k:4,sbp:140}},[['NSAID cần ngừng',m('nsaid','hold')]]);
+A('ck','CK86 Phù phổi ở G5','KDIGO 2024',{a:'A3',cm:['htn','edema'],pe:true,v:{egfr:12,k:5.0,uo:300,sbp:170}},[['cảnh báo phù phổi',has('PHÙ PHỔI')],['lợi tiểu cấp cứu',m('loop','er')],['mục cấp cứu đứng đầu',x=>secs(x)[0]==='er']]);
+A('ck','CK87 Chạy thận vô niệu đang lợi tiểu','Sinh lý',{g:'HD',cm:['edema'],med:['loop'],v:{uo:50}},[['lợi tiểu không chỉ định',m('loop','noind')]]);
+A('ck','CK88 Thiếu xác nhận ≥ 3 tháng','KDIGO 2024 PP 1.1.3.1',{dur:null,g:'G3a',a:'A2'},[['chưa đủ dữ liệu',st('miss')]]);
+A('ck','CK89 G2 A1 không dấu tổn thương','KDIGO 2024 định nghĩa CKD',{g:'G2',a:'A1'},[['chưa đủ tiêu chuẩn CKD',st('notckd')]]);
+A('ck','CK90 Toàn vẹn – ca G5 báo lỗi',  'Nguyên tắc an toàn của yêu cầu',{a:'A3',cm:['htn','t2d','edema'],v:{egfr:9,k:5.6,sbp:160}},XC);
+A('ck','CK91 Toàn vẹn – đa bệnh G3b','Nguyên tắc an toàn của yêu cầu',{a:'A3',cm:['htn','t2d','hfr','edema','anemia','acid','mbd','ppers'],med:['arb','rasmax'],v:{egfr:35,k:5.3,hb:9,ferr:80,tsat:15,hco3:16,p:1.7,ca:2.3,age:70,sbp:150}},XC);
+/* ===================== AKI ===================== */
+A('ak','AK01 Không dữ liệu','Yêu cầu',{},[['chưa đủ dữ liệu',st('miss')]]);
+A('ak','AK02 +26,5 µmol/L trong 48 giờ','KDIGO 2012: ≥ 0,3 mg/dL (26,5 µmol/L) trong 48 giờ',{tw:'48h',vol:'eu',v:{cb:100,cc:126.5}},[['GĐ 1',x=>x.G.s===1]]);
+A('ak','AK03 +26 µmol/L','KDIGO 2012',{tw:'48h',v:{cb:100,cc:126}},[['chưa đủ tiêu chuẩn',st('none')]]);
+A('ak','AK04 Gấp 1,5 lần trong 7 ngày','KDIGO 2012',{tw:'7d',vol:'eu',v:{cb:100,cc:150}},[['GĐ 1',x=>x.G.s===1]]);
+A('ak','AK05 Gấp 2,0 lần','KDIGO 2012',{tw:'7d',vol:'eu',v:{cb:100,cc:200}},[['GĐ 2',x=>x.G.s===2]]);
+A('ak','AK06 Gấp 3,0 lần','KDIGO 2012',{tw:'7d',vol:'eu',v:{cb:100,cc:300}},[['GĐ 3',x=>x.G.s===3]]);
+A('ak','AK07 Creatinin 354 µmol/L (4,0 mg/dL) trên nền 200','KDIGO 2012: ≥ 4,0 mg/dL → GĐ 3',{tw:'7d',vol:'eu',v:{cb:200,cc:354}},[['GĐ 3',x=>x.G.s===3]]);
+A('ak','AK08 Nước tiểu 0,42 mL/kg/giờ trong 6 giờ','KDIGO 2012',{v:{wt:60,uml:150,uh:6}},[['GĐ 1',x=>x.G.s===1]]);
+A('ak','AK09 0,42 mL/kg/giờ trong 12 giờ','KDIGO 2012',{v:{wt:60,uml:300,uh:12}},[['GĐ 2',x=>x.G.s===2]]);
+A('ak','AK10 0,28 mL/kg/giờ trong 24 giờ','KDIGO 2012',{v:{wt:60,uml:400,uh:24}},[['GĐ 3',x=>x.G.s===3]]);
+A('ak','AK11 Vô niệu 12 giờ','KDIGO 2012',{st:['anur'],v:{uh:12,wt:60,uml:0}},[['GĐ 3',x=>x.G.s===3]]);
+A('ak','AK12 Mất nước 90→200 µmol/L/48 giờ','KDIGO 2012 Rec 3.1.1, 3.4.2',{tw:'48h',vol:'hypo',st:['dehyd'],v:{cb:90,cc:200,k:5.1,sbp:100}},[['GĐ 2',x=>x.G.s===2],['bù dịch ưu tiên',m('fluid','prio')],['lợi tiểu không chỉ định',m('loop','noind')],['kháng sinh không chỉ định',m('abx','noind')]]);
+A('ak','AK13 Phù phổi + K 6,8 không biến đổi điện tim','KDIGO 2012; UKKA 2023',{tw:'7d',vol:'over',st:['pe'],v:{cb:100,cc:350,k:6.8}},[['không bù dịch',m('fluid','ci')],['lợi tiểu cấp cứu',m('loop','er')],['insulin–glucose cấp cứu',m('insg','er')],['calci KHÔNG dùng (không biến đổi điện tim)',no('ca')],['hội chẩn khẩn (chưa đánh giá đáp ứng)',x=>x.krt==='urgent']]);
+A('ak','AK14 K 6,8 + biến đổi điện tim','UKKA 2023: calci khi có biến đổi điện tim',{tw:'7d',vol:'eu',st:['ecg'],v:{cb:100,cc:350,k:6.8}},[['calci gluconat cấp cứu',m('ca','er')]]);
+A('ak','AK15 K 6,2','UKKA 2023: vừa – theo lâm sàng',{tw:'48h',vol:'eu',v:{cb:80,cc:180,k:6.2}},[['insulin–glucose: cân nhắc',m('insg','comb')],['không calci',no('ca')]]);
+A('ak','AK16 K 5,7','UKKA 2023: nhẹ – không cần xử trí cấp',{tw:'48h',vol:'eu',v:{cb:80,cc:180,k:5.7}},[['không insulin–glucose',no('insg')],['chất gắn K cân nhắc',m('kbind','comb')]]);
+A('ak','AK17 K 6,8 không đáp ứng điều trị nội khoa','KDIGO 2012 Rec 5.1.1',{tw:'7d',vol:'eu',st:['refr'],v:{cb:100,cc:350,k:6.8}},[['LỌC MÁU CẤP CỨU',x=>x.krt==='emerg']]);
+A('ak','AK18 Phù phổi không đáp ứng lợi tiểu','KDIGO 2012 Rec 5.1.1',{tw:'7d',vol:'over',st:['pe','refr'],v:{cb:100,cc:350}},[['LỌC MÁU CẤP CỨU',x=>x.krt==='emerg']]);
+A('ak','AK19 GĐ 1 không biến chứng','STARRT-AKI: không lọc máu chỉ vì creatinin',{tw:'48h',vol:'eu',v:{cb:100,cc:140,k:4.5}},[['theo dõi đáp ứng nội khoa',x=>x.krt==='monitor']]);
+A('ak','AK20 Sốc nhiễm khuẩn','SSC; KDIGO 2012 Rec 3.1.2',{tw:'48h',vol:'hypo',st:['sepsis','shock'],v:{cb:80,cc:190}},[['vận mạch',m('vaso','er')],['bù dịch',m('fluid','prio')],['kháng sinh',m('abx','er')],['mục sốc đứng đầu',x=>secs(x)[0]==='shock']]);
+A('ak','AK21 Nhiễm khuẩn, quá tải dịch','SSC: không áp dụng 30 mL/kg khi quá tải',{tw:'48h',vol:'over',st:['sepsis'],v:{cb:80,cc:190,sbp:110}},[['không bù dịch',m('fluid','ci')]]);
+A('ak','AK22 Tắc nghẽn','KDIGO 2012',{tw:'48h',vol:'eu',st:['post'],v:{cb:90,cc:180}},[['mục tắc nghẽn',x=>secs(x).includes('obst')]]);
+A('ak','AK23 AKI trên CKD 180→400 µmol/L','KDIGO 2012',{tw:'7d',vol:'eu',st:['ckd'],v:{cb:180,cc:400}},[['GĐ 3',x=>x.G.s===3]]);
+A('ak','AK24 pH 7,15, PaCO2 40, HCO3 12, GĐ 2','BICARICU-2: pH ≤ 7,20, PaCO2 ≤ 45, HCO3 ≤ 20, AKI GĐ 2–3',{tw:'48h',vol:'eu',st:['acid'],v:{cb:80,cc:180,ph:7.15,pco2:40,hco3:12}},[['bicarbonat có thể phối hợp',m('bicarb','comb')]]);
+A('ak','AK25 pH 7,15 nhưng PaCO2 55','BICARICU-2 loại trừ PaCO2 > 45',{tw:'48h',vol:'eu',st:['acid'],v:{cb:80,cc:180,ph:7.15,pco2:55,hco3:18}},[['không chỉ định',m('bicarb','noind')]]);
+A('ak','AK26 pH 7,15 chưa có PaCO2','Yêu cầu: thiếu dữ liệu',{tw:'48h',vol:'eu',st:['acid'],v:{cb:80,cc:180,ph:7.15,hco3:12}},[['chưa đủ dữ liệu',m('bicarb','nodata')]]);
+A('ak','AK27 Toan ceton ĐTĐ pH 7,1','Đồng thuận cấp cứu tăng đường huyết 2024: bicarbonat khi pH < 7,0',{tw:'48h',vol:'hypo',st:['acid','dka'],v:{cb:80,cc:180,ph:7.1,pco2:25,hco3:6}},[['không chỉ định',m('bicarb','noind')]]);
+A('ak','AK28 pH 7,15 GĐ 1','BICARICU-2 chỉ GĐ 2–3',{tw:'48h',vol:'eu',st:['acid'],v:{cb:80,cc:130,ph:7.15,pco2:40,hco3:12}},[['không chỉ định',m('bicarb','noind')]]);
+A('ak','AK29 pH 7,15 GĐ 2 + quá tải','Tải natri – dịch',{tw:'48h',vol:'over',st:['acid'],v:{cb:80,cc:180,ph:7.15,pco2:40,hco3:12}},[['hội chẩn',m('bicarb','consult')]]);
+A('ak','AK30 Thuốc đang dùng, AKI GĐ 2 giảm thể tích','KDIGO 2012; nguyên tắc ngày ốm',{tw:'48h',vol:'hypo',med:['ras','nsaid','metf','diu','amg','sglt2'],v:{cb:80,cc:180}},[['ACEi/ARB tạm ngừng',m('h_ras','hold')],['NSAID ngừng',m('h_nsaid','hold')],['metformin tạm ngừng',m('h_metf','hold')],['lợi tiểu tạm ngừng',m('h_diu','hold')],['SGLT2i tạm ngừng',m('h_sglt2','hold')]]);
+A('ak','AK31 Đang lợi tiểu, quá tải','KDIGO 2012 Rec 3.4.2',{tw:'48h',vol:'over',med:['diu'],v:{cb:80,cc:180}},[['tiếp tục',m('h_diu','cont')]]);
+A('ak','AK32 ACEi/ARB, AKI GĐ 1, huyết động ổn, K bình thường','Cá thể hóa (yêu cầu) – không có khuyến cáo ngừng bắt buộc',{tw:'48h',vol:'eu',med:['ras'],v:{cb:100,cc:140,k:4.5,sbp:130}},[['cân nhắc theo bối cảnh (không tự động ngừng)',m('h_ras','consult')]]);
+A('ak','AK33 Chỉ có K 7,0','Cấp cứu vẫn hiển thị khi chưa phân độ',{v:{k:7.0}},[['có phác đồ cấp cứu',x=>x.status==='ok'&&secs(x)[0]==='hk']]);
+A('ak','AK34 Chưa chọn tình trạng dịch','Yêu cầu: không tự bù dịch',{tw:'48h',v:{cb:80,cc:180}},[['bù dịch: chưa đủ dữ liệu',m('fluid','nodata')]]);
+A('ak','AK35 Vừa giảm thể tích vừa phù phổi','Dữ liệu mâu thuẫn – ưu tiên an toàn',{tw:'48h',vol:'hypo',st:['pe'],v:{cb:80,cc:180}},[['không bù dịch',m('fluid','ci')],['cảnh báo mâu thuẫn',has('mâu thuẫn')]]);
+A('ak','AK36 Biến chứng ure huyết','KDIGO 2012 Rec 5.1.1',{tw:'7d',vol:'eu',st:['uremic'],v:{cb:80,cc:180}},[['LỌC MÁU CẤP CỨU',x=>x.krt==='emerg']]);
+A('ak','AK37 Toàn vẹn – AKI đa vấn đề','Nguyên tắc an toàn',{tw:'7d',vol:'over',st:['pe','acid','sepsis'],med:['ras','nsaid'],v:{cb:100,cc:350,k:6.8,ph:7.1,pco2:40,hco3:10,sbp:85}},XC);
 })();
+
 /* ===== Trang kiểm duyệt độc lập: Bệnh thận mạn & Tổn thương thận cấp ===== */
 const RV_KEY='nth_review_ckdaki';let RV={};try{RV=JSON.parse(localStorage.getItem(RV_KEY)||'{}')}catch(e){RV={};}
 const rvSave=()=>{try{localStorage.setItem(RV_KEY,JSON.stringify(RV))}catch(e){}};
@@ -1345,10 +1471,10 @@ const LBL={g:'Giai đoạn',a:'Albumin niệu',cm:'Tình trạng',med:'Đang dù
 const inpTxt=i=>Object.entries(i).map(([k,v])=>(LBL[k]||k)+': '+(Array.isArray(v)?v.join(', '):typeof v==='object'&&v?Object.entries(v).map(([a,b])=>a+'='+b).join(', '):v)).join(' · ');
 const STV=s=>{const t=RENALX.STS[s];return t?t[0]:s;};
 function viewTests(){let pass=0,tot=0;const rows=SCN.map((s,i)=>{const r=runScn(s),ok=r.res.every(x=>x[1]);r.res.forEach(x=>{tot++;if(x[1])pass++;});const k='s'+i,rv=RV[k]||{};
-  return '<tr class="'+(ok?'':'bad')+'"><td><b>'+esc(s.name)+'</b><div class="inp">'+esc(inpTxt(s.inp))+'</div></td><td>'+r.res.map(x=>'<div class="'+(x[1]?'okc':'badc')+'">'+(x[1]?'✓ ':'✗ ')+esc(x[0])+'</div>').join('')+'</td><td class="mds">'+(r.o.status!=='ok'?'<i>'+esc({miss:'Thiếu dữ liệu',notckd:'Chưa đủ tiêu chuẩn CKD',acute:'Chưa đủ 3 tháng',none:'Chưa đủ tiêu chuẩn AKI'}[r.o.status]||r.o.status)+'</i>':'')+Object.entries(r.o.meds).map(([m,v])=>'<span class="md">'+esc(m)+': '+esc(STV(v))+'</span>').join(' ')+(r.o.G?'<div>GĐ AKI: '+r.o.G.s+'</div>':'')+'</td>'+
+  return '<tr class="'+(ok?'':'bad')+'"><td><b>'+esc(s.name)+'</b><div class="inp">'+esc(inpTxt(s.inp))+'</div><div class="src">Nguồn kỳ vọng: '+esc(s.src||'–')+'</div></td><td>'+r.res.map(x=>'<div class="'+(x[1]?'okc':'badc')+'">'+(x[1]?'✓ ':'✗ ')+esc(x[0])+'</div>').join('')+'</td><td class="mds">'+(r.o.status!=='ok'?'<i>'+esc({miss:'Thiếu dữ liệu',notckd:'Chưa đủ tiêu chuẩn CKD',acute:'Chưa đủ 3 tháng',none:'Chưa đủ tiêu chuẩn AKI'}[r.o.status]||r.o.status)+'</i>':'')+Object.entries(r.o.meds).map(([m,v])=>'<span class="md">'+esc(m)+': '+esc(STV(v))+'</span>').join(' ')+(r.o.G?'<div>GĐ AKI: '+r.o.G.s+'</div>':'')+'</td>'+
    '<td class="rvc"><div class="chips">'+[['ok','Đồng ý'],['no','Không đồng ý']].map(([v,l])=>'<button class="chip'+(rv.v===v?' on':'')+(v==='no'?' t-dang':' t-prio')+'" data-act="rv" data-id="'+k+'~'+v+'"><span class="bx"></span>'+l+'</button>').join('')+'</div><textarea data-rv="'+k+'" placeholder="Ghi chú chuyên môn…">'+esc(rv.n||'')+'</textarea><button class="ibtn" data-act="load" data-id="'+i+'">'+ic('i-send','sm')+'Mở ca này trong công cụ</button></td></tr>';});
  const done=SCN.filter((s,i)=>RV['s'+i]&&RV['s'+i].v).length,dis=SCN.filter((s,i)=>RV['s'+i]&&RV['s'+i].v==='no').length;
- return '<div class="card"><h2>Bộ '+SCN.length+' tình huống kiểm thử</h2><p>Máy chạy trực tiếp thuật toán trên trang này: <b>'+pass+'/'+tot+'</b> điểm kiểm tra đạt. Kết quả kỳ vọng do người lập trình đặt theo guideline – <b>bác sĩ thẩm định từng ca</b>: chọn Đồng ý/Không đồng ý và ghi chú (lưu trên máy này).</p><p>Đã thẩm định: <b>'+done+'/'+SCN.length+'</b> · Không đồng ý: <b>'+dis+'</b></p><div class="hrow"><button class="ibtn" data-act="exp">'+ic('i-copy','sm')+'Sao chép kết quả thẩm định</button><button class="ibtn" data-act="clr">'+ic('i-reset','sm')+'Xóa thẩm định</button></div></div>'+
+ return '<div class="card"><h2>Bộ '+SCN.length+' tình huống kiểm thử</h2><p>Máy chạy trực tiếp thuật toán trên trang này: <b>'+pass+'/'+tot+'</b> điểm kiểm tra đạt. Kết quả kỳ vọng lấy từ tài liệu ghi ở dòng "Nguồn kỳ vọng" của từng ca (không suy ra từ thuật toán) – <b>bác sĩ thẩm định từng ca</b>: chọn Đồng ý/Không đồng ý và ghi chú (lưu trên máy này).</p><p>Đã thẩm định: <b>'+done+'/'+SCN.length+'</b> · Không đồng ý: <b>'+dis+'</b></p><div class="hrow"><button class="ibtn" data-act="exp">'+ic('i-copy','sm')+'Sao chép kết quả thẩm định</button><button class="ibtn" data-act="clr">'+ic('i-reset','sm')+'Xóa thẩm định</button></div></div>'+
   '<div class="card tw"><table class="rt"><thead><tr><th>Tình huống & dữ liệu nhập</th><th>Kết quả kỳ vọng (máy kiểm tra)</th><th>Trạng thái thuốc máy đưa ra</th><th>Thẩm định của bác sĩ</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';}
 const FN=[['n','Hoạt chất'],['str','Hàm lượng'],['start','Liều khởi đầu'],['maint','Liều duy trì'],['max','Liều tối đa'],['route','Đường dùng'],['freq','Số lần'],['dur','Thời gian'],['mix','Pha thuốc'],['rate','Tốc độ'],['renal','Chỉnh theo thận'],['ci','Chống chỉ định'],['stop','Giảm liều / ngừng'],['lab','Kiểm tra lại'],['mon','Theo dõi']];
 function viewDrugs(){const X=RENALX.RXD;return '<div class="card"><h2>Cơ sở dữ liệu thuốc ('+Object.keys(X).length+' mục)</h2><p>Trường phụ thuộc chức năng thận hiển thị ở 3 mức eGFR mẫu (60 / 25 / 10). <span class="prv">Chờ kiểm duyệt</span> = chưa đối chiếu đủ tài liệu chính thức.</p></div>'+
@@ -1360,7 +1486,7 @@ function viewRefs(){const used=new Set();for(const d of Object.values(RENALX.RXD
 function render(){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.id===tab));const m=$('#main');
  if(tab==='ckd'){m.innerHTML=EXTW.ckdplan.html();EXTW.ckdplan.after();}
  else if(tab==='aki'){m.innerHTML=EXTW.akiplan.html();EXTW.akiplan.after();}
- else m.innerHTML=tab==='test'?viewTests():tab==='drug'?viewDrugs():viewRefs();
+ else m.innerHTML=tab==='test'?viewTests():tab==='drug'?viewDrugs():tab==='rep'?viewRep():viewRefs();
  document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.id===store.mode));}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
  if(a.startsWith('w:')){const [,w,x]=a.split(':');EXTW[w].act(x,b);}
@@ -1377,6 +1503,29 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   Object.entries(RENALX.RXD).forEach(([k,d])=>{const r=RV['d_'+k];if(r&&(r.v||r.n))L.push((r.v==='ok'?'[THUỐC – ĐỒNG Ý] ':r.v==='no'?'[THUỐC – CẦN SỬA] ':'[THUỐC] ')+d.n+(r.n?' – '+r.n:''));});
   copyText(L.join('\n'),'Đã sao chép kết quả thẩm định.');}});
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.rv;if(k){RV[k]=RV[k]||{};RV[k].n=e.target.value;rvSave();}});
+
+const REP=[
+['ACEi/ARB khởi trị khi chưa có K/HA','Thiếu K → "chưa đủ điều kiện"; thiếu HA vẫn khởi trị','Thiếu K hoặc HA → CHƯA ĐỦ DỮ LIỆU, không khởi trị','NICE NG203 (đo K, eGFR, HA trước khởi trị)','CK06, CK07'],
+['ACEi/ARB không xét creatinin tăng sau khởi trị','Không có ô nhập','Thêm ô "creatinin tăng sau khởi trị/tăng liều (%)": > 30% → tạm ngừng/giảm liều, tìm nguyên nhân','KDIGO 2024 PP 3.6.4','CK10, CK11'],
+['ACEi/ARB khi có hội chứng ure huyết','Không xét','Ure huyết → hội chẩn thận, không khởi trị mới','KDIGO 2024 PP 5.4.1','CK15'],
+['UACR không đồng bộ A1–A3','Chỉ nhập UACR khi chọn A2, không tự phân nhóm','Ô UACR luôn hiện, tự xếp A1 < 30, A2 30–300, A3 > 300; cảnh báo khi mâu thuẫn với nhóm đã chọn','KDIGO 2024 (phân loại albumin niệu)','CK19–CK25'],
+['Finerenone không kiểm tra liều ACEi/ARB tối đa dung nạp và CYP3A4','Chỉ cần đang dùng ACEi/ARB','Bắt buộc ACEi/ARB liều tối đa dung nạp; chống chỉ định khi dùng thuốc ức chế CYP3A4 mạnh; K ≤ 5,0; eGFR ≥ 25; thiếu dữ liệu → CHƯA ĐỦ DỮ LIỆU','KDIGO 2024 Rec 3.8.1; tờ HDSD Kerendia 4.2–4.3','CK32–CK40'],
+['Thiếu máu không phân biệt chạy thận và lọc màng bụng','Lọc màng bụng dùng ngưỡng chạy thận (ferritin ≤ 500, TSAT ≤ 30)','Chạy thận: ferritin ≤ 500 và TSAT ≤ 30, theo dõi mỗi tháng, ESA khi Hb ≤ 9–10. Chưa lọc máu và lọc màng bụng: ferritin < 100 + TSAT < 40 hoặc 100–300 + TSAT < 25, theo dõi 3 tháng','KDIGO 2026 Rec 2.1–2.x; hình thuật toán 1–3','CK53–CK59'],
+['ESA khi Hb đúng 10,0','Hb ≥ 10 bị loại','Hb ≤ 10 được xét (KDIGO: thường ở 8,5–10)','KDIGO 2026','CK64, CK65'],
+['ESA không chặn chống chỉ định','Chỉ "ung thư/đột quỵ" → hội chẩn','THA không kiểm soát → chống chỉ định; đột quỵ/huyết khối → chống chỉ định/tạm ngừng; ung thư → hội chẩn; thiếu HA → chưa đủ dữ liệu','Tờ HDSD epoetin 4.3; KDIGO 2026','CK66–CK68'],
+['CKD-MBD quyết định theo 1 giá trị P','P > 1,45 một lần → kê thuốc gắn','Thuốc gắn chỉ khi P tăng kéo dài/tiến triển; calcitriol chống chỉ định khi Ca tăng; chưa lọc máu chỉ xét khi PTH tăng tiến triển (hội chẩn)','KDIGO 2017 Rec 4.1.1, 4.1.3, 4.1.5, 4.1.6, 4.2.1–4.2.2','CK69–CK73'],
+['Thuốc ĐTĐ chưa cá thể hóa','Chỉ metformin, GLP-1 RA','Thêm DPP-4i (liều theo eGFR; không phối hợp GLP-1 RA), sulfonylurê (gliclazid CCĐ suy thận nặng), insulin (giảm liều khi eGFR < 30/hạ đường huyết); metformin 30–44 → "cần giảm liều"','KDIGO 2022; ADA 2026; tờ HDSD sitagliptin, vildagliptin, gliclazid, metformin','CK41–CK48'],
+['Calci gluconat chỉ định theo K ≥ 6,5','AKI: calci khi K ≥ 6,5 hoặc biến đổi điện tim','Calci TM CHỈ khi có biến đổi điện tim; K ≥ 6,5: insulin–glucose; K 6,0–6,4: theo lâm sàng, điện tim, tốc độ tăng; K 5,5–5,9: không xử trí cấp','UKKA 2023 (thuật toán bệnh viện)','CK49–CK52, AK13–AK16'],
+['Bù dịch 30 mL/kg áp dụng máy móc','Ghi 30 mL/kg cho mọi nhiễm trùng huyết','Chỉ khi giảm tưới máu/sốc, khuyến cáo điều kiện, cá thể hóa; không áp dụng khi quá tải; suy tim bolus nhỏ','SSC 2021/2026','AK20, AK21'],
+['Tạm ngừng thuốc trong AKI chưa cá thể hóa','Mọi ACEi/ARB, MRA, lợi tiểu đều tạm ngừng','Theo giai đoạn, huyết động, K, thể tích, suy tim; ghi điều kiện khởi lại cho từng thuốc','KDIGO 2012; nguyên tắc "ngày ốm"','AK30–AK32'],
+['Bicarbonat không xét loại toan','Chỉ pH ≤ 7,20 + GĐ 2–3','Thêm PaCO2 (> 45 → không), toan ceton (chỉ pH < 7,0), mất HCO3 (hợp lý), HCO3 > 20 → không; thiếu PaCO2 → chưa đủ dữ liệu','BICARICU-2 (JAMA 2025); đồng thuận DKA 2024','AK24–AK29'],
+['Không phân tầng lọc máu cấp cứu / hội chẩn khẩn / theo dõi','Một danh sách chung','3 mức: LỌC MÁU CẤP CỨU (ure huyết, ngộ độc, tăng K/phù phổi/toan KHÔNG đáp ứng nội khoa) – HỘI CHẨN KHẨN – THEO DÕI ĐÁP ỨNG; thêm ô "không đáp ứng điều trị nội khoa"','KDIGO 2012 Rec 5.1.1; STARRT-AKI 2020','AK13, AK17–AK19, AK36'],
+['Thuốc thay thế chép chung đơn','Losartan và perindopril cùng nằm trong "thuốc đề xuất"','Bản sao chép tách mục "LỰA CHỌN THAY THẾ – chọn MỘT, không phối hợp"','Yêu cầu an toàn','CK90, CK91, AK37'],
+['Rosuvastatin khi CrCl < 30','Đề xuất 5 mg (tối đa 10)','Chống chỉ định theo tờ HDSD châu Âu → chỉ đề xuất atorvastatin','SmPC rosuvastatin 4.3','CK78'],
+['Indapamid khi eGFR < 30','Ghi "kém hiệu quả"','Chống chỉ định khi CrCl < 30 → tạm ngừng, chuyển lợi tiểu quai','SmPC indapamid 4.3','CK84'],
+['Sắt sucrose','Liều chung 100–200 mg','Liều theo tờ HDSD: chạy thận 100 mg/buổi; chưa lọc máu 200 mg × 5 lần/14 ngày; lọc màng bụng 300 mg × 2 + 400 mg; tốc độ truyền cụ thể','Tờ HDSD Venofer (cần đối chiếu bản lưu hành VN)','–'],
+['Lớp an toàn chung','Không có','Thêm lớp kiểm tra chống chỉ định cuối cùng cho từng thuốc trước khi hiện thẻ (có thai, CYP3A4, Ca tăng, eGFR, phù mạch, ĐTĐ type 1…); trạng thái mới "Cần giảm liều", "Chưa đủ dữ liệu"','Yêu cầu an toàn','CK90, CK91']];
+function viewRep(){return '<div class="card"><h2>Báo cáo hiệu chỉnh v2.9.0 → v2.9.1</h2><p>'+REP.length+' nội dung đã sửa. Toàn bộ còn ở trạng thái <b>chờ bác sĩ chuyên khoa và dược sĩ lâm sàng thẩm định</b>.</p></div><div class="card tw"><table class="rt"><thead><tr><th>#</th><th>Lỗi phát hiện</th><th>Trước khi sửa</th><th>Sau khi sửa</th><th>Nguồn đối chiếu</th><th>Kiểm thử</th></tr></thead><tbody>'+REP.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
 render();
 
 })();</script></body></html>

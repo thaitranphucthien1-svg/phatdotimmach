@@ -1,0 +1,3 @@
+const fs=require('fs'),vm=require('vm');const sb={console};vm.createContext(sb);
+vm.runInContext(fs.readFileSync('/tmp/data.js','utf8')+'\n'+fs.readFileSync(__dirname+'/renal_scenarios.js','utf8')+';globalThis.__S=SCN;globalThis.__R=RENALX;',sb);
+const R=sb.__R;let p=0,f=0;for(const s of sb.__S){const base=s.e==='ck'?{dur:'y',cm:[],med:[],v:{}}:{u:'umol',st:[],med:[],v:{}};const o=(s.e==='ck'?R.ckdEngine:R.akiEngine)(Object.assign(base,JSON.parse(JSON.stringify(s.inp))));for(const [d,fn] of s.checks){let ok=false;try{ok=fn(o)}catch(e){console.log('E',e.message)}if(ok)p++;else{f++;console.log('F',s.name,'|',d,'|',JSON.stringify(o.meds),o.krt||'',o.status)}}}console.log(sb.__S.length,'tình huống',p,'/',p+f,'điểm kiểm tra');

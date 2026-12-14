@@ -3899,7 +3899,7 @@ const PPI={
  panto:{n:'Pantoprazole',b:'Pantoloc, Pantoprazol…',str:[20,40],vn:40},
  lanso:{n:'Lansoprazole',b:'Lanzor, Lansoprazol…',str:[15,30],vn:30},
  rabe:{n:'Rabeprazole',b:'Pariet, Rabeprazol…',str:[10,20],vn:20}};
-/* liều PPI "liều chuẩn" (dùng cho biến thể ACG) – định nghĩa phổ biến, CHỜ KIỂM DUYỆT */
+/* liều PPI chuẩn theo ACG 2024 (bảng "Standard Dose PPI"): lansoprazole 30, omeprazole 20, pantoprazole 40, rabeprazole 20, esomeprazole 20 mg – dùng × 2 lần/ngày */
 const PPI_STD={eso:20,ome:20,panto:40,lanso:30,rabe:20};
 const DR={
  amox:{n:'Amoxicillin',b:'Clamoxyl, Ospamox, Amoxicilin…',str:[250,500,1000],u:'mg',t:'Trong/ngay sau bữa ăn',ae:'Tiêu chảy, phát ban, phản vệ (dị ứng penicillin)',ia:'Methotrexat (tăng độc tính); warfarin (tăng INR)',ci:'Dị ứng penicillin/beta-lactam',ren:'CrCl 10–30: tối đa 500 mg × 2 lần/ngày; CrCl < 10: tối đa 500 mg/ngày (tờ HDSD châu Âu) – liều H. pylori cần chuyên khoa',renRv:1},
@@ -4057,7 +4057,7 @@ function hpEngine(I){const c=hpCtx(I);const out={ctx:c,alerts:[],regs:[],notes:[
 function drugLines(rid,c,sel){const R=RG[rid],lines=[];const ppiK=sel.ppi||'eso';
  R.ph.forEach((p,pi)=>p.dr.forEach((d,di)=>{const key=rid+':'+pi+':'+di;let o;
   if(d.k==='ppi'){const P=PPI[ppiK];const dose=d.v==='vn'?P.vn:PPI_STD[ppiK];const strn=sel.str[key]||(P.str.includes(dose)?dose:P.str[P.str.length-1]);
-   o={k:'ppi',n:P.n,b:P.b,dose,u:'mg',f:d.f,strn,strs:P.str,t:'Trước ăn sáng và trước ăn tối 30 phút',src:d.v==='vn'?'VNAGE 2022 (Bảng 3)':'Liều chuẩn – chờ kiểm duyệt',rv:d.v!=='vn',ae:'Đau đầu, tiêu chảy; dùng dài: hạ Mg, nhiễm C. difficile',ia:'Clopidogrel (omeprazole/esomeprazole); methotrexat liều cao; atazanavir/rilpivirin',ci:'Dùng cùng rilpivirin'};}
+   o={k:'ppi',n:P.n,b:P.b,dose,u:'mg',f:d.f,strn,strs:P.str,t:'Trước ăn sáng và trước ăn tối 30 phút',src:d.v==='vn'?'VNAGE 2022 (Bảng 3)':'ACG 2024 – liều chuẩn',ae:'Đau đầu, tiêu chảy; dùng dài: hạ Mg, nhiễm C. difficile',ia:'Clopidogrel (omeprazole/esomeprazole); methotrexat liều cao; atazanavir/rilpivirin',ci:'Dùng cùng rilpivirin'};}
   else if(d.k==='rabeHD'){o={k:'ppi',n:'Rabeprazole',b:PPI.rabe.b,dose:20,u:'mg',f:4,strn:sel.str[key]||20,strs:[10,20],t:'Trước 3 bữa ăn 30 phút và trước ngủ',src:'Toronto 2016',ae:'Như PPI',ia:'Như PPI',ci:'Như PPI'};}
   else{const X=DR[d.k];let dose=d.dose,f=d.f;
    if(d.alt&&sel.alt[key])dose=sel.alt[key];if(d.altf&&sel.altf[key])f=sel.altf[key];if(d.altdf&&sel.altdf[key]){dose=sel.altdf[key][0];f=sel.altdf[key][1];}
@@ -4073,7 +4073,7 @@ const hpIn=()=>({v:HP.v,s:Object.assign({},HP.s,{ppi:HP.sel.ppi}),m:[...HP.m]});
 R0.loadHP=inp=>{HP=H0();Object.assign(HP.v,inp.v||{});Object.assign(HP.s,inp.s||{});(inp.m||[]).forEach(x=>HP.m.add(x));};
 const W='hpplan';const esc=s=>String(s).replace(/</g,'&lt;');
 function regDetail(rid,c){const L=drugLines(rid,c,HP.sel);const R=RG[rid];let h='';
- if(R.ph.some(p=>p.dr.some(d=>d.k==='ppi')))h+=U.grp('Chọn PPI',Object.entries(PPI).map(([k,p])=>U.chip(W,'ppi',k,p.n,(HP.sel.ppi||'eso')===k,'',1)).join(''),((R.ph[0].dr.find(d=>d.k==='ppi')||{}).v==='vn'?'liều theo VNAGE 2022':'liều chuẩn – chờ kiểm duyệt'));
+ if(R.ph.some(p=>p.dr.some(d=>d.k==='ppi')))h+=U.grp('Chọn PPI',Object.entries(PPI).map(([k,p])=>U.chip(W,'ppi',k,p.n,(HP.sel.ppi||'eso')===k,'',1)).join(''),((R.ph[0].dr.find(d=>d.k==='ppi')||{}).v==='vn'?'liều theo VNAGE 2022':'liều chuẩn theo ACG 2024 – ACG gợi ý ưu tiên esomeprazole hoặc rabeprazole (người chuyển hóa CYP2C19 nhanh)'));
  h+='<div class="mtw"><table class="mt hpt"><thead><tr><th>Thuốc</th><th>Liều/lần</th><th>Lần/ngày</th><th>Thời điểm</th><th>Ngày</th><th>Tổng</th></tr></thead><tbody>';
  L.forEach(o=>{const sopt=o.strs.length>1?'<div class="hpstr">'+o.strs.map(s=>'<button class="chip'+(s===o.strn?' on':'')+'" data-act="w:'+W+':str~'+o.key+'|'+s+'">'+s+' '+o.u+'</button>').join('')+'</div>':'';
   const aopt=o.alt?'<div class="hpstr">Liều: '+o.alt.map(a=>'<button class="chip'+(a===o.dose?' on':'')+'" data-act="w:'+W+':alt~'+o.key+'|'+a+'">'+a+' mg</button>').join('')+'</div>':o.altf?'<div class="hpstr">'+o.altf.map(a=>'<button class="chip'+(a===o.f?' on':'')+'" data-act="w:'+W+':altf~'+o.key+'|'+a+'">× '+a+'</button>').join('')+'</div>':o.altdf?'<div class="hpstr">'+o.altdf.map(a=>'<button class="chip'+(a[0]===o.dose&&a[1]===o.f?' on':'')+'" data-act="w:'+W+':altdf~'+o.key+'|'+a[0]+','+a[1]+'">'+a[0]+' mg × '+a[1]+'</button>').join('')+'</div>':'';
@@ -4120,7 +4120,7 @@ function hpDraw(){const el=document.getElementById('hpW');if(!el)return;const {c
     h+='<details class="pdd"><summary>Hướng dẫn bệnh nhân</summary><ul class="mtl">'+patientGuide(drugLines(r.id,c,HP.sel)).map(x=>'<li>'+x+'</li>').join('')+'</ul></details>';}
    h+='</div>';});
   h+='<details class="pdd"><summary>Theo dõi tác dụng phụ</summary><ul class="mtl">'+MON.map(x=>'<li>'+x+'</li>').join('')+'</ul></details><details class="pdd" open><summary>Kiểm tra H. pylori sau điều trị</summary><ul class="mtl">'+TOC.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>';
-  h+='<p class="pnote"><small>Phân loại: Ưu tiên / Thay thế / Cứu vãn / Chỉ khi có kháng sinh đồ / Cũ – không thường quy / Không phù hợp. Mỗi phác đồ dùng liều của MỘT nguồn ghi kèm; liều PPI "liều chuẩn" (biến thể ACG, phác đồ cũ) chờ kiểm duyệt. Tên thương mại chỉ tham khảo – kiểm tra danh mục khoa dược. Chưa có văn bản Bộ Y tế riêng về H. pylori được xác minh trong công cụ này – dùng VNAGE 2022 làm chuẩn trong nước.</small></p>';}
+  h+='<p class="pnote"><small>Phân loại: Ưu tiên / Thay thế / Cứu vãn / Chỉ khi có kháng sinh đồ / Cũ – không thường quy / Không phù hợp. Mỗi phác đồ dùng liều của MỘT nguồn ghi kèm; liều PPI chuẩn (biến thể ACG, phác đồ cũ) theo bảng ACG 2024: lansoprazole 30, omeprazole 20, pantoprazole 40, rabeprazole 20, esomeprazole 20 mg × 2 lần/ngày. Tên thương mại chỉ tham khảo – kiểm tra danh mục khoa dược. Chưa có văn bản Bộ Y tế riêng về H. pylori được xác minh trong công cụ này – dùng VNAGE 2022 làm chuẩn trong nước.</small></p>';}
  h+='</div>';el.innerHTML=h;}
 EXTW[W]={html:()=>'<div class="card pw" id="hpW"></div>',after(){const el=document.getElementById('hpW');if(!el)return;hpDraw();U.bindInputs(el,()=>HP.v,hpDraw);},
  act(x){const i=x.indexOf('~'),k=x.slice(0,i),val=x.slice(i+1);
@@ -4646,7 +4646,7 @@ WIDGETS.septrend=(()=>{let rows=[];const F=[['t','Giờ',''],['map','MAP',''],['
   (rows.length?'<div class="rxw"><table class="tbl"><thead><tr>'+F.map(f=>'<th>'+f[1]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+F.map(f=>'<td>'+(r[f[0]]==null?'–':esc(r[f[0]]))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'');},
   act(x){if(x==='add'){const r={};let n=0;for(const f of F){const e=document.getElementById('st_'+f[0]);if(!e||e.value==='')continue;r[f[0]]=f[0]==='t'?e.value:Number(e.value);n++;}if(!n){toast('Nhập ít nhất một chỉ số.');return;}if(!r.t){const d=new Date();r.t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}rows.push(r);}
    else if(x==='undo')rows.pop();else if(x==='clr')rows=[];this.after();}};})();
-const APPVER='2.11.0 (14/12/2026)';const CREDITS=['Thiết kế và phát triển bởi ThS. BS. Thái Trần Phúc Thiện'];
+const APPVER='2.11.1 (14/12/2026)';const CREDITS=['Thiết kế và phát triển bởi ThS. BS. Thái Trần Phúc Thiện'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strip=s=>String(s||'').replace(/<[^>]+>/g,'');

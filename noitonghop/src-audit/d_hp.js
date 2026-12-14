@@ -80,7 +80,8 @@ const ORD=['prio','salv','spec','alt','consult','old','na','defer','ci'];
 /* ---------- bối cảnh ---------- */
 function hpCtx(I){const v=I.v||{},s=I.s||{},m=new Set(I.m||[]),w=[];
  const g=(k,lo,hi)=>{const x=nv(v[k]);if(x==null)return null;if(x<lo||x>hi){w.push(k.toUpperCase()+' = '+v[k]+' ngoài giới hạn ('+lo+'–'+hi+') – không dùng.');return null;}return x;};
- const c={v,s,m,warn:w,has:k=>m.has(k),age:g('age',10,110),wt:g('wt',25,250),crcl:g('crcl',2,200),line:s.line||null,pcn:s.pcn||null,cla:s.cla||'unk',levo:s.levo||'unk',met:s.met||'unk',hep:s.hep||null,preg:s.preg==='y',pregKnown:s.preg==='y'||s.preg==='n'};
+ const c={v,s,m,warn:w,has:k=>m.has(k),age:g('age',10,110),wt:g('wt',25,250),crcl:g('crcl',2,200),line:s.line||'l1',pcn:s.pcn||'nr',cla:s.cla||'unk',levo:s.levo||'unk',met:s.met||'unk',hep:s.hep||'nr',preg:s.preg==='y',pregKnown:s.preg==='y'||s.preg==='n'};
+ /* 'nr' = không ghi nhận (mặc định, CHƯA xác nhận); 'no' = bác sĩ đã xác nhận không có */
  c.failed=k=>m.has('f_'+k);c.med=k=>m.has('d_'+k);
  c.nFail=['bqt','palb','cla','levo','conc','seqhyb','hddt','vpz','rif','met'].filter(k=>c.failed(k)).length;
  if(c.line==='l2'&&c.nFail===0)w.push('Điều trị lần hai nhưng chưa chọn phác đồ đã thất bại.');
@@ -163,10 +164,11 @@ function evalReg(rid,c){const W=[],B=[];let st,why;
  return{st,why,W,B};}
 function hpEngine(I){const c=hpCtx(I);const out={ctx:c,alerts:[],regs:[],notes:[]};const al=(l,t)=>out.alerts.push([l,t]);
  c.warn.forEach(w=>al('caut',w));
- if(!c.line){out.status='miss';out.missing=['Lần điều trị (lần đầu / lần hai / lần ba trở lên)'];return out;}
- if(!c.pcn){out.status='miss';out.missing=['Tiền sử dị ứng penicillin (không / nhãn chưa xác thực / dị ứng thật)'];return out;}
- if(!c.pregKnown&&c.s.sex==='f'&&(c.age==null||c.age<55)){out.status='miss';out.missing=['Tình trạng có thai/cho con bú (nữ trong tuổi sinh đẻ)'];return out;}
  out.status='ok';
+ /* xác nhận an toàn TRƯỚC KHI tạo đơn – "không ghi nhận" ≠ "đã xác nhận không có" */
+ const pregNeed=c.s.sex!=='m'&&!(c.s.sex==='f'&&c.age!=null&&c.age>=55);
+ out.safety=[['pcn','Dị ứng penicillin đã được hỏi và xác nhận',c.pcn!=='nr'],['preg','Tình trạng có thai/cho con bú đã xác nhận',!pregNeed||c.pregKnown],['meds','Đã rà soát thuốc đang dùng (tương tác)',c.has('medrev')],['organ','Đã đánh giá chức năng gan, thận',c.has('organrev')||(c.crcl!=null&&c.hep!=='nr')]];
+ out.safeOK=out.safety.every(x=>x[2]);
  if(c.preg)al('caut','<b>Có thai/cho con bú</b>: hoãn diệt trừ H. pylori đến sau sinh và sau thời gian cho con bú.');
  if(c.line==='l3'){al('caut','<b>Thất bại ≥ 2 phác đồ</b> (VNAGE 16): kiểm tra tuân thủ, kỹ thuật xét nghiệm; nếu đã dùng PTMB → <b>nuôi cấy/kháng sinh đồ hoặc xét nghiệm phân tử trước</b> (VNAGE 16B); thất bại nhiều lần dù tuân thủ tốt → cân nhắc tạm ngưng điều trị (VNAGE 18). Chuyển chuyên khoa tiêu hóa.');}
  if(c.pcn==='true')al('caut','<b>Dị ứng penicillin</b>: loại mọi phác đồ có amoxicillin (kể cả rifabutin – Talicia có amoxicillin). PTMB là lựa chọn (VNAGE; ACG 2024).');
@@ -190,7 +192,7 @@ function drugLines(rid,c,sel){const R=RG[rid],lines=[];const ppiK=sel.ppi||'eso'
  return lines;}
 R0.HP={engine:hpEngine,RG,PPI,DR,drugLines,STAT};
 /* ---------- giao diện ---------- */
-const H0=()=>({v:{},s:{},m:new Set(),sel:{ppi:null,str:{},alt:{},altf:{},altdf:{}},open:null,cmp:new Set(),conf:false,show:'rec'});let HP=H0(),lastHP=null;
+const H0=()=>({v:{},s:{line:'l1',src:'vn'},xopen:false,m:new Set(),sel:{ppi:null,str:{},alt:{},altf:{},altdf:{}},open:null,cmp:new Set(),conf:false,show:'rec'});let HP=H0(),lastHP=null;
 const hpIn=()=>({v:HP.v,s:Object.assign({},HP.s,{ppi:HP.sel.ppi}),m:[...HP.m]});
 R0.loadHP=inp=>{HP=H0();Object.assign(HP.v,inp.v||{});Object.assign(HP.s,inp.s||{});(inp.m||[]).forEach(x=>HP.m.add(x));};
 const W='hpplan';const esc=s=>String(s).replace(/</g,'&lt;');
@@ -211,17 +213,28 @@ function rxText(rid,c){const L=drugLines(rid,c,HP.sel);const R=RG[rid];
  return ['ĐƠN THUỐC THAM KHẢO – DIỆT TRỪ H. PYLORI','Phác đồ: '+R.n+' ('+R.ph.reduce((a,p)=>a+p.d,0)+' ngày) – nguồn: '+R.src.map(k=>REFS[k]?REFS[k].org+' '+REFS[k].y:k).join(', '),''].concat(L.map((o,i)=>(i+1)+'. '+o.n+' '+(o.u==='viên'?'(viên phối hợp)':o.strn+' mg')+' – Số lượng: '+o.total+' viên'+'\n   Uống '+(o.u==='viên'?o.dose:f1(o.per,2))+' viên/lần × '+o.f+' lần/ngày'+(o.ph?' ('+o.ph+')':'')+' – '+o.t)).concat(['','Hướng dẫn: '+patientGuide(L).join(' '),'Tái khám: sau 3–5 ngày nếu tác dụng phụ; kiểm tra H. pylori ≥ 4 tuần sau khi hết thuốc và đã ngừng PPI ≥ 2 tuần.','— Bác sĩ đã đánh giá chỉ định, chống chỉ định, tương tác và chịu trách nhiệm kê đơn. Công cụ: ThS. BS. Thái Trần Phúc Thiện.']).join('\n');}
 function hpDraw(){const el=document.getElementById('hpW');if(!el)return;const {chip,fld,grp}=U;
  const out=hpEngine(hpIn()),c=out.ctx;lastHP=out;const sc=(k,v,l,t)=>chip(W,'s',k+'|'+v,l,HP.s[k]===v,t||'',1),mc=(k,l,t)=>chip(W,'m',k,l,HP.m.has(k),t||'',0);
- let h='<div class="sec-t">'+ic('i-target')+'Thông tin bệnh nhân <small>ô trống = chưa có dữ liệu; không lưu thông tin định danh</small><span class="sp"><button class="ibtn" data-act="w:'+W+':reset~1">'+ic('i-reset','sm')+'Đặt lại</button></span></div>';
+ let h='<div class="sec-t">'+ic('i-target')+'Thông tin bệnh nhân <small>chỉ đánh dấu khi có bất thường; ô trống = chưa nhập; không lưu thông tin định danh</small><span class="sp"><button class="ibtn" data-act="w:'+W+':reset~1">'+ic('i-reset','sm')+'Đặt lại</button></span></div>';
  h+='<div class="pfgrid">'+fld('hp_age','Tuổi','năm',HP.v.age)+fld('hp_wt','Cân nặng','kg',HP.v.wt)+fld('hp_crcl','CrCl','mL/phút',HP.v.crcl)+'</div>';
- h+=grp('Giới',sc('sex','m','Nam')+sc('sex','f','Nữ'));
- h+=grp('Lần điều trị',sc('line','l1','Lần đầu','prio')+sc('line','l2','Lần hai','caut')+sc('line','l3','Lần ba trở lên','dang'));
- if(HP.s.line&&HP.s.line!=='l1')h+=grp('Phác đồ đã THẤT BẠI',[['f_bqt','4 thuốc có bismuth'],['f_palb','PALB'],['f_cla','Có clarithromycin'],['f_levo','Có levofloxacin'],['f_met','Có metronidazole'],['f_conc','Đồng thời (không bismuth)'],['f_seqhyb','Nối tiếp/lai'],['f_hddt','Kép liều cao'],['f_vpz','Có vonoprazan'],['f_rif','Rifabutin']].map(x=>mc(x[0],x[1],'caut')).join(''));
- h+=grp('Dị ứng penicillin',sc('pcn','no','Không')+sc('pcn','label','Có nhãn – chưa xác thực','caut')+sc('pcn','true','Dị ứng thật (phản vệ, mề đay…)','dang'));
- h+=grp('Tiền sử dùng kháng sinh',mc('macro','Macrolid (clarithromycin, azithromycin…)')+mc('quino','Quinolon')+mc('nitro','Metronidazole/tinidazole'));
- h+=grp('Kháng sinh đồ / xét nghiệm phân tử',['cla','levo','met'].map(k=>'<span class="hpab">'+({cla:'Clarithromycin',levo:'Levofloxacin',met:'Metronidazole'})[k]+': '+sc(k,'S','Nhạy','prio')+sc(k,'R','Kháng','dang')+'</span>').join(' '),'không chọn = chưa biết');
- h+=grp('Gan / thai kỳ',sc('hep','none','Gan bình thường')+sc('hep','mod','Suy gan nhẹ–vừa','caut')+sc('hep','sev','Suy gan nặng','dang')+(HP.s.sex!=='m'?sc('preg','n','Không có thai/không cho bú')+sc('preg','y','Có thai/cho con bú','dang'):''));
- h+=grp('Thuốc đang dùng',[['d_simva','Simvastatin/lovastatin'],['d_atorva','Atorvastatin'],['d_warf','Warfarin'],['d_doac','DOAC'],['d_clopi','Clopidogrel'],['d_qt','Thuốc kéo dài QT/QT dài'],['d_colch','Colchicin'],['d_cni','Ciclosporin/tacrolimus'],['d_steroid','Corticoid'],['d_chel','Antacid/Ca/Fe/Mg/kẽm'],['d_mtx','Methotrexat'],['d_ocp','Thuốc tránh thai'],['d_hiv','Thuốc kháng HIV'],['d_disulf','Disulfiram']].map(x=>mc(x[0],x[1])).join(''));
- h+=grp('Khác',mc('etoh','Uống rượu')+mc('tendon','Tiền sử bệnh gân do quinolon','dang')+mc('noVpz','Không có vonoprazan')+mc('rifAvail','Có rifabutin tại cơ sở')+sc('src','acg','Ưu tiên theo ACG 2024 (mặc định: VNAGE)'));
+ h+=grp('Giới',sc('sex','m','Nam')+sc('sex','f','Nữ'),HP.s.sex?'':'chưa chọn');
+ const ln=HP.s.line||'l1';h+=grp('Lần điều trị',chip(W,'line','l1','Lần đầu',ln==='l1','prio',1)+chip(W,'line','l2','Lần hai',ln==='l2','caut',1)+chip(W,'line','l3','Lần ba trở lên',ln==='l3','dang',1));
+ if(ln!=='l1')h+=grp('Phác đồ đã THẤT BẠI',[['f_bqt','4 thuốc có bismuth'],['f_palb','PALB'],['f_cla','Có clarithromycin'],['f_levo','Có levofloxacin'],['f_met','Có metronidazole'],['f_conc','Đồng thời (không bismuth)'],['f_seqhyb','Nối tiếp/lai'],['f_hddt','Kép liều cao'],['f_vpz','Có vonoprazan'],['f_rif','Rifabutin']].map(x=>mc(x[0],x[1],'caut')).join(''));
+ const src=HP.s.src||'vn';h+=grp('Hướng dẫn',chip(W,'src','vn','VNAGE 2022',src==='vn','',1)+chip(W,'src','acg','ACG 2024',src==='acg','',1));
+ /* Yếu tố đặc biệt – thu gọn; tự mở khi có bất thường */
+ const flags=[];const P=HP.s.pcn||'nr';if(P==='label'||P==='true')flags.push('dị ứng penicillin');
+ if(['macro','quino','nitro'].some(k=>HP.m.has(k)))flags.push('tiền sử kháng sinh');if(['cla','levo','met'].some(k=>HP.s[k]))flags.push('kháng sinh đồ');
+ if(HP.s.hep==='mod'||HP.s.hep==='sev'||(c.crcl!=null&&c.crcl<60))flags.push('gan/thận');if(HP.s.preg==='y')flags.push('thai kỳ');
+ const meds=[...HP.m].filter(x=>x.startsWith('d_'));if(meds.length)flags.push(meds.length+' thuốc đang dùng');if(['etoh','tendon','noVpz','rifAvail'].some(k=>HP.m.has(k)))flags.push('khác');
+ const xo=HP.xopen||flags.length>0;
+ h+='<div class="hpx"><button class="hpxh" data-act="w:'+W+':xopen~1">'+(xo?'▾':'▸')+' <b>Yếu tố đặc biệt</b> <small>'+(flags.length?'đang có: '+flags.join(', '):'mặc định: không ghi nhận bất thường – bấm để mở khi bệnh nhân có bất thường')+'</small></button>';
+ if(xo){const t3=(k,opts)=>opts.map(o=>chip(W,'s',k+'|'+o[0],o[1],(HP.s[k]||o[3])===o[0]||(o[0]==='nr'&&!HP.s[k]),o[2]||'',1)).join('');
+  h+=grp('Dị ứng penicillin',t3('pcn',[['nr','Không ghi nhận'],['no','Đã hỏi – không dị ứng','prio'],['label','Có nhãn – chưa xác thực','caut'],['true','Dị ứng thật (phản vệ, mề đay…)','dang']]));
+  h+=grp('Tiền sử dùng kháng sinh',mc('macro','Macrolid (clarithromycin, azithromycin…)')+mc('quino','Quinolon')+mc('nitro','Metronidazole/tinidazole'),'không chọn = không ghi nhận');
+  h+=grp('Kháng sinh đồ / xét nghiệm phân tử',['cla','levo','met'].map(k=>'<span class="hpab">'+({cla:'Clarithromycin',levo:'Levofloxacin',met:'Metronidazole'})[k]+': '+t3(k,[['nr','Chưa biết'],['S','Nhạy','prio'],['R','Kháng','dang']])+'</span>').join(' '),'mặc định: chưa có kết quả');
+  h+=grp('Gan',t3('hep',[['nr','Không ghi nhận'],['no','Đã đánh giá – bình thường','prio'],['mod','Suy gan nhẹ–vừa','caut'],['sev','Suy gan nặng','dang']]),'thận: nhập CrCl');
+  if(HP.s.sex!=='m')h+=grp('Thai kỳ',t3('preg',[['nr','Chưa ghi nhận'],['n','Đã xác nhận không có thai/không cho bú','prio'],['y','Có thai/cho con bú','dang']]));
+  h+=grp('Thuốc đang dùng',[['d_simva','Simvastatin/lovastatin'],['d_atorva','Atorvastatin'],['d_warf','Warfarin'],['d_doac','DOAC'],['d_clopi','Clopidogrel'],['d_qt','Thuốc kéo dài QT/QT dài'],['d_colch','Colchicin'],['d_cni','Ciclosporin/tacrolimus'],['d_steroid','Corticoid'],['d_chel','Antacid/Ca/Fe/Mg/kẽm'],['d_mtx','Methotrexat'],['d_ocp','Thuốc tránh thai'],['d_hiv','Thuốc kháng HIV'],['d_disulf','Disulfiram']].map(x=>mc(x[0],x[1])).join(''),'không chọn = không ghi nhận');
+  h+=grp('Khác',mc('etoh','Uống rượu')+mc('tendon','Tiền sử bệnh gân do quinolon','dang')+mc('noVpz','Không có vonoprazan')+mc('rifAvail','Có rifabutin tại cơ sở'));}
+ h+='</div>';
  h+='<div class="pout">';
  if(out.status==='miss')h+='<div class="note t-caut">'+ic('i-info','sm')+'<span><b>CHƯA ĐỦ DỮ LIỆU</b> – cần: '+out.missing.join('; ')+'.</span></div>';
  out.alerts.forEach(a=>h+='<div class="note t-'+a[0]+'">'+ic('i-alert','sm')+'<span>'+a[1]+'</span></div>');
@@ -237,8 +250,10 @@ function hpDraw(){const el=document.getElementById('hpW');if(!el)return;const {c
    h+='<div class="pdc t-'+S[1]+'"><div class="pdh"><span class="xtag t-'+S[1]+'">'+S[0]+'</span> <b>'+R.n+'</b><span class="sp"><button class="ibtn" data-act="w:'+W+':cmp~'+r.id+'">'+(HP.cmp.has(r.id)?'✓ ':'')+'So sánh</button> <button class="ibtn" data-act="w:'+W+':open~'+r.id+'">'+(op?'Thu gọn':'Chi tiết')+'</button></span></div>';
    h+='<p class="pnote"><b>Lý do:</b> '+r.why+'</p>'+(r.B.length>1?'<p class="pnote" style="color:#b42318">'+r.B.slice(1).join(' ')+'</p>':'')+(r.W.length?'<ul class="mtl">'+r.W.map(x=>'<li>⚠ '+x+'</li>').join('')+'</ul>':'');
    if(op){h+='<p class="pnote"><small>'+R.note+'</small></p>'+regDetail(r.id,c);
-    if(['prio','salv','spec','alt','consult'].includes(r.st)){h+='<div class="hprx">'+chip(W,'conf','1','Tôi đã đánh giá chỉ định, chống chỉ định, tương tác – tạo đơn tham khảo',HP.conf,'prio',0);
-     if(HP.conf){h+='<pre class="hppre">'+esc(rxText(r.id,c))+'</pre><button class="ibtn" data-act="w:'+W+':copy~'+r.id+'">'+ic('i-copy','sm')+'Sao chép đơn</button>';}h+='</div>';}
+    if(['prio','salv','spec','alt','consult'].includes(r.st)){h+='<div class="hprx"><div class="grp-l"><b>Xác nhận an toàn trước khi tạo đơn</b> <small>"không ghi nhận" chưa phải "đã xác nhận không có"</small></div>'+out.safety.map(x=>x[0]==='pcn'||x[0]==='preg'?'<div class="hpsf'+(x[2]?' ok':'')+'">'+(x[2]?'✓ ':'✗ ')+x[1]+(x[2]?'':' – mở "Yếu tố đặc biệt" để chọn')+'</div>':chip(W,'m',x[0]==='meds'?'medrev':'organrev',(x[0]==='meds'?'Đã rà soát thuốc đang dùng':'Đã đánh giá chức năng gan, thận')+(x[2]&&x[0]==='organ'&&!HP.m.has('organrev')?' (đã nhập CrCl + gan)':''),x[2],'prio',0)).join('');
+     if(!out.safeOK)h+='<div class="note t-caut">'+ic('i-info','sm')+'<span>Chưa đủ xác nhận an toàn – chưa tạo đơn.</span></div>';
+     else h+=chip(W,'conf','1','Tôi đã đánh giá chỉ định, chống chỉ định, tương tác – tạo đơn tham khảo',HP.conf,'prio',0);
+     if(HP.conf&&out.safeOK){h+='<pre class="hppre">'+esc(rxText(r.id,c))+'</pre><button class="ibtn" data-act="w:'+W+':copy~'+r.id+'">'+ic('i-copy','sm')+'Sao chép đơn</button>';}h+='</div>';}
     h+='<details class="pdd"><summary>Hướng dẫn bệnh nhân</summary><ul class="mtl">'+patientGuide(drugLines(r.id,c,HP.sel)).map(x=>'<li>'+x+'</li>').join('')+'</ul></details>';}
    h+='</div>';});
   h+='<details class="pdd"><summary>Theo dõi tác dụng phụ</summary><ul class="mtl">'+MON.map(x=>'<li>'+x+'</li>').join('')+'</ul></details><details class="pdd" open><summary>Kiểm tra H. pylori sau điều trị</summary><ul class="mtl">'+TOC.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>';
@@ -246,8 +261,10 @@ function hpDraw(){const el=document.getElementById('hpW');if(!el)return;const {c
  h+='</div>';el.innerHTML=h;}
 EXTW[W]={html:()=>'<div class="card pw" id="hpW"></div>',after(){const el=document.getElementById('hpW');if(!el)return;hpDraw();U.bindInputs(el,()=>HP.v,hpDraw);},
  act(x){const i=x.indexOf('~'),k=x.slice(0,i),val=x.slice(i+1);
-  if(k==='reset'){HP=H0();}
-  else if(k==='s'){const [kk,vv]=val.split('|');HP.s[kk]=HP.s[kk]===vv?null:vv;HP.conf=false;}
+  if(k==='reset'){HP=H0();const el=document.getElementById('hpW');if(el)el.querySelectorAll('input').forEach(i=>i.value='');}
+  else if(k==='s'){const [kk,vv]=val.split('|');HP.s[kk]=vv==='nr'?null:(HP.s[kk]===vv?null:vv);HP.conf=false;}
+  else if(k==='line'||k==='src'){HP.s[k]=val;HP.conf=false;if(k==='line'&&val==='l1')[...HP.m].filter(x=>x.startsWith('f_')).forEach(x=>HP.m.delete(x));}
+  else if(k==='xopen'){HP.xopen=!HP.xopen;}
   else if(k==='m'){HP.m.has(val)?HP.m.delete(val):HP.m.add(val);HP.conf=false;}
   else if(k==='ppi'){HP.sel.ppi=val;HP.sel.str={};}
   else if(k==='str'){const [kk,vv]=val.split('|');HP.sel.str[kk]=Number(vv);}

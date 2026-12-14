@@ -14,7 +14,7 @@ A('HP06 Thất bại ≥ 2 lần chưa dùng PTMB','VNAGE 16A',{s:{line:'l3',pcn
 A('HP07 Đã xác định nhạy clarithromycin','Maastricht VI; ACG 2024',{s:{line:'l1',pcn:'no',cla:'S',sex:'m'}},[['3 thuốc clarithromycin khi có kháng sinh đồ',st('tri_cla','spec')],['vonoprazan bộ ba khi nhạy',st('vpz3','spec')]]);
 A('HP08 Kháng clarithromycin','Kháng sinh đồ',{s:{line:'l1',pcn:'no',cla:'R',sex:'m'}},[['3 thuốc clarithromycin không phù hợp',st('tri_cla','ci')],['đồng thời không phù hợp',st('conc','ci')]]);
 A('HP09 Có thai','Hoãn diệt trừ',{v:{age:28},s:{line:'l1',pcn:'no',sex:'f',preg:'y'}},[['PTMB hoãn',st('bqt_vn','defer')],['không phác đồ đề xuất',o=>!o.regs.some(r=>['prio','alt','salv','spec'].includes(r.st))],['cảnh báo',al('Có thai')]]);
-A('HP10 Nữ 30 tuổi chưa xác định thai kỳ','Thiếu dữ liệu thiết yếu',{v:{age:30},s:{line:'l1',pcn:'no',sex:'f'}},[['chưa đủ dữ liệu',o=>o.status==='miss']]);
+A('HP10 Nữ 30 tuổi chưa xác định thai kỳ','Xem phác đồ được; chưa cho tạo đơn',{v:{age:30},s:{line:'l1',pcn:'no',sex:'f'}},[['vẫn hiện phác đồ ưu tiên',st('bqt_vn','prio')],['chốt an toàn: thai kỳ chưa xác nhận',o=>!o.safeOK&&o.safety.find(x=>x[0]==='preg')[2]===false]]);
 A('HP11 CrCl 20','Tránh tetracyclin, bismuth',{v:{crcl:20},s:{line:'l1',pcn:'no',sex:'m'}},[['PTMB không phù hợp',st('bqt_vn','ci')],['PALB không phù hợp (bismuth)',st('palb','ci')],['vonoprazan kép thay thế',st('vpz2','alt')]]);
 A('HP12 Đang dùng simvastatin','Clarithromycin CCĐ',{s:{line:'l1',pcn:'no',cla:'S',sex:'m'},m:['d_simva']},[['3 thuốc clarithromycin không phù hợp',st('tri_cla','ci')]]);
 A('HP13 Warfarin','Cảnh báo INR',{s:{line:'l1',pcn:'no',sex:'m'},m:['d_warf']},[['cảnh báo INR ở PTMB',o=>o.regs.find(r=>r.id==='bqt_vn').W.some(w=>w.includes('INR'))]]);
@@ -34,9 +34,16 @@ A('HP26 Rifabutin Talicia 4 viên × 3 × 14','ACG 2024',{s:{line:'l2',pcn:'no',
 A('HP27 Bismuth 240 mg/lần','VNAGE 120–240 mg × 4',{s:{line:'l1',pcn:'no',sex:'m'}},[['112 viên 120 mg',qty('bqt_vn',{alt:{'bqt_vn:0:3':240}},[['Bismuth',112]])]]);
 A('HP28 Dị ứng penicillin + thất bại PTMB','Không còn phác đồ không amoxicillin chuẩn',{s:{line:'l2',pcn:'true',sex:'m'},m:['f_bqt']},[['cảnh báo không còn phác đồ',al('Không còn phác đồ phù hợp')]]);
 A('HP29 Nhãn dị ứng chưa xác thực','ACG 2024: đánh giá dị ứng',{s:{line:'l1',pcn:'label',sex:'m'}},[['cảnh báo đánh giá dị ứng',o=>o.regs.find(r=>r.id==='palb').W.some(w=>w.includes('đánh giá dị ứng'))]]);
-A('HP30 Thiếu lần điều trị','Không khuyến nghị khi thiếu dữ liệu',{s:{pcn:'no'}},[['chưa đủ dữ liệu',o=>o.status==='miss']]);
+A('HP30 Mặc định hoàn toàn (không nhập gì)','Mặc định: lần đầu, VNAGE, không ghi nhận bất thường',{},[['hiện ngay PTMB ưu tiên',st('bqt_vn','prio')],['lần điều trị mặc định lần đầu',o=>o.ctx.line==='l1'],['kháng sinh đồ mặc định chưa biết',o=>o.ctx.cla==='unk'&&o.ctx.levo==='unk'&&o.ctx.met==='unk'],['3 thuốc clarithromycin không thường quy',st('tri_cla','old')],['chưa cho tạo đơn (chưa xác nhận an toàn)',o=>!o.safeOK]]);
+A('HP31 Không ghi nhận dị ứng ≠ đã xác nhận','Chốt an toàn kê đơn',{s:{sex:'m'},m:['medrev','organrev']},[['dị ứng penicillin chưa xác nhận',o=>o.safety.find(x=>x[0]==='pcn')[2]===false],['chưa cho tạo đơn',o=>!o.safeOK]]);
+A('HP32 Đã xác nhận đủ an toàn','Cho phép tạo đơn',{s:{sex:'m',pcn:'no'},m:['medrev','organrev']},[['đủ xác nhận',o=>o.safeOK]]);
+A('HP33 Nữ 60 tuổi: không cần xác nhận thai kỳ','Ngoài tuổi sinh đẻ',{v:{age:60},s:{sex:'f',pcn:'no'},m:['medrev','organrev']},[['đủ xác nhận',o=>o.safeOK]]);
+A('HP34 CrCl + gan đã đánh giá thay cho nút xác nhận cơ quan','Chốt an toàn',{v:{crcl:80},s:{sex:'m',pcn:'no',hep:'no'},m:['medrev']},[['đủ xác nhận',o=>o.safeOK]]);
+A('HP35 Nhãn dị ứng chưa xác thực vẫn tính là đã khai thác','Chốt an toàn',{s:{sex:'m',pcn:'label'},m:['medrev','organrev']},[['đủ xác nhận',o=>o.safeOK],['PALB có cảnh báo đánh giá dị ứng',o=>o.regs.find(r=>r.id==='palb').W.some(w=>w.includes('đánh giá dị ứng'))]]);
 })();
 const HPINV=[
+ ['Kháng sinh đồ không bao giờ mặc định nhạy',o=>(o.ctx.s.cla!=null||o.ctx.cla==='unk')&&(o.ctx.s.levo!=null||o.ctx.levo==='unk')&&(o.ctx.s.met!=null||o.ctx.met==='unk')],
+ ['Chưa đủ xác nhận an toàn thì safeOK = false',o=>o.safeOK===o.safety.every(x=>x[2])],
  ['Dị ứng penicillin thật: không đề xuất phác đồ có amoxicillin',o=>o.ctx.pcn!=='true'||o.regs.filter(r=>['prio','alt','salv','spec'].includes(r.st)).every(r=>!['palb','tri_cla','tri_levo','conc','seq','hyb','hddt','vpz2','vpz3','rif'].includes(r.id))],
  ['Có thai: không đề xuất phác đồ',o=>!o.ctx.preg||!o.regs.some(r=>['prio','alt','salv','spec'].includes(r.st))],
  ['Không đề xuất lại phác đồ đã thất bại',o=>!o.regs.some(r=>['prio','alt','salv','spec'].includes(r.st)&&((r.id.startsWith('bqt')&&o.ctx.failed('bqt'))||(r.id==='palb'&&o.ctx.failed('palb'))))],

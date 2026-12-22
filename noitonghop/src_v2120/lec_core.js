@@ -9,7 +9,7 @@ const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 /* ---------- helper biên soạn (dùng trong các file nội dung) ---------- */
 const H={
  /* bảng: hàng đầu tiêu đề; trên màn hình nhỏ chuyển thành thẻ */
- tb(head,rows,cap){return(cap?'<div class="ltcap">'+cap+'</div>':'')+'<div class="mtw"><table class="mt lt"><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td data-l="'+esc(String(head[i]).replace(/<[^>]+>/g,''))+'">'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';},
+ tb(head,rows,cap){return(cap?'<div class="ltcap">'+cap+'</div>':'')+(head.length>=3?'<div class="lswipe">Vuốt ngang trong bảng để xem đủ cột →</div>':'')+'<div class="mtw"><table class="mt lt"><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td data-l="'+esc(String(head[i]).replace(/<[^>]+>/g,''))+'">'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';},
  ul(a){return'<ul class="lul">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';},
  ol(a){return'<ol class="lul">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>';},
  h(t){return'<div class="lh">'+t+'</div>';},

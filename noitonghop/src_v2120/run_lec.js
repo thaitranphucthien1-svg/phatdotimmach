@@ -4,14 +4,16 @@ const sb={console,localStorage:{getItem:()=>null,setItem(){}}};vm.createContext(
 vm.runInContext(fs.readFileSync('/tmp/data.js','utf8')+';globalThis.__={LEC,LECD,D,REFS,EXTW,DRUG};globalThis.__ALIAS=ALIAS;',sb);
 const {LEC,LECD,D,REFS,EXTW}=sb.__;
 let pass=0,fail=0;const F=[];const ok=(c,m)=>{if(c)pass++;else{fail++;F.push(m);}};
-const IDS=['nephrotic','aki','ckd','cirr','ap','gib','pud','hp','gastritis','hbvhcv','he','asc','chole','cholang','diar','acidbase','sepsis','anaph','dka','hhs','hypog','hyperk','hypona'];
-const PFX={nephrotic:['np_'],aki:['aki_','hrs_'],ckd:['ckd_'],cirr:['cirr_','hrs_'],ap:['ap_'],gib:['gib_'],pud:['pud_'],hp:['hp_'],gastritis:['ga_'],hbvhcv:['hv_'],he:['he_'],asc:['as_','hrs_'],chole:['ch_'],cholang:['cg_'],diar:['di_'],acidbase:['ab_'],sepsis:['sp_'],anaph:['an_'],dka:['dk_'],hhs:['hh_'],hypog:['hg_'],hyperk:['hk_'],hypona:['hn_']};
+const IDS=['nephrotic','aki','ckd','cirr','ap','gib','pud','hp','gastritis','hbvhcv','he','asc','chole','cholang','diar','acidbase','sepsis','anaph','dka','hhs','hypog','hyperk','hypona','cap','hap','mdrp','copd','asthma','pleff','gerd'];
+const PFX={nephrotic:['np_'],aki:['aki_','hrs_'],ckd:['ckd_'],cirr:['cirr_','hrs_'],ap:['ap_'],gib:['gib_'],pud:['pud_'],hp:['hp_'],gastritis:['ga_'],hbvhcv:['hv_'],he:['he_'],asc:['as_','hrs_'],chole:['ch_'],cholang:['cg_'],diar:['di_'],acidbase:['ab_'],sepsis:['sp_'],anaph:['an_'],dka:['dk_'],hhs:['hh_'],hypog:['hg_'],hyperk:['hk_'],hypona:['hn_'],cap:['cp_'],hap:['hap_'],mdrp:['md_'],copd:['co_'],asthma:['ah_'],pleff:['pl_'],gerd:['gr_']};
 const html={};
 for(const id of IDS){
  ok(LEC[id],id+': có dữ liệu bài');
- const t=D[id].tabs;const tb=t.find(x=>x[0]==='detail');
+ const t=D[id].tabs;
+ if(!t){ok(D[id].lecQA==='lec_'+id,id+': bài dạng nút – thêm nút ĐIỀU TRỊ CHI TIẾT');ok(D[id].regs&&D[id].regs.length,id+': giữ phác đồ cũ');}
+ else{const tb=t.find(x=>x[0]==='detail');
  ok(tb&&tb[1]==='ĐIỀU TRỊ CHI TIẾT'&&tb[4].widget==='lec_'+id,id+': tab detail → widget lec_'+id);
- ok(t.some(x=>x[0]==='detail0'&&x[4].view==='regsall')||t.length>=6,id+': giữ các tab cũ');
+ ok(t.some(x=>x[0]==='detail0'&&x[4].view==='regsall')||t.length>=6,id+': giữ các tab cũ');}
  ok(EXTW['lec_'+id],id+': widget đăng ký');
  const h=LEC.render(id);html[id]=h;
  ok(h.includes('data-lecid="'+id+'"'),id+': render đúng mã bài');

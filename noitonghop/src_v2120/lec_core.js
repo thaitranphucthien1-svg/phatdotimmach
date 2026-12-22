@@ -111,11 +111,13 @@ function bind(){if(bound)return;bound=true;
  let tmr;window.addEventListener('scroll',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const w=document.querySelector('.lec2');if(!w||document.body.classList.contains('lecnos'))return;const p=loadPos(w.dataset.lecid);p.y=window.scrollY;savePos(w.dataset.lecid,p);},250);},{passive:true});}
 LEC.bind=bind;
 /* ---------- đăng ký vào bài: tab "ĐIỀU TRỊ CHI TIẾT" mới, giữ tab cũ thành "PHÁC ĐỒ TÓM TẮT" ---------- */
-LEC.register=function(id){const d=D[id];if(!d||!d.tabs||!LEC[id])return false;const W='lec_'+id;
+LEC.register=function(id){const d=D[id];if(!d||!LEC[id])return false;const W='lec_'+id;
  /* ca 1 bước có câu hỏi → tách thành bệnh cảnh + câu hỏi để tiết lộ từng bước */
  (LEC[id].cases||[]).forEach(c=>{if(c.steps.length===1&&c.steps[0].ask){const st=c.steps[0];c.steps=[{h:st.h,t:st.t},{h:'Câu hỏi',t:'',ask:st.ask}];}});
  if(LEC._cq&&LEC._cq.length){d.calcs=[...new Set([...(d.calcs||[]),...LEC._cq])];LEC._cq=[];}
  EXTW[W]={html:()=>'<div class="card pw lecw" id="lecW_'+id+'">'+render(id)+'</div>',after(){if(!document.getElementById('lecW_'+id))return;bind();},act(){}};
+ if(!d.tabs){d.lecQA=W;return true;} /* bài dạng nút chức năng (không tab): thêm nút ĐIỀU TRỊ CHI TIẾT */
+ d.tabs=d.tabs.map(t=>t.slice()); /* bản sao riêng: một số bài dùng chung mảng tab (hap/mdrp) */
  const i=d.tabs.findIndex(t=>t[0]==='detail');
  if(i>=0){const old=d.tabs[i];if(!d.tabs.some(t=>t[0]==='detail0'))d.tabs.splice(i+1,0,['detail0','PHÁC ĐỒ TÓM TẮT',old[2],old[3],old[4]]);d.tabs[i]=['detail','ĐIỀU TRỊ CHI TIẾT','i-book','prio',{widget:W}];}
  else d.tabs.splice(Math.min(2,d.tabs.length),0,['detail','ĐIỀU TRỊ CHI TIẾT','i-book','prio',{widget:W}]);

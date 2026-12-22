@@ -4,14 +4,14 @@ const sb={console,localStorage:{getItem:()=>null,setItem(){}}};vm.createContext(
 vm.runInContext(fs.readFileSync('/tmp/data.js','utf8')+';globalThis.__={LEC,LECD,D,REFS,EXTW,DRUG};',sb);
 const {LEC,LECD,D,REFS,EXTW}=sb.__;
 let pass=0,fail=0;const F=[];const ok=(c,m)=>{if(c)pass++;else{fail++;F.push(m);}};
-const IDS=['nephrotic','aki','ckd','cirr','ap'];
-const PFX={nephrotic:['np_'],aki:['aki_','hrs_'],ckd:['ckd_'],cirr:['cirr_','hrs_'],ap:['ap_']};
+const IDS=['nephrotic','aki','ckd','cirr','ap','gib','pud','hp','gastritis','hbvhcv','he','asc','chole','cholang','diar'];
+const PFX={nephrotic:['np_'],aki:['aki_','hrs_'],ckd:['ckd_'],cirr:['cirr_','hrs_'],ap:['ap_'],gib:['gib_'],pud:['pud_'],hp:['hp_'],gastritis:['ga_'],hbvhcv:['hv_'],he:['he_'],asc:['as_','hrs_'],chole:['ch_'],cholang:['cg_'],diar:['di_']};
 const html={};
 for(const id of IDS){
  ok(LEC[id],id+': có dữ liệu bài');
  const t=D[id].tabs;const tb=t.find(x=>x[0]==='detail');
  ok(tb&&tb[1]==='ĐIỀU TRỊ CHI TIẾT'&&tb[4].widget==='lec_'+id,id+': tab detail → widget lec_'+id);
- ok(t.some(x=>x[0]==='detail0'&&x[4].view==='regsall'),id+': giữ nội dung cũ ở detail0');
+ if(id!=='hbvhcv')ok(t.some(x=>x[0]==='detail0'&&x[4].view==='regsall'),id+': giữ nội dung cũ ở detail0');else ok(t.some(x=>x[0]==='hbv')&&t.some(x=>x[0]==='hcv'),id+': giữ tab HBV/HCV cũ');
  ok(EXTW['lec_'+id],id+': widget đăng ký');
  const h=LEC.render(id);html[id]=h;
  ok(h.includes('data-lecid="'+id+'"'),id+': render đúng mã bài');
@@ -23,6 +23,7 @@ for(const id of IDS){
  ok(LEC[id].cases.length>=2,id+': ≥ 2 ca lâm sàng');
  ok(LEC[id].pearls.length>=3&&LEC[id].pearls.length<=5,id+': 3–5 pearls');
  ok(LEC[id].cases.some(c=>c.steps.some(st=>st.ask)),id+': ca có câu hỏi chọn trước đáp án');
+ ok(LEC[id].cases.every(c=>c.steps.length>=2),id+': mọi ca tiết lộ ≥ 2 bước');
  // drug keys used in this lecture belong to its own prefix
  const keys=[...h.matchAll(/data-lecdrug="([^"]+)"/g)].map(m=>m[1]);
  ok(keys.length>=6,id+': có liên kết thuốc');
@@ -50,7 +51,7 @@ ok(LEC.render('khongco').includes('không hiển thị nội dung bài khác'),'
 ok(LEC.drugHTML('khongco').includes('không hiển thị thuốc thay thế'),'Thuốc không tồn tại → không thay thế');
 // HRS consistency
 const hrsBlock=LEC.HRS.crit+LEC.HRS.base+LEC.HRS.tx+LEC.HRS.fu;
-ok(LEC.aki.s[7].includes(hrsBlock)&&LEC.cirr.s[7].includes(hrsBlock),'HRS-AKI: nội dung giống hệt ở AKI và Xơ gan');
+ok(LEC.aki.s[7].includes(hrsBlock)&&LEC.cirr.s[7].includes(hrsBlock)&&LEC.asc.s[7].includes(hrsBlock),'HRS-AKI: nội dung giống hệt ở AKI và Xơ gan');
 ok(hrsBlock.includes('24 giờ')&&!/48 giờ albumin bắt buộc/.test(hrsBlock),'HRS-AKI theo ADQI-ICA 2024 (24 giờ)');
 for(const k of ['hrs_alb_vol','hrs_alb','hrs_terli','hrs_norepi'])ok(html.aki.includes(k)&&html.cirr.includes(k),'HRS-AKI: thuốc '+k+' dùng chung');
 ok(LEC.resolve('hrs_terli').start!==LEC.resolve('cirr_terli_vb').start,'Terlipressin: liều HRS khác liều xuất huyết');

@@ -26,6 +26,8 @@ const H={
  tab(t,label){return'<button class="lgo" data-lectab="'+t+'">'+label+'</button>';}
 };
 LEC.H=H;
+/* nhập thuốc từ DRUG chung với bối cảnh của bài: G(k,ctx,ind,{...}) */
+LEC.G=(k,ctx,ind,x)=>Object.assign({dr:k,ctx:'Bối cảnh: '+ctx,ind,wt:'Liều cố định – không tính theo cân nặng'},x||{});
 const SECT=['Phát hiện và nhận diện bệnh','Tiếp cận bệnh nhân trên lâm sàng','Chỉ định cận lâm sàng và diễn giải kết quả','Tiêu chuẩn chẩn đoán và chẩn đoán phân biệt','Phân tầng nguy cơ và mức độ nặng','Điều trị và xử trí ban đầu','Điều trị theo thể bệnh, nguyên nhân và biến chứng','Liều thuốc và cách sử dụng','Không đáp ứng, kháng trị và tái phát','Theo dõi, ra viện và tái khám','Sơ đồ tiếp cận chẩn đoán – điều trị tương tác','Ca lâm sàng minh họa và clinical pearls','Tài liệu tham khảo và trạng thái thẩm định'];
 LEC.SECT=SECT;
 /* ---------- bảng thuốc ---------- */
@@ -110,10 +112,12 @@ function bind(){if(bound)return;bound=true;
 LEC.bind=bind;
 /* ---------- đăng ký vào bài: tab "ĐIỀU TRỊ CHI TIẾT" mới, giữ tab cũ thành "PHÁC ĐỒ TÓM TẮT" ---------- */
 LEC.register=function(id){const d=D[id];if(!d||!d.tabs||!LEC[id])return false;const W='lec_'+id;
+ /* ca 1 bước có câu hỏi → tách thành bệnh cảnh + câu hỏi để tiết lộ từng bước */
+ (LEC[id].cases||[]).forEach(c=>{if(c.steps.length===1&&c.steps[0].ask){const st=c.steps[0];c.steps=[{h:st.h,t:st.t},{h:'Câu hỏi',t:'',ask:st.ask}];}});
  if(LEC._cq&&LEC._cq.length){d.calcs=[...new Set([...(d.calcs||[]),...LEC._cq])];LEC._cq=[];}
  EXTW[W]={html:()=>'<div class="card pw lecw" id="lecW_'+id+'">'+render(id)+'</div>',after(){if(!document.getElementById('lecW_'+id))return;bind();},act(){}};
  const i=d.tabs.findIndex(t=>t[0]==='detail');
  if(i>=0){const old=d.tabs[i];if(!d.tabs.some(t=>t[0]==='detail0'))d.tabs.splice(i+1,0,['detail0','PHÁC ĐỒ TÓM TẮT',old[2],old[3],old[4]]);d.tabs[i]=['detail','ĐIỀU TRỊ CHI TIẾT','i-book','prio',{widget:W}];}
- else d.tabs.push(['detail','ĐIỀU TRỊ CHI TIẾT','i-book','prio',{widget:W}]);
+ else d.tabs.splice(Math.min(2,d.tabs.length),0,['detail','ĐIỀU TRỊ CHI TIẾT','i-book','prio',{widget:W}]);
  return true;};
 })();

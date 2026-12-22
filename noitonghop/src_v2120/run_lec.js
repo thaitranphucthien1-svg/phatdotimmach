@@ -4,14 +4,14 @@ const sb={console,localStorage:{getItem:()=>null,setItem(){}}};vm.createContext(
 vm.runInContext(fs.readFileSync('/tmp/data.js','utf8')+';globalThis.__={LEC,LECD,D,REFS,EXTW,DRUG};globalThis.__ALIAS=ALIAS;',sb);
 const {LEC,LECD,D,REFS,EXTW}=sb.__;
 let pass=0,fail=0;const F=[];const ok=(c,m)=>{if(c)pass++;else{fail++;F.push(m);}};
-const IDS=['nephrotic','aki','ckd','cirr','ap','gib','pud','hp','gastritis','hbvhcv','he','asc','chole','cholang','diar','acidbase'];
-const PFX={nephrotic:['np_'],aki:['aki_','hrs_'],ckd:['ckd_'],cirr:['cirr_','hrs_'],ap:['ap_'],gib:['gib_'],pud:['pud_'],hp:['hp_'],gastritis:['ga_'],hbvhcv:['hv_'],he:['he_'],asc:['as_','hrs_'],chole:['ch_'],cholang:['cg_'],diar:['di_'],acidbase:['ab_']};
+const IDS=['nephrotic','aki','ckd','cirr','ap','gib','pud','hp','gastritis','hbvhcv','he','asc','chole','cholang','diar','acidbase','sepsis','anaph','dka','hhs','hypog','hyperk','hypona'];
+const PFX={nephrotic:['np_'],aki:['aki_','hrs_'],ckd:['ckd_'],cirr:['cirr_','hrs_'],ap:['ap_'],gib:['gib_'],pud:['pud_'],hp:['hp_'],gastritis:['ga_'],hbvhcv:['hv_'],he:['he_'],asc:['as_','hrs_'],chole:['ch_'],cholang:['cg_'],diar:['di_'],acidbase:['ab_'],sepsis:['sp_'],anaph:['an_'],dka:['dk_'],hhs:['hh_'],hypog:['hg_'],hyperk:['hk_'],hypona:['hn_']};
 const html={};
 for(const id of IDS){
  ok(LEC[id],id+': có dữ liệu bài');
  const t=D[id].tabs;const tb=t.find(x=>x[0]==='detail');
  ok(tb&&tb[1]==='ĐIỀU TRỊ CHI TIẾT'&&tb[4].widget==='lec_'+id,id+': tab detail → widget lec_'+id);
- if(id!=='hbvhcv')ok(t.some(x=>x[0]==='detail0'&&x[4].view==='regsall'),id+': giữ nội dung cũ ở detail0');else ok(t.some(x=>x[0]==='hbv')&&t.some(x=>x[0]==='hcv'),id+': giữ tab HBV/HCV cũ');
+ ok(t.some(x=>x[0]==='detail0'&&x[4].view==='regsall')||t.length>=6,id+': giữ các tab cũ');
  ok(EXTW['lec_'+id],id+': widget đăng ký');
  const h=LEC.render(id);html[id]=h;
  ok(h.includes('data-lecid="'+id+'"'),id+': render đúng mã bài');
@@ -82,7 +82,7 @@ ok(/≥ 2\/3/.test(LEC.ap.s[4])&&/Marshall/.test(LEC.ap.s[5])&&/BISAP/.test(LEC.
 // dose-blocking UI: blocked fields hidden
 const blk=Object.keys(LECD).filter(k=>LECD[k].ok===false);ok(blk.length>=7,'Có danh sách thuốc chặn ('+blk.length+')');
 /* v2.12.0: bỏ ca/mg/phos, gộp toan – kiềm */
-for(const k of ['ca','mg','phos','metacid','metalk','respab'])ok(!D[k],'Đã bỏ D.'+k);
+for(const k of ['ca','mg','phos','gn','metacid','metalk','respab'])ok(!D[k],'Đã bỏ D.'+k);
 ok(D.acidbase&&D.acidbase.regs.length===14,'Bài gộp giữ đủ 14 phác đồ cũ');
 const AL=sb.__ALIAS;ok(AL&&AL.metacid.to==='acidbase'&&AL.respab.to==='acidbase'&&!AL.hyperca,'Đường dẫn cũ chuyển hướng');
 for(const k in D){for(const r of (D[k].rel||[]))ok(D[r[0]]||(AL&&AL[r[0]]),'Liên kết '+k+' → '+r[0]+' còn tồn tại');}

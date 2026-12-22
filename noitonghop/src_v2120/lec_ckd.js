@@ -91,7 +91,7 @@ s:{
  H.h('B. Theo nguyên nhân')+H.tb(['Nguyên nhân','Điểm riêng'],[
   ['ĐTĐ','Bốn trụ; HbA1c cá thể hóa; metformin theo eGFR; chú ý hạ đường huyết khi eGFR thấp (insulin, sulfonylurê)'],
   ['THA','HA tâm thu < 120 mmHg nếu dung nạp; RAS khi có albumin niệu'],
-  ['Bệnh cầu thận','Điều trị đặc hiệu (xem bài Hội chứng thận hư, Viêm cầu thận); hỗ trợ RAS, SGLT2i'],
+  ['Bệnh cầu thận','Điều trị đặc hiệu (xem bài Hội chứng thận hư; viêm cầu thận – chuyên khoa thận); hỗ trợ RAS, SGLT2i'],
   ['Thận đa nang','Kiểm soát HA; tolvaptan cho thể tiến triển nhanh (chuyên khoa)'],
   ['Tắc nghẽn/sỏi','Giải quyết tắc nghẽn; phòng sỏi tái phát'],
   ['Không rõ','Chuyên khoa thận; cân nhắc sinh thiết/gen']])+

@@ -1,11 +1,11 @@
 /* Kiểm thử bài giảng ĐIỀU TRỊ CHI TIẾT v2.12.0 – ánh xạ, thuốc theo bối cảnh, HRS-AKI, cảnh báo dịch */
 const fs=require('fs'),vm=require('vm');
 const sb={console,localStorage:{getItem:()=>null,setItem(){}}};vm.createContext(sb);
-vm.runInContext(fs.readFileSync('/tmp/data.js','utf8')+';globalThis.__={LEC,LECD,D,REFS,EXTW,DRUG};',sb);
+vm.runInContext(fs.readFileSync('/tmp/data.js','utf8')+';globalThis.__={LEC,LECD,D,REFS,EXTW,DRUG};globalThis.__ALIAS=ALIAS;',sb);
 const {LEC,LECD,D,REFS,EXTW}=sb.__;
 let pass=0,fail=0;const F=[];const ok=(c,m)=>{if(c)pass++;else{fail++;F.push(m);}};
-const IDS=['nephrotic','aki','ckd','cirr','ap','gib','pud','hp','gastritis','hbvhcv','he','asc','chole','cholang','diar'];
-const PFX={nephrotic:['np_'],aki:['aki_','hrs_'],ckd:['ckd_'],cirr:['cirr_','hrs_'],ap:['ap_'],gib:['gib_'],pud:['pud_'],hp:['hp_'],gastritis:['ga_'],hbvhcv:['hv_'],he:['he_'],asc:['as_','hrs_'],chole:['ch_'],cholang:['cg_'],diar:['di_']};
+const IDS=['nephrotic','aki','ckd','cirr','ap','gib','pud','hp','gastritis','hbvhcv','he','asc','chole','cholang','diar','acidbase'];
+const PFX={nephrotic:['np_'],aki:['aki_','hrs_'],ckd:['ckd_'],cirr:['cirr_','hrs_'],ap:['ap_'],gib:['gib_'],pud:['pud_'],hp:['hp_'],gastritis:['ga_'],hbvhcv:['hv_'],he:['he_'],asc:['as_','hrs_'],chole:['ch_'],cholang:['cg_'],diar:['di_'],acidbase:['ab_']};
 const html={};
 for(const id of IDS){
  ok(LEC[id],id+': có dữ liệu bài');
@@ -81,4 +81,9 @@ for(const b of ['A. Cổ trướng','B. Viêm phúc mạc','C. Xuất huyết','
 ok(/≥ 2\/3/.test(LEC.ap.s[4])&&/Marshall/.test(LEC.ap.s[5])&&/BISAP/.test(LEC.ap.s[5])&&/WON/.test(LEC.ap.s[7]),'Viêm tụy: tiêu chuẩn, Marshall, BISAP, ổ dịch');
 // dose-blocking UI: blocked fields hidden
 const blk=Object.keys(LECD).filter(k=>LECD[k].ok===false);ok(blk.length>=7,'Có danh sách thuốc chặn ('+blk.length+')');
+/* v2.12.0: bỏ ca/mg/phos, gộp toan – kiềm */
+for(const k of ['ca','mg','phos','metacid','metalk','respab'])ok(!D[k],'Đã bỏ D.'+k);
+ok(D.acidbase&&D.acidbase.regs.length===14,'Bài gộp giữ đủ 14 phác đồ cũ');
+const AL=sb.__ALIAS;ok(AL&&AL.metacid.to==='acidbase'&&AL.respab.to==='acidbase'&&!AL.hyperca,'Đường dẫn cũ chuyển hướng');
+for(const k in D){for(const r of (D[k].rel||[]))ok(D[r[0]]||(AL&&AL[r[0]]),'Liên kết '+k+' → '+r[0]+' còn tồn tại');}
 console.log('Bài giảng: '+pass+'/'+(pass+fail)+' kiểm tra đạt');if(fail){console.log(F.slice(0,40).join('\n'));process.exit(1);}

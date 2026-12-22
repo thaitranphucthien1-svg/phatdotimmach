@@ -1,0 +1,1 @@
+bash build.sh: ghép ra index.html. bash package.sh <thư-mục-ra>: kiểm thử và đóng gói bộ 6 tệp. Cần Node.js và Python 3.

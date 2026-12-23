@@ -13,7 +13,7 @@ Object.assign(LECD,{
  ch_cipro:A('cipro','dị ứng beta-lactam (chỉ khi kháng quinolon tại chỗ < 20%) + metronidazol','Dị ứng beta-lactam',{start:'400 mg TM mỗi 12 giờ'}),
  ch_para:G('para','giảm đau viêm túi mật','Giảm đau nền',{src:['tg18mx']})
 });
-LEC.chole={title:'Viêm túi mật cấp',upd:'22/12/2026',
+LEC.chole={title:'Viêm túi mật cấp',upd:'23/12/2026',
 quick:{
  alarm:['Sốc nhiễm khuẩn, rối loạn ý thức, suy cơ quan (độ III)','Viêm phúc mạc toàn thể (thủng túi mật)','Khí trong thành túi mật/hoại tử (sinh hơi)','Vàng da + sốt (viêm đường mật kèm)'],
  now:['Nhịn ăn, dịch truyền, giảm đau ('+d('ch_para','paracetamol')+', NSAID nếu không chống chỉ định, opioid)','Cấy máu (độ II–III); kháng sinh sớm (trong 1 giờ nếu sốc)','Siêu âm bụng; phân độ Tokyo 2018','Đánh giá nguy cơ phẫu thuật (CCI, ASA)'],
@@ -37,7 +37,7 @@ s:{
 4:H.h('Chẩn đoán phân biệt')+H.tb(['Bệnh','Phân biệt'],[['Cơn đau quặn mật','Không sốt, không viêm toàn thân, hết trong vài giờ'],['Viêm đường mật','Vàng da, sốt, giãn đường mật'],['Viêm tụy cấp','Lipase'],['Loét thủng','Hơi tự do'],['Áp xe gan, viêm phổi thùy dưới phải, viêm ruột thừa sau manh tràng','Hình ảnh'],['Hội chứng vành cấp thành dưới','Điện tim, troponin']]),
 5:H.h('Phân độ Tokyo 2018')+s('tg18mx')+H.tb(['Độ','Tiêu chí'],[['III (nặng)','Suy ≥ 1 cơ quan: tim mạch (cần vận mạch), thần kinh, hô hấp (PaO₂/FiO₂ < 300), thận (thiểu niệu, creatinin > 2 mg/dL), gan (INR > 1,5), huyết học (tiểu cầu < 100 G/L)'],['II (vừa)','Bạch cầu > 18 G/L, khối hạ sườn phải sờ được, triệu chứng > 72 giờ, viêm tại chỗ nặng (hoại thư, áp xe, viêm phúc mạc mật, sinh hơi)'],['I (nhẹ)','Không đủ II/III']])+H.p('Nguy cơ phẫu thuật: chỉ số bệnh kèm Charlson (CCI) và ASA; độ III có yếu tố tiên lượng xấu (vàng da, rối loạn thần kinh, suy hô hấp) → dẫn lưu thay mổ sớm.'),
 6:s('tg18mx')+H.h('0–6 giờ')+H.ul(['Dịch truyền, nhịn ăn, giảm đau','Cấy máu (độ II–III) → kháng sinh theo độ (mục 08)','Sốc: kháng sinh trong 1 giờ, hồi sức theo bài Nhiễm khuẩn huyết'])+H.h('6–72 giờ')+H.ul(['Độ I: cắt túi mật nội soi sớm (trong 72 giờ, có thể đến 7 ngày khởi phát)','Độ II: mổ sớm tại trung tâm có kinh nghiệm; không đủ điều kiện → điều trị nội/dẫn lưu rồi mổ trì hoãn','Độ III: hồi sức; mổ sớm chỉ khi suy tạng đáp ứng nhanh và không có yếu tố tiên lượng xấu; còn lại dẫn lưu túi mật','Không đáp ứng điều trị nội 24–48 giờ → dẫn lưu túi mật qua da (PTGBD)']),
-7:s('tg18')+s('idsa_amr24')+H.tb(['Bối cảnh','Xử trí'],[
+7:s('tg18')+s('idsa_amr26')+H.tb(['Bối cảnh','Xử trí'],[
   ['Nguy cơ ESBL','Carbapenem: '+d('ch_ertap','ertapenem')+' (độ I–II), '+d('ch_mero','meropenem')+' (độ III/sốc)'],
   ['Liên quan chăm sóc y tế/độ III','Phổ chống Pseudomonas ('+d('ch_piptazo','piperacillin-tazobactam')+', '+d('ch_cefep','cefepim')+' + metronidazol, meropenem); thêm vancomycin (Enterococcus)'],
   ['Dị ứng beta-lactam',d('ch_cipro','Ciprofloxacin')+'/levofloxacin + metronidazol (chỉ khi kháng quinolon < 20%); aztreonam + metronidazol (độ III)'],
@@ -71,7 +71,7 @@ cases:[
    ['Ngừng trong ≤ 24 giờ sau mổ',true,'Đã kiểm soát nguồn.'],
    ['Tiếp tục 7 ngày',false,'Không cần.']]}}]}],
 pearls:['Phân độ Tokyo + nguy cơ phẫu thuật quyết định mổ hay dẫn lưu.','Độ I–II đã cắt túi mật: kháng sinh ≤ 24 giờ sau mổ.','Luôn tìm sỏi ống mật chủ khi men gan/bilirubin tăng.','Người cao tuổi: sốt có thể không có, Murphy kém tin cậy.','Không đáp ứng 24–48 giờ → dẫn lưu.'],
-refs:[['tg18dx','Tiêu chuẩn chẩn đoán, phân độ'],['tg18mx','Lưu đồ xử trí'],['tg18','Kháng sinh'],['idsa_amr24','Vi khuẩn đa kháng']],
+refs:[['tg18dx','Tiêu chuẩn chẩn đoán, phân độ'],['tg18mx','Lưu đồ xử trí'],['tg18','Kháng sinh; vẫn là bản Tokyo hiện hành khi kiểm tra 23/12/2026'],['idsa_amr26','Vi khuẩn đa kháng']],
 pending:['Tỉ lệ kháng E. coli với ampicillin-sulbactam, quinolon tại Bệnh viện']
 };
 LEC.register('chole');

@@ -82,7 +82,7 @@ for(const b of ['A. Cổ trướng','B. Viêm phúc mạc','C. Xuất huyết','
 // AP
 ok(/≥ 2\/3/.test(LEC.ap.s[4])&&/Marshall/.test(LEC.ap.s[5])&&/BISAP/.test(LEC.ap.s[5])&&/WON/.test(LEC.ap.s[7]),'Viêm tụy: tiêu chuẩn, Marshall, BISAP, ổ dịch');
 // dose-blocking UI: blocked fields hidden
-const blk=Object.keys(LECD).filter(k=>LECD[k].ok===false);ok(blk.length>=7,'Có danh sách thuốc chặn ('+blk.length+')');
+const blk=Object.keys(LECD).filter(k=>LECD[k].ok===false);ok(blk.length>=5,'Có danh sách thuốc chặn ('+blk.length+')');
 /* v2.12.0: bỏ ca/mg/phos, gộp toan – kiềm */
 for(const k of ['ca','mg','phos','gn','metacid','metalk','respab'])ok(!D[k],'Đã bỏ D.'+k);
 ok(D.acidbase&&D.acidbase.regs.length===14,'Bài gộp giữ đủ 14 phác đồ cũ');

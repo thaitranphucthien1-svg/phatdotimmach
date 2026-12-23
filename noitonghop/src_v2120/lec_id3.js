@@ -166,3 +166,6 @@ pending:['Toàn văn JAMA 2025 về tụ cầu vàng, BALANCE, MERINO','Phác đ
 LEC.register('mdrbsi');
 for(const k of ['hypok','hypernat','t2d','dengue','ssti','mdrbsi'])if(D[k])D[k].checked='23/12/2026';
 })();
+
+/* Ngày rà soát nguồn của các bài đã dò lại */
+for(const k of ['cap','hap','mdrp','copd','asthma','pleff','gerd','sepsis','anaph','dka','hhs','hypog','hyperk','hypona','acidbase','cirr','asc','he','hbvhcv','chole','cholang','ap'])if(D[k])D[k].checked='23/12/2026';else console.warn('thieu',k);

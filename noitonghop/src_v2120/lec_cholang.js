@@ -13,7 +13,7 @@ Object.assign(LECD,{
  cg_cipro:A('cipro','dị ứng beta-lactam (+ metronidazol)','Dị ứng beta-lactam',{start:'400 mg TM mỗi 12 giờ'}),
  cg_norepi:{rx:'norepi',ctx:'Bối cảnh: viêm đường mật độ III có sốc nhiễm khuẩn',ind:'Tụt HA sau bù dịch',wt:'Liều µg/kg/phút – cân nặng thực tế',src:['tg18mx']}
 });
-LEC.cholang={title:'Viêm đường mật cấp',upd:'22/12/2026',
+LEC.cholang={title:'Viêm đường mật cấp',upd:'23/12/2026',
 quick:{
  alarm:['Sốc (tam chứng Charcot + tụt HA + rối loạn ý thức = ngũ chứng Reynolds)','Rối loạn ý thức','Creatinin tăng, thiểu niệu','INR > 1,5, tiểu cầu < 100 G/L','Tuổi ≥ 75, sốt ≥ 39°C (tiêu chí độ II)'],
  now:['Cấy máu → kháng sinh (trong 1 giờ nếu sốc)','Hồi sức dịch; '+d('cg_norepi','noradrenalin')+' nếu tụt HA sau dịch','Siêu âm/CT; MRCP khi chưa rõ','Phân độ Tokyo 2018 → quyết định thời điểm dẫn lưu đường mật'],
@@ -39,7 +39,7 @@ s:{
 4:H.h('Chẩn đoán phân biệt')+H.tb(['Bệnh','Phân biệt'],[['Viêm túi mật cấp','Không giãn đường mật, bilirubin thường bình thường'],['Áp xe gan','CT'],['Viêm gan cấp','Men gan rất cao, không giãn đường mật'],['Viêm tụy cấp','Lipase, CT'],['Nhiễm khuẩn huyết nguồn khác','Không ứ mật']]),
 5:H.h('Phân độ Tokyo 2018')+s('tg18mx')+H.tb(['Độ','Tiêu chí'],[['III (nặng)','Suy ≥ 1 cơ quan: tim mạch (vận mạch), thần kinh, hô hấp (PaO₂/FiO₂ < 300), thận (thiểu niệu, creatinin > 2 mg/dL), gan (INR > 1,5), huyết học (tiểu cầu < 100 G/L)'],['II (vừa)','≥ 2 trong: bạch cầu > 12 hoặc < 4 G/L; sốt ≥ 39°C; tuổi ≥ 75; bilirubin ≥ 5 mg/dL; albumin < 0,7 lần giới hạn dưới'],['I (nhẹ)','Không đủ II/III']]),
 6:H.h('0–1 giờ')+H.ul(['Cấy máu; kháng sinh theo độ (mục 08) – trong 1 giờ nếu sốc','Dịch tinh thể; '+d('cg_norepi','noradrenalin')+' khi tụt HA sau dịch'])+H.h('Thời điểm dẫn lưu')+H.tb(['Độ','Dẫn lưu'],[['III','KHẨN ngay khi huyết động cho phép: ERCP đặt stent/dẫn lưu mũi – mật; không cố lấy hết sỏi'],['II','Sớm: ERCP trong 48 giờ (ASGE 2021)'+s('asge21')+'; không ERCP được → PTBD'],['I','Kháng sinh; dẫn lưu nếu không đáp ứng sau 24 giờ; điều trị nguyên nhân (ERCP lấy sỏi) khi ổn định']]),
-7:s('tg18')+s('idsa_amr24')+H.tb(['Bối cảnh','Xử trí'],[
+7:s('tg18')+s('idsa_amr26')+H.tb(['Bối cảnh','Xử trí'],[
   ['Nguy cơ ESBL',d('cg_ertap','Ertapenem')+' (độ I–II), '+d('cg_mero','meropenem')+' (độ III/sốc)'],
   ['Nguy cơ Pseudomonas (stent, nằm viện, kháng sinh gần đây)',d('cg_piptazo','Piperacillin-tazobactam')+', '+d('cg_cefep','cefepim')+' + metronidazol, meropenem'],
   ['Độ III/liên quan chăm sóc y tế','Thêm '+d('cg_vanco','vancomycin')+' (Enterococcus); linezolid/daptomycin nếu VRE'],
@@ -48,7 +48,7 @@ s:{
   ['Viêm tụy do sỏi kèm viêm đường mật','ERCP trong 24 giờ (bài Viêm tụy cấp)'],
   ['Hẹp ác tính','Dẫn lưu (stent) + hội chẩn ung bướu']])+
  H.h('Cá thể hóa')+H.tb(['Đối tượng','Điều chỉnh'],[['Người cao tuổi','Tuổi ≥ 75 là tiêu chí độ II; triệu chứng không điển hình'],['Suy tim','Dịch thận trọng'],['Bệnh thận mạn/AKI','Chỉnh kháng sinh theo CrCl '+H.c('crcl','Tính')+'; tránh cản quang không cần'],['Xơ gan','Rối loạn đông – cân nhắc khi cắt cơ vòng'],['ĐTĐ','Kiểm soát đường huyết'],['Có thai','ERCP giảm tia X; hội chẩn']]),
-8:H.p('Chạm tên thuốc – liều theo bối cảnh viêm đường mật. Tốc độ bơm vận mạch: '+H.c('pump','Công cụ bơm tiêm'))+H.tb(['Độ','Kháng sinh (chọn MỘT)'],[['I cộng đồng',d('cg_cefaz')+' · '+d('cg_ceftri')+' · '+d('cg_ertap')],['II cộng đồng',d('cg_piptazo')+' · '+d('cg_ceftri')+' ± '+d('cg_met')+' · '+d('cg_ertap')],['III/liên quan chăm sóc y tế',d('cg_piptazo')+' · '+d('cg_cefep')+' + '+d('cg_met')+' · '+d('cg_mero')+' + '+d('cg_vanco')],['Dị ứng',d('cg_cipro')+' + '+d('cg_met')],['Sốc',d('cg_norepi')]])+H.box('caut','Thời gian: 4–7 ngày sau kiểm soát nguồn; Enterococcus/Streptococcus trong máu ≥ 2 tuần. Xuống thang theo cấy; chuyển uống khi ổn định.'),
+8:H.p('Chạm tên thuốc – liều theo bối cảnh viêm đường mật. Tốc độ bơm vận mạch: '+H.c('pump','Công cụ bơm tiêm'))+H.tb(['Độ','Kháng sinh (chọn MỘT)'],[['I cộng đồng',d('cg_cefaz')+' · '+d('cg_ceftri')+' · '+d('cg_ertap')],['II cộng đồng',d('cg_piptazo')+' · '+d('cg_ceftri')+' ± '+d('cg_met')+' · '+d('cg_ertap')],['III/liên quan chăm sóc y tế',d('cg_piptazo')+' · '+d('cg_cefep')+' + '+d('cg_met')+' · '+d('cg_mero')+' + '+d('cg_vanco')],['Dị ứng',d('cg_cipro')+' + '+d('cg_met')],['Sốc',d('cg_norepi')]])+H.box('caut','Thời gian: 4–7 ngày sau kiểm soát nguồn (tổng quan 12/2026 ủng hộ đợt ngắn sau khi dẫn lưu tốt, thời gian tối ưu chưa rõ); Enterococcus/Streptococcus trong máu ≥ 2 tuần. Xuống thang theo cấy; chuyển uống khi ổn định.'),
 9:s('tg18mx')+H.tb(['Tình huống','Hướng'],[['Không đáp ứng sau dẫn lưu','Kiểm tra dẫn lưu thông; áp xe gan; vi khuẩn kháng'],['Tái phát','Sỏi sót, hẹp, stent tắc → ERCP lại'],['Sốt kéo dài','CT tìm áp xe']]),
 10:H.tb(['Nội dung','Khi nào'],[['Lâm sàng, bạch cầu, bilirubin, creatinin','24 giờ'],['ERCP lấy sỏi hoàn toàn','Khi ổn định nếu chỉ đặt stent tạm'],['Cắt túi mật','Khi có sỏi túi mật kèm']])+H.h('Quay lại ngay khi')+H.ul(['Sốt, rét run, vàng da tái phát']),
 13:''},
@@ -71,8 +71,8 @@ cases:[
    ['Cấy máu, kháng sinh liều đầu, hồi sức, chuyển tuyến có ERCP; không chuyển được → PTBD',true,'Dẫn lưu sớm là bắt buộc ở độ II.'],
    ['Điều trị kháng sinh tại chỗ đến khi hết sốt',false,'Bỏ lỡ dẫn lưu.']]}}]}],
 pearls:['Viêm đường mật là "áp xe trong ống" – dẫn lưu là điều trị chính.','Độ III: đặt stent, không cố lấy sỏi.','Tuổi ≥ 75 đã là một tiêu chí độ II.','Kháng sinh 4–7 ngày sau kiểm soát nguồn.','Không có ERCP: chuyển tuyến sớm hoặc PTBD.'],
-refs:[['tg18dx','Chẩn đoán, phân độ'],['tg18mx','Lưu đồ, thời điểm dẫn lưu'],['tg18','Kháng sinh'],['asge21','ERCP trong viêm đường mật'],['idsa_amr24','Vi khuẩn đa kháng']],
-pending:['Liều vancomycin theo AUC – dùng công cụ vancomycin của ứng dụng; dịch tễ kháng thuốc tại đơn vị']
+refs:[['tg18dx','Chẩn đoán, phân độ'],['tg18mx','Lưu đồ, thời điểm dẫn lưu'],['tg18','Kháng sinh; vẫn là bản Tokyo hiện hành khi kiểm tra 23/12/2026'],['ueg_chol26','Tổng quan 12/2026: phân độ Tokyo, thời gian kháng sinh'],['asge21','ERCP trong viêm đường mật'],['idsa_amr26','Vi khuẩn đa kháng']],
+pending:['Đợt kháng sinh dưới 4 ngày sau dẫn lưu: chưa đủ dữ liệu để đưa vào phác đồ','Liều vancomycin theo AUC – dùng công cụ vancomycin của ứng dụng; dịch tễ kháng thuốc tại đơn vị']
 };
 LEC.register('cholang');
 })();

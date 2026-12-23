@@ -5,14 +5,14 @@ Object.assign(LECD,{
  as_furo:G('furo','cổ trướng – phối hợp spironolacton','Phối hợp',{start:'40 mg/ngày buổi sáng',maint:'Tăng 40 mg cùng spironolacton',stop:'K < 3, AKI, bệnh não gan',src:['aasld_asc21']}),
  as_alb_lvp:G('alb','tháo dịch cổ trướng lượng lớn','Tháo > 5 L',{start:'6–8 g albumin/lít dịch tháo (tính toàn bộ thể tích)',route:'Truyền TM trong/ngay sau chọc tháo',wt:'Theo thể tích dịch tháo',note:'≤ 5 L: không bắt buộc (EASL cân nhắc nếu nguy cơ AKI). Công cụ: số lọ albumin',src:['aasld_asc21','easl_dc18']}),
  as_alb_sbp:G('alb','viêm phúc mạc nhiễm khuẩn tiên phát (SBP)','SBP',{start:'1,5 g/kg trong 6 giờ đầu (ngày 1)',maint:'1 g/kg ngày 3',wt:'Cân nặng thực tế lúc chẩn đoán (chờ thẩm định ở cổ trướng nhiều)',src:['sort99','aasld_asc21']}),
- as_cefotax:G('cefotax','SBP mắc phải cộng đồng','SBP cộng đồng, không dự phòng trước',{start:'2 g TM mỗi 8 giờ',dur:'5–7 ngày',src:['aasld_asc21']}),
- as_ceftri:G('ceftri','SBP mắc phải cộng đồng – thay thế cefotaxim','SBP cộng đồng',{start:'1–2 g TM 1 lần/ngày',dur:'5–7 ngày',src:['aasld_asc21']}),
+ as_cefotax:G('cefotax','SBP mắc phải cộng đồng','SBP cộng đồng, không dự phòng trước',{start:'2 g TM mỗi 8 giờ',dur:'5–7 ngày',src:['aasld_asc21','kasl_asc26']}),
+ as_ceftri:G('ceftri','SBP mắc phải cộng đồng – thay thế cefotaxim','SBP cộng đồng',{start:'1–2 g TM 1 lần/ngày',dur:'5–7 ngày',src:['aasld_asc21','kasl_asc26']}),
  as_piptazo:G('piptazo','SBP bệnh viện/nguy cơ đa kháng','SBP bệnh viện, đã dự phòng quinolon, nhiễm trùng nặng',{start:'4,5 g TM mỗi 6–8 giờ',dur:'5–7 ngày, chỉnh theo cấy',src:['aasld_asc21','easl_dc18']}),
  as_mero:G('mero','SBP bệnh viện/nguy cơ ESBL','Nguy cơ đa kháng cao',{start:'1 g TM mỗi 8 giờ',dur:'5–7 ngày',src:['aasld_asc21','easl_dc18']}),
  as_cipro:G('cipro','dự phòng SBP','Dự phòng thứ phát; tiên phát chọn lọc',{start:'500 mg uống 1 lần/ngày',dur:'Kéo dài',src:['aasld_asc21','bsg_asc20']}),
  as_smx:G('smx','dự phòng SBP (thay quinolon)','Dự phòng',{start:'1 viên 800/160 mg uống 1 lần/ngày',dur:'Kéo dài',note:'Tăng K khi dùng cùng spironolacton',src:['bsg_asc20']})
 });
-LEC.asc={title:'Cổ trướng do xơ gan',upd:'22/12/2026',
+LEC.asc={title:'Cổ trướng do xơ gan',upd:'23/12/2026',
 quick:{
  alarm:['Sốt, đau bụng, lú lẫn, hạ HA mới → nghi SBP','Creatinin tăng ≥ 26,5 µmol/L/48 giờ (AKI/HRS-AKI)','Na < 125 mmol/L','Bụng căng khó thở (cổ trướng độ 3), tràn dịch màng phổi phải','Dịch báng có máu/bạch cầu đa nhân rất cao (viêm phúc mạc thứ phát?)'],
  now:['CHỌC DÒ chẩn đoán: cổ trướng mới, MỌI lần nhập viện, sốt/đau bụng/bệnh não gan/AKI/xuất huyết – không cần truyền huyết tương/tiểu cầu trước','Dịch: đếm tế bào, albumin (SAAG '+H.c('saag','Tính SAAG')+'), protein, cấy vào chai cấy máu tại giường ≥ 10 mL','Ngừng NSAID; đánh giá lợi tiểu theo Na, K, creatinin'],
@@ -36,9 +36,9 @@ s:{
 4:H.h('Chẩn đoán phân biệt theo SAAG')+H.tb(['SAAG','Protein','Nguyên nhân'],[['≥ 1,1','< 2,5','Xơ gan'],['≥ 1,1','≥ 2,5','Suy tim, Budd–Chiari'],['< 1,1','≥ 2,5','Ung thư phúc mạc, lao, tụy'],['< 1,1','< 2,5','Hội chứng thận hư, suy dinh dưỡng']]),
 5:H.tb(['Yếu tố','Ý nghĩa'],[['Child-Pugh '+H.c('cp','Tính')+' / MELD '+H.c('meld','Tính'),'Tiên lượng; cổ trướng độ 2–3 → đánh giá ghép'],['Na < 130','Tiên lượng xấu'],['Kháng trị','Sống còn ~50% ở 6 tháng'],['Protein dịch < 1,5 g/dL','Nguy cơ SBP']]),
 6:H.h('Cổ trướng độ 2')+H.ol(['Natri 2–2,3 g/ngày (≈ 5–6 g muối); không hạn chế nước trừ Na < 125',d('as_spiro','Spironolacton 100 mg')+' ± '+d('as_furo','furosemide 40 mg')+', tăng mỗi 72 giờ đến 400/160 mg','Đích giảm cân ≤ 0,5 kg/ngày (không phù), ≤ 1 kg/ngày (có phù)','Ngừng NSAID, ACEi/ARB'])+H.h('Cổ trướng độ 3')+H.ul(['Tháo dịch lượng lớn + '+d('as_alb_lvp','albumin 6–8 g/L')+' khi > 5 L; số lọ: '+H.c('albu','Công cụ albumin'),'Sau tháo: muối + lợi tiểu']),
-7:H.h('A. SBP')+H.ul(['Cộng đồng: '+d('as_cefotax','cefotaxim 2 g mỗi 8 giờ')+' hoặc '+d('as_ceftri','ceftriaxone')+' 5–7 ngày','Bệnh viện/đã dự phòng/nặng: '+d('as_piptazo','piperacillin-tazobactam')+' hoặc '+d('as_mero','meropenem')+' theo dịch tễ',d('as_alb_sbp','Albumin 1,5 g/kg ngày 1 + 1 g/kg ngày 3'),'Chọc lại sau 48 giờ: bạch cầu đa nhân giảm < 25% → thất bại','Dự phòng thứ phát: '+d('as_cipro','ciprofloxacin')+' hoặc '+d('as_smx','cotrimoxazol')])+
+7:H.h('A. SBP')+H.ul(['Cộng đồng: '+d('as_cefotax','cefotaxim 2 g mỗi 8 giờ')+' hoặc '+d('as_ceftri','ceftriaxone')+' 5–7 ngày','Bệnh viện/đã dự phòng/nặng: '+d('as_piptazo','piperacillin-tazobactam')+' hoặc '+d('as_mero','meropenem')+' theo dịch tễ',d('as_alb_sbp','Albumin 1,5 g/kg ngày 1 + 1 g/kg ngày 3'),'Chọc lại sau 48–72 giờ: bạch cầu đa nhân giảm < 25% hoặc lâm sàng xấu → thất bại, đổi phổ rộng hơn, tìm viêm phúc mạc thứ phát'+s('kasl_asc26'),'Dự phòng thứ phát: '+d('as_cipro','ciprofloxacin')+' hoặc '+d('as_smx','cotrimoxazol')])+
  H.h('B. AKI và HRS-AKI – nội dung dùng chung với bài AKI và Xơ gan')+'<div class="lhrs">'+LEC.HRS.crit+LEC.HRS.base+LEC.HRS.tx+LEC.HRS.fu+'</div>'+H.p('Thuốc: '+d('hrs_alb_vol','albumin thử thách thể tích')+' · '+d('hrs_alb','albumin kèm thuốc co mạch')+' · '+d('hrs_terli','terlipressin')+' · '+d('hrs_norepi','noradrenalin (HRS)'))+
- H.h('C. Cổ trướng kháng trị')+H.ul(['Tháo dịch nhắc lại + albumin','TIPS: bilirubin < 3 mg/dL, tiểu cầu > 75 G/L, không bệnh não gan tái phát, không suy tim','Ghép gan; giảm/ngừng NSBB khi HA tâm thu < 90, Na < 130, AKI'])+
+ H.h('C. Cổ trướng kháng trị')+H.ul(['Tháo dịch nhắc lại + albumin','TIPS: bilirubin < 3 mg/dL, tiểu cầu > 75 G/L, không bệnh não gan tái phát, không suy tim','Ghép gan; giảm/ngừng NSBB khi HA tâm thu < 90, Na < 125–130, AKI'])+
  H.h('D. Hạ Na, tràn dịch màng phổi do gan, thoát vị rốn')+H.ul(['Hạ Na: ngừng lợi tiểu khi < 125; hạn chế nước 1–1,5 L khi thể tích tăng; tăng chậm','Tràn dịch màng phổi do gan: chọc tháo; không dẫn lưu kéo dài; TIPS/ghép','Thoát vị rốn: kiểm soát cổ trướng; phẫu thuật chọn lọc'])+
  H.h('E. Cá thể hóa')+H.tb(['Đối tượng','Điều chỉnh'],[['Người cao tuổi','Tăng lợi tiểu thận trọng; té ngã'],['Suy tim','SAAG cao + protein cao gợi ý tim; albumin dễ quá tải'],['Bệnh thận mạn','Spironolacton thận trọng (K); cotrimoxazol tăng K'],['ĐTĐ','Kiểm soát đường huyết, nhiễm trùng'],['Có thai','Hội chẩn']]),
 8:H.p('Chạm tên thuốc – albumin có bảng riêng cho tháo dịch, SBP và HRS-AKI.')+H.tb(['Nhóm','Thuốc'],[['Lợi tiểu',d('as_spiro')+' · '+d('as_furo')],['Albumin',d('as_alb_lvp')+' · '+d('as_alb_sbp')+' · '+d('hrs_alb_vol')+' · '+d('hrs_alb')],['SBP',d('as_cefotax')+' · '+d('as_ceftri')+' · '+d('as_piptazo')+' · '+d('as_mero')],['Dự phòng',d('as_cipro')+' · '+d('as_smx')],['HRS-AKI',d('hrs_terli')+' · '+d('hrs_norepi')]]),
@@ -69,8 +69,8 @@ cases:[
    ['Không cần vì không có SBP',false,'Tháo > 5 L cần albumin phòng rối loạn tuần hoàn.'],
    ['1,5 g/kg',false,'Đó là liều SBP.']]}}]}],
 pearls:['Chọc dò cho mọi bệnh nhân cổ trướng nhập viện.','Albumin "để làm gì?" – tháo dịch, SBP, HRS-AKI có liều khác nhau.','Na niệu cao mà không giảm cân = ăn mặn, không phải kháng trị.','Không cần truyền huyết tương trước chọc dò.','Cổ trướng độ 2–3 = thời điểm đánh giá ghép gan.'],
-refs:[['aasld_asc21','Cổ trướng, SBP, HRS'],['easl_dc18','Xơ gan mất bù'],['bsg_asc20','BSG cổ trướng'],['adqi24','HRS-AKI (khối dùng chung)'],['sort99','Albumin SBP'],['baveno7','NSBB, TIPS']],
-pending:['Kháng sinh SBP theo dịch tễ kháng thuốc tại đơn vị']
+refs:[['aasld_asc21','Cổ trướng, SBP, HRS'],['easl_dc18','Xơ gan mất bù'],['kasl_asc26','Bản mới nhất: SBP, albumin, HRS-AKI (đọc 23/12/2026)'],['bsg_asc20','BSG cổ trướng'],['adqi24','HRS-AKI (khối dùng chung)'],['sort99','Albumin SBP'],['baveno7','NSBB, TIPS']],
+pending:['Kháng sinh SBP theo dịch tễ kháng thuốc tại đơn vị','Ngưỡng Na để ngừng chẹn beta: các nguồn ghi 125 hoặc 130 mmol/L']
 };
 LEC.register('asc');
 })();

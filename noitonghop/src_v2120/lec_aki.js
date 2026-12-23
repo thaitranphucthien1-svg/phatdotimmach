@@ -80,7 +80,7 @@ s:{
   ['Hồi sức','Sốc, suy hô hấp, cần lọc máu liên tục, tăng K/toan nặng'],
   ['Chuyển tuyến','Cần lọc máu mà cơ sở không có; cần sinh thiết/điều trị chuyên khoa thận']]),
 6:H.h('Giờ đầu – xử trí biến chứng đe dọa tính mạng')+H.tb(['Biến chứng','Xử trí ban đầu','Bước tiếp'],[
-  ['Tăng K có biến đổi điện tim/K ≥ 6,5',d('aki_cagluc','Calci gluconat 10%')+' TM; '+d('aki_insglu','insulin nhanh + glucose')+'; '+d('aki_salb','salbutamol khí dung')+'; dừng thuốc tăng K','Thải K: lợi tiểu (nếu còn nước tiểu, không giảm thể tích), '+d('aki_szc','SZC')+'; không đáp ứng → lọc máu. Xem bài Tăng kali máu'],
+  ['Tăng K có biến đổi điện tim/K ≥ 6,5',d('aki_cagluc','Calci gluconat 10%')+' TM; '+d('aki_insglu','insulin nhanh + glucose')+'; '+d('aki_salb','salbutamol khí dung')+'; dừng thuốc tăng K','Thải K: lợi tiểu (nếu còn nước tiểu, không giảm thể tích), '+d('aki_szc','SZC')+' (bệnh viện không có; Kalimate/Kayexalate tác dụng chậm); không đáp ứng → lọc máu. Xem bài Tăng kali máu'],
   ['Phù phổi/quá tải','Oxy/thở máy không xâm nhập; '+d('aki_furo','furosemide TM'),'Không đáp ứng lợi tiểu → lọc máu (siêu lọc)'],
   ['Toan chuyển hóa nặng','Điều trị nguyên nhân; '+d('aki_bicar','bicarbonat TM')+' khi pH < 7,20 ở AKI giai đoạn 2–3','Lọc máu khi kháng trị/quá tải không cho phép bù bicarbonat'],
   ['Biến chứng ure','—','Lọc máu (viêm màng ngoài tim, bệnh não, chảy máu do ure)']])+

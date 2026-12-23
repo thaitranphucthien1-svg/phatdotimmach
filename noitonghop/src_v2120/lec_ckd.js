@@ -96,7 +96,7 @@ s:{
   ['Tắc nghẽn/sỏi','Giải quyết tắc nghẽn; phòng sỏi tái phát'],
   ['Không rõ','Chuyên khoa thận; cân nhắc sinh thiết/gen']])+
  H.h('C. Biến chứng')+H.tb(['Biến chứng','Xử trí'],[
-  ['Tăng K','Chế độ ăn, điều chỉnh thuốc gây tăng K (không phải RAS trước tiên), lợi tiểu, chất gắn K ('+d('ckd_patir','patiromer')+') để duy trì RAS; điều trị toan'],
+  ['Tăng K','Chế độ ăn, điều chỉnh thuốc gây tăng K (không phải RAS trước tiên), lợi tiểu, chất gắn K ('+d('ckd_patir','patiromer')+' – bệnh viện không có; Kalimate/Kayexalate chỉ ngắn ngày) để duy trì RAS; điều trị toan'],
   ['Toan chuyển hóa','HCO₃ < 18 mmol/L: cân nhắc '+d('ckd_nahco3','natri bicarbonat uống')+'; theo dõi phù/HA do tải natri'],
   ['Thiếu máu','Tìm nguyên nhân; sắt ('+d('ckd_fes','uống')+' / '+d('ckd_fcm','TM')+') trước; '+d('ckd_epo','ESA')+' khi cần, không nhằm Hb ≥ 11,5 g/dL'+s('kdigo_an26')],
   ['Rối loạn khoáng – xương','Hạn chế phosphat ăn uống; '+d('ckd_sevel','chất gắn phosphat không calci')+' khi phosphat tăng tiến triển; '+d('ckd_calcitriol','calcitriol')+' cho cường cận giáp nặng ở G4–G5'],

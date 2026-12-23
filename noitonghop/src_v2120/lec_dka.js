@@ -131,7 +131,7 @@ cases:[
    ['Tăng insulin gấp đôi',false,'Không giải quyết thiếu nước tự do.']]}}]}],
 pearls:['HHS: dịch là điều trị chính, insulin liều thấp.','Na tăng nhẹ ban đầu là bình thường nếu áp lực thẩm thấu giảm.','Giới hạn: glucose ≤ 5 mmol/L/giờ, Na ≤ 10 mmol/L/24 giờ.','Dự phòng huyết khối cho mọi HHS.','Tìm yếu tố khởi phát: nhiễm khuẩn, nhồi máu, đột quỵ.'],
 refs:[['hgc24','Đọc lại 23/12/2026: insulin, dịch, K, tiêu chuẩn hồi phục'],['jbds_hhs22','JBDS HHS'],['ada26_6','ADA 2026']],
-pending:['Khoa chọn thời điểm bắt đầu insulin: theo đồng thuận 2024 hay JBDS']
+pending:['ADA 2026 mục 16 (chăm sóc nội trú)']
 };
 LEC.register('dka');LEC.register('hhs');
 })();

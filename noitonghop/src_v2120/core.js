@@ -7,6 +7,9 @@ const N=(S,...a)=>!a.some(x=>S.has(x));
 const L=(d,dose,route,freq,dur,x)=>Object.assign({d,dose,route,freq,dur},x||{});
 /* nhóm lựa chọn thay thế: chỉ dùng MỘT */
 const OR=(...ls)=>({or:ls});
+/* Kho thuốc bệnh viện – bác sĩ khai báo 23/12/2026: có Kayexalate/Kalimate; không có SZC, patiromer, tolvaptan */
+const BV_KHONG='Bệnh viện hiện không có thuốc này (khai báo 23/12/2026).';
+const RESIN_TXT='Có sẵn tại bệnh viện. Khởi phát chậm: KHÔNG thay calci, insulin–glucose hay lọc máu. UKKA 2026 không còn dùng nhựa gắn kali thường quy ở tăng K cấp và mạn; chỉ dùng khi không có SZC/patiromer, ngắn ngày. Không dùng khi tắc ruột, giảm nhu động ruột, táo bón nặng; không kèm sorbitol (hoại tử ruột).';
 
 const GROUPS=[
  {id:'gi',name:'Tiêu hóa – Gan mật',ic:'g-gi',c:'#0D9488',c2:'#5BB98C'},
@@ -76,6 +79,8 @@ const REFS={
  kdigo_aki12:{t:'KDIGO Clinical Practice Guideline for Acute Kidney Injury. Kidney Int Suppl 2012;2:1–138',org:'KDIGO',y:2012,url:'https://kdigo.org/guidelines/acute-kidney-injury/',v:'chk'},
  kdigo_ckd24:{t:'KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int 2024;105(4S):S117–S314',org:'KDIGO',y:2024,url:'https://doi.org/10.1016/j.kint.2023.10.018',v:'ok'},
  kdigo_bp21:{t:'KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in CKD. Kidney Int 2021;99(3S):S1–S87',org:'KDIGO',y:2021,url:'https://doi.org/10.1016/j.kint.2020.11.003',v:'chk'},
+ fda_kayex:{t:'KAYEXALATE (natri polystyren sulfonat) – FDA Prescribing Information 07/2017',org:'FDA',y:2017,url:'https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/011287s026lbl.pdf',v:'part'},
+ kalimate_pi:{t:'Kalimate (calci polystyren sulfonat) 5 g – nội dung tờ hướng dẫn sử dụng đăng tại Việt Nam và Nhật Bản; cần đối chiếu tờ hướng dẫn của lô thuốc tại khoa dược',org:'Nhà sản xuất',y:2017,url:'https://vnras.com/drug/kalimate/',v:'part'},
  ukka_k26:{t:'UKKA Clinical Practice Guideline – Management of Hyperkalaemia in Adults (10/2023, cập nhật 07/2026)',org:'UKKA',y:2026,url:'https://www.ukkidney.org/sites/default/files/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf',v:'ok'},
  eu_na14:{t:'Clinical practice guideline on diagnosis and treatment of hyponatraemia (Spasovski G et al.). Eur J Endocrinol 2014;170:G1–G47',org:'ESE/ESICM/ERA',y:2014,url:'https://doi.org/10.1530/EJE-13-1020',v:'chk'},
  us_na13:{t:'Diagnosis, evaluation, and treatment of hyponatremia: expert panel recommendations (Verbalis JG et al.). Am J Med 2013;126(10 Suppl 1):S1–S42',org:'US expert panel',y:2013,url:'https://doi.org/10.1016/j.amjmed.2013.07.006',v:'chk'},

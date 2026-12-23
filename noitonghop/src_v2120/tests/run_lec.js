@@ -4,8 +4,8 @@ const sb={console,localStorage:{getItem:()=>null,setItem(){}}};vm.createContext(
 vm.runInContext(fs.readFileSync('/tmp/data.js','utf8')+';globalThis.__={LEC,LECD,D,REFS,EXTW,DRUG};globalThis.__ALIAS=ALIAS;',sb);
 const {LEC,LECD,D,REFS,EXTW}=sb.__;
 let pass=0,fail=0;const F=[];const ok=(c,m)=>{if(c)pass++;else{fail++;F.push(m);}};
-const IDS=['nephrotic','aki','ckd','cirr','ap','gib','pud','hp','gastritis','hbvhcv','he','asc','chole','cholang','diar','acidbase','sepsis','anaph','dka','hhs','hypog','hyperk','hypona','cap','hap','mdrp','copd','asthma','pleff','gerd'];
-const PFX={nephrotic:['np_'],aki:['aki_','hrs_'],ckd:['ckd_'],cirr:['cirr_','hrs_'],ap:['ap_'],gib:['gib_'],pud:['pud_'],hp:['hp_'],gastritis:['ga_'],hbvhcv:['hv_'],he:['he_'],asc:['as_','hrs_'],chole:['ch_'],cholang:['cg_'],diar:['di_'],acidbase:['ab_'],sepsis:['sp_'],anaph:['an_'],dka:['dk_'],hhs:['hh_'],hypog:['hg_'],hyperk:['hk_'],hypona:['hn_'],cap:['cp_'],hap:['hap_'],mdrp:['md_'],copd:['co_'],asthma:['ah_'],pleff:['pl_'],gerd:['gr_']};
+const IDS=['nephrotic','aki','ckd','cirr','ap','gib','pud','hp','gastritis','hbvhcv','he','asc','chole','cholang','diar','acidbase','sepsis','anaph','dka','hhs','hypog','hyperk','hypona','cap','hap','mdrp','copd','asthma','pleff','gerd','hypok','hypernat','t2d','dengue','ssti','mdrbsi'];
+const PFX={nephrotic:['np_'],aki:['aki_','hrs_'],ckd:['ckd_'],cirr:['cirr_','hrs_'],ap:['ap_'],gib:['gib_'],pud:['pud_'],hp:['hp_'],gastritis:['ga_'],hbvhcv:['hv_'],he:['he_'],asc:['as_','hrs_'],chole:['ch_'],cholang:['cg_'],diar:['di_'],acidbase:['ab_'],sepsis:['sp_'],anaph:['an_'],dka:['dk_'],hhs:['hh_'],hypog:['hg_'],hyperk:['hk_'],hypona:['hn_'],cap:['cp_'],hap:['hap_'],mdrp:['md_'],copd:['co_'],asthma:['ah_'],pleff:['pl_'],gerd:['gr_'],hypok:['hk2_'],hypernat:['hna_'],t2d:['t2_'],dengue:['dg_'],ssti:['ss_'],mdrbsi:['mb_']};
 const html={};
 for(const id of IDS){
  ok(LEC[id],id+': có dữ liệu bài');

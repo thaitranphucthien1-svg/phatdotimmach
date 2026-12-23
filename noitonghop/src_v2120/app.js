@@ -12,7 +12,7 @@ WIDGETS.septrend=(()=>{let rows=[];const F=[['t','Giờ',''],['map','MAP',''],['
   (rows.length?'<div class="rxw"><table class="tbl"><thead><tr>'+F.map(f=>'<th>'+f[1]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+F.map(f=>'<td>'+(r[f[0]]==null?'–':esc(r[f[0]]))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'');},
   act(x){if(x==='add'){const r={};let n=0;for(const f of F){const e=document.getElementById('st_'+f[0]);if(!e||e.value==='')continue;r[f[0]]=f[0]==='t'?e.value:Number(e.value);n++;}if(!n){toast('Nhập ít nhất một chỉ số.');return;}if(!r.t){const d=new Date();r.t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}rows.push(r);}
    else if(x==='undo')rows.pop();else if(x==='clr')rows=[];this.after();}};})();
-const APPVER='2.12.0-rc6 (22/12/2026)';const CREDITS=['Thiết kế và phát triển bởi ThS. BS. Thái Trần Phúc Thiện'];
+const APPVER='2.12.0-rc7 (23/12/2026)';const CREDITS=['Thiết kế và phát triển bởi ThS. BS. Thái Trần Phúc Thiện'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strip=s=>String(s||'').replace(/<[^>]+>/g,'');
@@ -217,7 +217,7 @@ function renderMain(){setAccent(groupOf(cur));const it=ALL.find(x=>x.id===cur);
   '<div class="seg" role="group" aria-label="Chế độ đọc"><button class="'+(store.mode==='quick'?'on':'')+'" data-act="mode" data-id="quick">Đọc nhanh</button><button class="'+(store.mode==='deep'?'on':'')+'" data-act="mode" data-id="deep">Chuyên sâu</button></div>'+
   (navStack.length?'<button class="ibtn" data-act="back">'+ic('i-back','sm')+'Quay lại</button>':'')+
   '<button class="ibtn" data-act="copy">'+ic('i-copy','sm')+'Sao chép</button><button class="ibtn" data-act="print">'+ic('i-print','sm')+'In</button></div>'+
-  '<div class="hrow"><span class="meta">'+ic('i-clock','sm')+'Kiểm tra cập nhật: '+CHECKED+'</span><button class="meta lnkb" data-act="view" data-id="refs">'+ic('i-book','sm')+d.refs.length+' nguồn guideline</button>'+(nrv?'<span class="meta" style="color:var(--caut)">'+ic('i-alert','sm')+nrv+' phác đồ chờ kiểm duyệt</span>':'')+'</div></section>';
+  '<div class="hrow"><span class="meta">'+ic('i-clock','sm')+'Kiểm tra cập nhật: '+(d.checked||CHECKED)+'</span><button class="meta lnkb" data-act="view" data-id="refs">'+ic('i-book','sm')+d.refs.length+' nguồn guideline</button>'+(nrv?'<span class="meta" style="color:var(--caut)">'+ic('i-alert','sm')+nrv+' phác đồ chờ kiểm duyệt</span>':'')+'</div></section>';
  const planV=d.planTab&&view==='t:'+d.planTab;const selL=d.states.filter(s=>set.has(s.id)),col=stCol&&selL.length>0;if(!planV){
  h+='<section class="card stc'+(col?' col':'')+'"><div class="sec-t">'+ic('i-target')+'Tình trạng lâm sàng'+(col?'':' <small>chọn nhiều mục; mục "chọn 1" tự loại trừ nhau</small>')+'<span class="sp">'+(selL.length?'<button class="ibtn" data-act="stcol" aria-expanded="'+!col+'">'+ic('i-chev','sm')+(col?'Chỉnh':'Thu gọn')+'</button>':'')+'<button class="ibtn" data-act="reset">'+ic('i-reset','sm')+'Đặt lại</button></span></div>';
  if(col)h+='<div class="stsum">'+selL.map(s=>'<span class="tagx'+(s.t==='dang'||s.t==='caut'?' t-'+s.t:'')+'">'+(s.t==='dang'?'! ':'')+esc(s.l)+'</span>').join('')+'</div>';

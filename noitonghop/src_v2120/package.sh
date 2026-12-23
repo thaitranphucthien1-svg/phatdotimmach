@@ -5,7 +5,7 @@ cd "$(dirname "$0")"; OUT=$1; LIVE=${2:-}
 bash build.sh; bash tests/mkdata.sh
 VER=$(grep -o "APPVER='[^ ']*" app.js | cut -d"'" -f2); P=NTH-v$VER; NGAY=$(date +%d/%m/%Y)
 rm -rf "$OUT"; mkdir -p "$OUT"; W=$(mktemp -d)
-LEC=$(node tests/run_lec.js 2>&1|tail -1); RN=$(node tests/run_node.js 2>&1|tail -1); LY=$(node tests/run_ly.js 2>&1|tail -1); HP=$(node tests/run_hp.js 2>&1|tail -1); INV=$(node tests/invariants.js 2>&1|tail -1)
+LEC=$(node tests/run_lec.js 2>&1|tail -1); RN=$(node tests/run_node.js 2>&1|tail -1); LY=$(node tests/run_ly.js 2>&1|tail -1); HP=$(node tests/run_hp.js 2>&1|tail -1); DEN=$(node tests/run_deng.js 2>&1|tail -1); INV=$(node tests/invariants.js 2>&1|tail -1)
 # 0 xem nhanh
 cp index.html "$OUT/$P-0-Xem-nhanh.html"
 # 1 PWA
@@ -53,6 +53,7 @@ Trạng thái: **bản thử, chưa đưa lên trang chính. Nội dung bài gi�
 | Tình huống thận | $RN |
 | Điện giải, hạ đường huyết, DKA/HHS | $LY |
 | H. pylori | $HP |
+| Công cụ dịch Dengue | $DEN |
 | Bất biến CKD | $INV |
 
 Các bộ này kiểm tra cấu trúc, liên kết, công thức và quy tắc đã lập trình. Chúng **không chứng minh** liều và khuyến cáo là đúng; phần đó cần bác sĩ và dược lâm sàng duyệt.

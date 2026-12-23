@@ -24,7 +24,7 @@ Object.assign(LECD,{
  md_vanco:G('vanco','Viêm phổi do MRSA','Ưu tiên',{start:'Nạp 20–35 mg/kg (nặng); duy trì 15–20 mg/kg mỗi 8–12 giờ',maint:'AUC 400–600 '+H.c('vauc','Công cụ AUC'),dur:'7 ngày',wt:'Cân nặng thực tế',src:['ats_hap16','vanco20']}),
  md_linez:G('linez','Viêm phổi do MRSA','Thay thế ngang hàng',{start:'600 mg TM/uống mỗi 12 giờ',dur:'7 ngày',note:'Tiểu cầu; serotonin',src:['ats_hap16']})
 });
-LEC.mdrp={title:'Viêm phổi do vi khuẩn đa kháng',upd:'22/12/2026',
+LEC.mdrp={title:'Viêm phổi do vi khuẩn đa kháng',upd:'23/12/2026',
 quick:{
  alarm:['Sốc nhiễm khuẩn, suy hô hấp tiến triển','Cấy ra CRE, CRAB, DTR-P. aeruginosa ở bệnh nhân có viêm phổi mới','Không đáp ứng sau 48–72 giờ dù kháng sinh "nhạy"'],
  now:['Xác nhận NHIỄM KHUẨN thật (lâm sàng + X-quang mới) – không điều trị định cư','Kháng sinh đồ + MIC; xét nghiệm carbapenemase (KPC, NDM, OXA-48) với CRE/DTR','CrCl và chế độ thận (ổn định / AKI / lọc máu / CRRT) '+H.c('crcl','Tính CrCl'),'Hội chẩn nhiễm khuẩn – dược lâm sàng'],
@@ -52,13 +52,13 @@ s:{
 6:H.h('Phác đồ theo tác nhân – cơ chế')+s('idsa_amr24')+s('idsa_amr26')+H.tb(['Tác nhân','Ưu tiên','Thay thế / lưu ý'],[
   ['ESBL-E (ngoài tiết niệu)',d('md_mero','Meropenem')+' / '+d('md_imip','imipenem'),d('md_ertap','Ertapenem')+' khi không nặng; tránh piperacillin-tazobactam, cefepim'],
   ['AmpC-E nguy cơ trung bình – cao',d('md_cefep','Cefepim')+' (MIC ≤ 8, không có ESBL)','Meropenem khi MIC > 8 hoặc có ESBL; tránh ceftriaxon khi nặng'],
-  ['CRE – KPC',d('md_cazavi','Ceftazidim/avibactam')+' / '+d('md_merovab','meropenem/vaborbactam')+' / '+d('md_imirel','imipenem/relebactam'),d('md_cefid','Cefiderocol')+'; polymyxin khi không còn lựa chọn'],
-  ['CRE – MBL (NDM)',d('md_aztavi','Aztreonam/avibactam')+' HOẶC ceftazidim/avibactam + '+d('md_aztreo','aztreonam'),'Cefiderocol; KHÔNG CZA đơn độc'],
+  ['CRE – KPC',d('md_merovab','Meropenem/vaborbactam')+' (IDSA hơi nghiêng về thuốc này) / '+d('md_cazavi','ceftazidim/avibactam')+' / '+d('md_imirel','imipenem/relebactam'),d('md_cefid','Cefiderocol')+'; polymyxin khi không còn lựa chọn'],
+  ['CRE – MBL (NDM)',d('md_aztavi','Aztreonam/avibactam')+' HOẶC '+d('md_cefid','cefiderocol'),'Không có: ceftazidim/avibactam + '+d('md_aztreo','aztreonam')+'. KHÔNG CZA đơn độc'],
   ['CRE – OXA-48-like',d('md_cazavi','Ceftazidim/avibactam'),'Cefiderocol; không MVB, IMR'],
   ['DTR-P. aeruginosa',d('md_ctz','Ceftolozan/tazobactam')+' (viêm phổi)','CZA, IMR; cefiderocol khi sinh MBL'],
   ['CRAB',d('md_suldur','Sulbactam/durlobactam')+' + imipenem hoặc meropenem','Không có: '+d('md_ampsul','ampicillin-sulbactam liều cao')+' + ≥ 1 thuốc ('+d('md_polyb','polymyxin B')+', '+d('md_mino','minocyclin')+', '+d('md_tige','tigecyclin')+', cefiderocol)'],
   ['S. maltophilia',d('md_cefid','Cefiderocol')+' đơn trị','Aztreonam/avibactam + thuốc thứ hai; không: phối hợp 2 thuốc (cotrimoxazol, minocyclin, levofloxacin – chờ kiểm duyệt)'],
-  ['MRSA',d('md_vanco','Vancomycin')+' theo AUC',d('md_linez','Linezolid')]])+H.box('caut','Bảng liều đã đối chiếu Bảng 1 IDSA 2026 (23/12/2026). Khuyến cáo chọn thuốc cho CRE, DTR, CRAB, S. maltophilia: CHƯA đọc toàn văn bản 2026.'),
+  ['MRSA',d('md_vanco','Vancomycin')+' theo AUC',d('md_linez','Linezolid')]])+H.box('caut','Bảng liều đã đối chiếu Bảng 1 IDSA 2026 (23/12/2026). Chọn thuốc cho CRE, DTR, CRAB, S. maltophilia đã đối chiếu bản 2026.'),
 7:H.h('A. Khi không có thuốc mới tại cơ sở (Việt Nam)')+H.ul(['KPC/OXA-48: ceftazidim/avibactam (thường có ở bệnh viện tuyến cuối) – kiểm tra danh mục','NDM: ceftazidim/avibactam + aztreonam nếu có cả hai','CRAB: ampicillin-sulbactam liều cao + polymyxin B/colistin hoặc minocyclin/tigecyclin; hội chẩn','Nhiễm khuẩn nặng không có thuốc: hội chẩn, chuyển tuyến'])+
  H.h('B. Khi buộc dùng polymyxin')+s('polymyxin19')+H.ul(['Ưu tiên '+d('md_polyb','polymyxin B')+' (không chỉnh theo thận), trừ nhiễm khuẩn tiết niệu',d('md_colis','Colistin')+': liều nạp 300 mg CBA, duy trì theo CrCl '+H.c('colis','Tính liều colistin'),'Độc thận rất thường gặp; độc thần kinh (dị cảm, yếu cơ, ngừng thở)','Không dùng polymyxin đơn trị'])+
  H.h('C. Chức năng thận')+H.tb(['Chế độ','Cách chỉnh'],[['Bệnh thận mạn ổn định','CrCl'],['AKI','Ngày đầu đầy đủ; chỉnh lại sau 24–48 giờ'],['Lọc máu ngắt quãng','Dùng sau lọc'],['CRRT','Liều cao hơn theo cường độ lọc – hội chẩn dược/TDM'],['Tăng thanh thải (CrCl ≥ 120–130)','Một số thuốc cần tăng liều (cefiderocol) – chờ kiểm duyệt']])+
@@ -100,8 +100,8 @@ cases:[
    ['Polymyxin B – không chỉnh theo thận, độc thận ít hơn',true,'Đồng thuận 2019 (trừ nhiễm khuẩn tiết niệu).'],
    ['Colistin vì rẻ, dùng đơn vị mg CMS',false,'Dễ nhầm đơn vị; ghi rõ mg CBA/MIU.']]}}]}],
 pearls:['Biết cơ chế carbapenemase trước khi chọn thuốc mới: KPC ≠ MBL ≠ OXA-48.','MBL: aztreonam + avibactam – không bao giờ CZA đơn độc.','ESBL ngoài tiết niệu: carbapenem, dù piperacillin-tazobactam báo nhạy.','Polymyxin B ưu tiên hơn colistin; colistin luôn ghi rõ đơn vị.','Định cư không cần điều trị.'],
-refs:[['idsa_amr24','IDSA 2024 – bảng liều'],['idsa_amr26','Bảng 1 liều người lớn; phần ESBL, AmpC'],['polymyxin19','Đồng thuận polymyxin 2019'],['ats_hap16','IDSA/ATS 2016'],['vanco20','Vancomycin AUC 2020']],
-pending:['Phần CRE, DTR, CRAB, S. maltophilia trong toàn văn IDSA 2026','Khả năng tiếp cận thuốc mới tại Việt Nam','Liều ampicillin-sulbactam liều cao theo CrCl','Phối hợp cho S. maltophilia khi không có cefiderocol','Liều tăng thanh thải thận']
+refs:[['idsa_amr24','IDSA 2024 – bảng liều'],['idsa_amr26','Bảng 1 liều; ESBL, AmpC, CRE, DTR, CRAB, S. maltophilia (đọc 23/12/2026)'],['polymyxin19','Đồng thuận polymyxin 2019'],['ats_hap16','IDSA/ATS 2016'],['vanco20','Vancomycin AUC 2020']],
+pending:['Khả năng tiếp cận thuốc mới tại Việt Nam','Liều ampicillin-sulbactam liều cao theo CrCl','Phối hợp cho S. maltophilia khi không có cefiderocol','Liều tăng thanh thải thận']
 };
 LEC.register('mdrp');
 })();

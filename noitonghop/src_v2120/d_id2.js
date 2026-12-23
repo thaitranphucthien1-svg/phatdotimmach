@@ -7,7 +7,7 @@ Object.assign(REFS,{
  balance25:{t:'BALANCE – Antibiotic Treatment for 7 versus 14 Days in Patients with Bloodstream Infections. N Engl J Med 2025;392:1065–1078',org:'NEJM',y:2025,url:'https://doi.org/10.1056/NEJMoa2404991',v:'chk'},
  merino18:{t:'MERINO – Piperacillin-Tazobactam vs Meropenem for E. coli or K. pneumoniae Bloodstream Infection and Ceftriaxone Resistance (Harris PNA et al.). JAMA 2018;320:984–994',org:'JAMA',y:2018,url:'https://doi.org/10.1001/jama.2018.12163',v:'chk'}
 });
-Object.assign(REFS.idsa_amr26,{t:'IDSA 2026 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections. Clin Infect Dis 2026 (ciag481) – đã xem Bảng 1 (liều người lớn), phần ESBL, AmpC, thời gian điều trị; phần CRE, CRAB CHƯA xem toàn văn',url:'https://doi.org/10.1093/cid/ciag481',v:'part'});
+Object.assign(REFS.idsa_amr26,{t:'IDSA 2026 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections. Clin Infect Dis 2026 (ciag481) – đã đọc Bảng 1 (liều người lớn) và khuyến cáo ESBL, AmpC, CRE, DTR, CRAB, S. maltophilia; chưa đọc phụ lục',url:'https://doi.org/10.1093/cid/ciag481',v:'part'});
 const DX=(n,f,cls,titr,o)=>Object.assign({n,f,cls,titr,max:'—',renal:'—',hep:'—',ci:'—',ix:'—',ae:'—'},o||{});
 Object.assign(DRUG,{
  colloid:DX('Dung dịch cao phân tử','Dextran 40 hoặc HES theo danh mục đơn vị','Dịch keo','Sốc Dengue không cải thiện sau điện giải: 10–15 mL/kg/giờ × 1 giờ, rồi đánh giá lại.',{max:'Tổng 20–30 mL/kg mà huyết động chưa ổn: cân nhắc albumin',renal:'Suy thận: thận trọng, hội chẩn.',ci:'Quá tải dịch, phù phổi; dị ứng thành phần.',ae:'Quá tải, rối loạn đông máu, tổn thương thận, phản vệ.'}),

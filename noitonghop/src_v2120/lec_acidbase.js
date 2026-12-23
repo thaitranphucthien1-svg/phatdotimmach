@@ -1,7 +1,7 @@
 /* ===== BÀI GIẢNG: RỐI LOẠN THĂNG BẰNG KIỀM TOAN (mã 'acidbase' – gộp toan chuyển hóa, kiềm chuyển hóa, toan/kiềm hô hấp) – v2.12.0 – Bản dự thảo ===== */
 (()=>{const H=LEC.H,s=H.s,d=H.d,G=LEC.G;
 Object.assign(LECD,{
- ab_bicariv:{rx:'bicariv',ctx:'Bối cảnh: toan chuyển hóa nặng (pH ≤ 7,20) kèm AKI giai đoạn 2–3',ind:'Toan chuyển hóa nặng có AKI giai đoạn 2–3 (lợi ích sống còn trong phân nhóm này – BICAR-ICU). KHÔNG thường quy trong toan lactic; DKA chỉ khi pH < 7,0',wt:'Thể tích cố định, không theo cân nặng',src:['bicar18']},
+ ab_bicariv:{rx:'bicariv',ctx:'Bối cảnh: toan chuyển hóa nặng (pH ≤ 7,20) kèm AKI giai đoạn 2–3',ind:'Toan chuyển hóa nặng có AKI giai đoạn 2–3 (BICARICU-2 2025: giảm nhu cầu lọc máu, KHÔNG giảm tử vong). KHÔNG thường quy trong toan lactic; DKA chỉ khi pH < 7,0',wt:'Thể tích cố định, không theo cân nặng',src:['bicaricu2','bicar18','ssc26']},
  ab_nahco3:{rx:'nahco3',ctx:'Bối cảnh: toan chuyển hóa mạn (bệnh thận mạn HCO₃ < 18; toan ống thận; tiêu chảy kéo dài)',ind:'CKD có HCO₃ < 18 mmol/L; toan ống thận; mất HCO₃ qua tiêu hóa kéo dài',wt:'Liều cố định',src:['kdigo_ckd24c','berend14']},
  ab_nacl:G('nacl09','kiềm chuyển hóa đáp ứng NaCl (Cl niệu < 20 mmol/L) có giảm thể tích','Nôn, hút dịch dạ dày, sau lợi tiểu – có giảm thể tích',{start:'Theo mức thiếu dịch; bolus 250–500 mL, đánh giá lại',ci:'Quá tải dịch, suy tim, xơ gan cổ trướng',src:['berend14']}),
  ab_kcl:G('kclpo','kiềm chuyển hóa kèm hạ K','Bù K là điều kiện để sửa kiềm chuyển hóa',{src:['berend14']}),
@@ -9,7 +9,7 @@ Object.assign(LECD,{
  ab_spiro:G('spiro','kiềm chuyển hóa không đáp ứng NaCl (cường aldosteron, do lợi tiểu)','Kiềm chuyển hóa Cl niệu > 20 kèm hạ K do cường aldosteron/lợi tiểu',{start:'25–100 mg/ngày',stop:'K > 5,5, AKI',src:['berend14']}),
  ab_insglu:{rx:'insglu',ctx:'Bối cảnh: toan chuyển hóa có tăng K nguy hiểm',ind:'Tăng K kèm toan – điều trị K theo bài Tăng kali máu',wt:'Liều cố định',src:['ukka_k26']}
 });
-LEC.acidbase={title:'Rối loạn thăng bằng kiềm toan',upd:'22/12/2026',
+LEC.acidbase={title:'Rối loạn thăng bằng kiềm toan',upd:'23/12/2026',
 quick:{
  alarm:['pH < 7,1 hoặc > 7,55','Sốc, lactat tăng','Rối loạn ý thức do tăng CO₂ (pH < 7,25)','Tăng K kèm toan; hạ K nặng kèm kiềm (loạn nhịp)','Khoảng trống thẩm thấu tăng (methanol, ethylene glycol)'],
  now:['Khí máu động mạch + điện giải (Na, K, Cl, HCO₃) + albumin, lactat, ceton, glucose, creatinin','Phân tích 4 bước bằng '+H.c('acidbase','công cụ toan – kiềm'),'Tìm nguyên nhân – điều trị nguyên nhân là chính','Điện tim khi K bất thường'],
@@ -47,9 +47,9 @@ s:{
   ['Kiềm hô hấp','Thường không nguy hiểm tự thân','Tìm nguyên nhân nguy hiểm (thuyên tắc phổi, nhiễm khuẩn huyết, salicylat)']])+
  H.h('Mức độ chăm sóc')+H.tb(['Nơi','Khi nào'],[['Ngoại trú','Toan chuyển hóa mạn nhẹ (CKD), nguyên nhân rõ'],['Nhập viện','pH < 7,25, nguyên nhân chưa rõ, ngộ độc'],['Hồi sức','pH < 7,1, sốc, cần thông khí']]),
 6:H.h('Nguyên tắc chung')+H.ol(['Điều trị nguyên nhân (sốc, nhiễm khuẩn, DKA, thông khí, nôn, lợi tiểu)','Điều chỉnh K song song (toan che lấp thiếu K; sửa toan làm K giảm)','Theo dõi khí máu, điện giải mỗi 2–6 giờ khi nặng'])+
- H.h('Bicarbonat TM – khi nào')+s('bicar18')+H.tb(['Bối cảnh','Khuyến cáo'],[
-  ['Toan chuyển hóa nặng (pH ≤ 7,20) + AKI giai đoạn 2–3',d('ab_bicariv','Natri bicarbonat 4,2%')+': cân nhắc (BICAR-ICU: giảm tử vong và nhu cầu lọc máu ở phân nhóm AKI)'],
-  ['Toan lactic','KHÔNG thường quy'],
+ H.h('Bicarbonat TM – khi nào')+s('bicaricu2')+s('ssc26')+H.tb(['Bối cảnh','Khuyến cáo'],[
+  ['Toan chuyển hóa nặng (pH ≤ 7,20) + AKI giai đoạn 2–3',d('ab_bicariv','Natri bicarbonat 4,2%')+': cân nhắc. BICARICU-2 (627 người): tử vong 90 ngày 62,1% so với 61,7%, không khác nhau; cần lọc máu 35% so với 50%. SSC 2026: gợi ý dùng, bằng chứng rất thấp'],
+  ['Toan lactic do giảm tưới máu, không kèm AKI giai đoạn 2–3','KHÔNG dùng để nâng HA hay giảm vận mạch (SSC 2026)'],
   ['DKA','Chỉ khi pH < 7,0 (bài DKA)'],
   ['Toan AG bình thường mạn/CKD HCO₃ < 18',d('ab_nahco3','Natri bicarbonat uống')],
   ['Tăng K kèm toan','Theo bài Tăng kali máu; '+d('ab_insglu','insulin – glucose')]]),
@@ -98,7 +98,7 @@ cases:[
    ['AG = 26; hiệu chỉnh ≈ 29,75 (tăng); Winter dự kiến 18–22 → PaCO₂ 24 cao hơn → kèm toan hô hấp',true,'AG = 138 − 112 = 26; + 0,25 × 15 = 3,75.'],
    ['AG bình thường; bù trừ phù hợp',false,'Sai tính toán; bỏ qua albumin.']]}},
   {h:'Điều trị',t:'',ask:{q:'Bicarbonat?',o:[
-   ['Cân nhắc bicarbonat 4,2% (pH ≤ 7,2 + AKI giai đoạn 2–3) song song hồi sức, kiểm soát ổ nhiễm, hỗ trợ hô hấp',true,'Phân nhóm có lợi trong BICAR-ICU; toan hô hấp phối hợp cần hỗ trợ thông khí.'],
+   ['Cân nhắc bicarbonat 4,2% (pH ≤ 7,2 + AKI giai đoạn 2–3) song song hồi sức, kiểm soát ổ nhiễm, hỗ trợ hô hấp',true,'BICARICU-2: giảm nhu cầu lọc máu, không giảm tử vong; toan hô hấp phối hợp cần hỗ trợ thông khí.'],
    ['Không bao giờ dùng bicarbonat trong toan lactic',false,'Bối cảnh AKI giai đoạn 2–3 khác toan lactic đơn thuần.']]}}]},
  {title:'Nôn kéo dài – kiềm chuyển hóa',steps:[
   {h:'Bệnh cảnh',t:'Nữ 45 tuổi, hẹp môn vị, nôn 5 ngày. pH 7,52; HCO₃ 38; PaCO₂ 48; K 2,8; Cl niệu 8.',ask:{q:'Phân tích?',o:[
@@ -107,8 +107,8 @@ cases:[
   {h:'Điều trị',t:'',ask:{q:'Xử trí?',o:[
    ['NaCl 0,9% + KCl, sonde giải áp + PPI; xử trí hẹp môn vị',true,'Bù Cl và K để thận thải HCO₃.'],
    ['Acetazolamid',false,'Bệnh nhân giảm thể tích – cần NaCl.']]}}]}],
-pearls:['Luôn hiệu chỉnh anion gap theo albumin.','pH bình thường không loại trừ rối loạn – hai rối loạn ngược chiều có thể bù nhau.','PaCO₂ "cao" trong kiềm chuyển hóa thường là bù trừ – tính 0,7 × HCO₃ + 21.','Kiềm chuyển hóa không sửa được khi còn thiếu K và Cl.','Bicarbonat TM có chỗ đứng rõ nhất ở toan nặng kèm AKI giai đoạn 2–3.'],
-refs:[['berend14','Tiếp cận sinh lý toan – kiềm, công thức bù trừ'],['bicar18','Bicarbonat trong toan nặng'],['kdigo_ckd24','Toan chuyển hóa trong CKD'],['gold26','NIV trong đợt cấp COPD'],['ukka_k26','Tăng K']],
+pearls:['Luôn hiệu chỉnh anion gap theo albumin.','pH bình thường không loại trừ rối loạn – hai rối loạn ngược chiều có thể bù nhau.','PaCO₂ "cao" trong kiềm chuyển hóa thường là bù trừ – tính 0,7 × HCO₃ + 21.','Kiềm chuyển hóa không sửa được khi còn thiếu K và Cl.','Bicarbonat TM ở toan nặng kèm AKI giai đoạn 2–3: để giảm nhu cầu lọc máu, không phải để giảm tử vong.'],
+refs:[['berend14','Tiếp cận sinh lý toan – kiềm, công thức bù trừ'],['bicaricu2','Bicarbonat ở toan nặng + AKI (đọc tóm tắt chính thức 23/12/2026)'],['bicar18','BICAR-ICU 2018 – đã được BICARICU-2 kiểm chứng lại'],['ssc26','Bicarbonat trong sốc nhiễm khuẩn'],['kdigo_ckd24','Toan chuyển hóa trong CKD'],['gold26','NIV trong đợt cấp COPD'],['ukka_k26','Tăng K']],
 pending:['Liều thiamin, fomepizol trong ngộ độc – theo phác đồ chống độc','Công thức bù trừ là ước lượng – đối chiếu lâm sàng']
 };
 LEC.register('acidbase');

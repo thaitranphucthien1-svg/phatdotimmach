@@ -1,13 +1,16 @@
 /* ===== BÀI GIẢNG: HẠ ĐƯỜNG HUYẾT ('hypog'), TĂNG KALI MÁU ('hyperk'), HẠ NATRI MÁU ('hypona') – v2.12.0 – Bản dự thảo ===== */
 (()=>{const H=LEC.H,s=H.s,d=H.d,G=LEC.G;
+Object.assign(REFS,{
+ octr_tox:{t:'Austin Health Clinical Toxicology – Sulphonylureas (07/2023) và Queensland Poisons Information Centre – Octreotide (07/2023): octreotide trong hạ đường huyết do sulfonylurê',org:'Úc – chống độc',y:2023,url:'https://www.poisonsinfo.health.qld.gov.au/for-health-professionals/antidote-stocking-recommendations/octreotide',v:'ok'},
+ fda_tolv:{t:'SAMSCA (tolvaptan) – FDA Prescribing Information',org:'FDA',y:2021,url:'https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/022275s017lbl.pdf',v:'part'}});
 Object.assign(LECD,{
  hg_tab:G('gtab','hạ đường huyết – tỉnh, nuốt được (quy tắc 15–15)','Glucose < 3,9 mmol/L, tỉnh',{start:'15–20 g glucose uống',maint:'Lặp lại mỗi 15 phút nếu < 3,9 (tối đa 3 lần)',wt:'Liều cố định',src:['ada26_6','jbds_hypo']}),
  hg_g10:G('g10','hạ đường huyết – không nuốt được, có đường truyền; hoặc duy trì chống tái phát','Glucose TM',{start:'150–200 mL (15–20 g) trong 15 phút',maint:'Duy trì 100 mL/giờ khi nguy cơ tái phát (sulfonylurê, insulin dài, suy thận)',wt:'Thể tích cố định',src:['jbds_hypo']}),
  hg_g20:G('g20','hạ đường huyết – glucose TM','Thay glucose 10%',{start:'75–100 mL (15–20 g) trong 15 phút',wt:'Thể tích cố định',src:['jbds_hypo']}),
  hg_g30:G('g30','hạ đường huyết – glucose TM (ưu trương)','Khi chỉ có glucose 30%',{start:'50–60 mL (15–18 g) tiêm TM chậm qua TM lớn',wt:'Thể tích cố định',note:'Ưu trương – nguy cơ viêm TM, hoại tử khi thoát mạch',src:['jbds_hypo']}),
- hg_glucag:G('glucag','hạ đường huyết nặng chưa có đường truyền','Không nuốt được, chưa có đường TM',{start:'1 mg tiêm bắp/dưới da',ci:'Kém hiệu quả khi cạn glycogen (rượu, suy dinh dưỡng, suy gan); tránh ở hạ đường huyết do sulfonylurê (kích thích tiết insulin)',src:['ada26_6']}),
+ hg_glucag:G('glucag','hạ đường huyết nặng chưa có đường truyền','Không nuốt được, chưa có đường TM',{start:'1 mg tiêm bắp/dưới da',note:'ADA 2026 ưu tiên dạng xịt mũi 3 mg hoặc bút pha sẵn khi có',ci:'Kém hiệu quả khi cạn glycogen (rượu, suy dinh dưỡng, suy gan); tránh ở hạ đường huyết do sulfonylurê (kích thích tiết insulin)',src:['ada26_6']}),
  hg_thia:G('thiamine','hạ đường huyết ở người nghiện rượu/suy dinh dưỡng','Trước/cùng glucose – không trì hoãn glucose',{start:'100 mg TM chậm/tiêm bắp',src:['jbds_hypo']}),
- hg_octr:G('octr','hạ đường huyết tái phát do sulfonylurê','Tái phát dù truyền glucose',{start:'50–100 mcg tiêm dưới da mỗi 6–8 giờ',dur:'Đến khi hết hạ đường huyết ≥ 24 giờ',off:'Ngoài chỉ định chính thức',src:['jbds_hypo']}),
+ hg_octr:G('octr','hạ đường huyết tái phát do sulfonylurê','Tái phát dù truyền glucose',{start:'50 mcg tiêm dưới da mỗi 8 giờ (Queensland) hoặc 50–100 mcg mỗi 6 giờ (Austin)',maint:'Hoặc 50 mcg TM rồi truyền 25 mcg/giờ',dur:'Ít nhất 24 giờ; theo dõi glucose thêm ≥ 12 giờ sau khi ngừng',off:'Ngoài chỉ định chính thức',src:['octr_tox']}),
  hk_cagluc:{rx:'cagluc',ctx:'Bối cảnh: tăng K có biến đổi điện tim',ind:'Ổn định màng cơ tim',wt:'Liều cố định',src:['ukka_k26']},
  hk_cacl:G('cacl','tăng K + ngừng/dọa ngừng tuần hoàn','Cần tác dụng nhanh, đường trung tâm',{start:'10 mL calci clorid 10% TM trong 5 phút',note:'Tương đương ~ 6,8 mmol calci (như 30 mL calci gluconat 10%)',wt:'Liều cố định',src:['ukka_k26']}),
  hk_insglu:{rx:'insglu',ctx:'Bối cảnh: chuyển K vào tế bào',ind:'K ≥ 6,0 hoặc có biến đổi điện tim',wt:'Liều cố định',src:['ukka_k26']},
@@ -19,11 +22,11 @@ Object.assign(LECD,{
  hn_nacl:G('nacl09','hạ Na giảm thể tích','Giảm thể tích',{start:'0,5–1 mL/kg/giờ',wt:'Cân nặng thực tế',src:['eu_na14']}),
  hn_urea:G('urea','SIAD – tăng thải nước','SIAD, sau hạn chế nước không đủ',{start:'0,25–0,5 g/kg/ngày (thường 15–30 g/ngày)',wt:'Cân nặng thực tế',src:['eu_na14']}),
  hn_furo:G('furo','SIAD – phối hợp muối ăn','SIAD',{start:'20–40 mg uống 1 lần/ngày kèm muối',wt:'Liều cố định',src:['eu_na14']}),
- hn_tolv:G('tolv','SIAD – thay thế (hướng dẫn Mỹ 2013)','Châu Âu 2014 không khuyến cáo ở hạ Na vừa – nặng',{start:'15 mg uống 1 lần/ngày, khởi đầu tại viện',dur:'Ngắn hạn ≤ 30 ngày',ci:'Bệnh gan (độc gan), giảm thể tích, cần tăng Na khẩn',wt:'Liều cố định',src:['us_na13','eu_na14']}),
+ hn_tolv:G('tolv','SIAD – thay thế (hướng dẫn Mỹ 2013)','Châu Âu 2014 không khuyến cáo ở hạ Na vừa – nặng',{start:'15 mg uống 1 lần/ngày, khởi đầu tại viện',maint:'Tăng sau ≥ 24 giờ: 30 mg',max:'60 mg/ngày',dur:'Không quá 30 ngày',ci:'Bệnh gan (độc gan), giảm thể tích, cần tăng Na khẩn',wt:'Liều cố định',src:['us_na13','eu_na14','fda_tolv']}),
  hn_d5:G('d5w','hạ Na đã tăng quá nhanh – tái hạ Na có kiểm soát','Vượt giới hạn tốc độ',{start:'10 mL/kg truyền trong 1 giờ, kiểm tra Na',wt:'Cân nặng thực tế',src:['eu_na14']}),
  hn_ddavp:G('ddavp','hạ Na đã tăng quá nhanh','Phối hợp glucose 5%',{start:'2 mcg TM, có thể nhắc lại mỗi 8 giờ',wt:'Liều cố định',src:['eu_na14']})
 });
-LEC.hypog={title:'Hạ đường huyết',upd:'22/12/2026',
+LEC.hypog={title:'Hạ đường huyết',upd:'23/12/2026',
 quick:{
  alarm:['Hôn mê, co giật','Tái phát sau xử trí (sulfonylurê, insulin dài, suy thận/gan)','Người không ĐTĐ có hạ đường huyết (tìm nguyên nhân)'],
  now:['Đo glucose; không đo được mà nghi ngờ → điều trị ngay','Tỉnh: '+d('hg_tab','15–20 g glucose uống')+', kiểm tra lại sau 15 phút '+H.c('gluc','Công cụ glucose'),'Không nuốt được, có đường truyền: '+d('hg_g10','glucose 10% 150–200 mL')+' hoặc '+d('hg_g20','20% 75–100 mL'),'Chưa có đường truyền: '+d('hg_glucag','glucagon 1 mg tiêm bắp'),'Nghiện rượu: '+d('hg_thia','thiamin')+' cùng lúc (không trì hoãn glucose)'],
@@ -63,10 +66,10 @@ cases:[
    ['Viên glucose 15–20 g',true,'Acarbose chặn hấp thu saccarose.'],
    ['Nước đường mía/bánh kẹo',false,'Hấp thu bị chặn.']]}}]}],
 pearls:['Đo được thì đo, không đo được mà nghi ngờ thì điều trị.','Sulfonylurê: theo dõi ≥ 24 giờ, glucagon không phải lựa chọn tốt.','Acarbose: dùng glucose, không dùng đường mía.','Không bỏ hẳn insulin nền ở type 1.','Hạ đường huyết không ĐTĐ: lấy mẫu TRONG cơn.'],
-refs:[['ada26_6','ADA 2026'],['jbds_hypo','JBDS hạ đường huyết'],['es_hypo09','Endocrine Society 2009'],['ada26','ADA 2026']],
-pending:['Octreotide ngoài chỉ định chính thức – theo hội chẩn']
+refs:[['ada26_6','ADA 2026'],['jbds_hypo','JBDS hạ đường huyết'],['es_hypo09','Endocrine Society 2009'],['octr_tox','Liều octreotide (đọc 23/12/2026)']],
+pending:['Octreotide là chỉ định ngoài nhãn: cần quy trình hoặc hội chẩn tại bệnh viện']
 };
-LEC.hyperk={title:'Tăng kali máu',upd:'22/12/2026',
+LEC.hyperk={title:'Tăng kali máu',upd:'23/12/2026',
 quick:{
  alarm:['K ≥ 6,5 mmol/L','Biến đổi điện tim: T cao nhọn, PR dài, mất P, QRS giãn, nhịp chậm, hình sin','Yếu cơ, liệt','AKI, thiểu niệu'],
  now:['Điện tim + K NGAY (loại trừ tán huyết mẫu)','Biến đổi điện tim: '+d('hk_cagluc','calci gluconat 10% 30 mL')+' TM 10 phút (ngừng tuần hoàn: '+d('hk_cacl','calci clorid')+')',d('hk_insglu','Insulin 10 đơn vị + 25 g glucose')+' ± '+d('hk_salb','salbutamol 10–20 mg khí dung')+' '+H.c('hkins','Công cụ insulin – glucose'),'Ngừng thuốc tăng K (RAS, MRA, NSAID, trimethoprim, heparin)'],
@@ -107,9 +110,9 @@ cases:[
    ['Không cần vì đã cho 25 g glucose',false,'Insulin kéo dài hơn glucose bolus.']]}}]}],
 pearls:['Điện tim trước, K lặp lại sau.','Calci không làm giảm K – chỉ bảo vệ tim.','Insulin hết tác dụng sau 4–6 giờ – K có thể tăng lại.','Glucose trước < 7: cần truyền glucose kéo dài.','Bệnh nhân lọc máu có biến đổi điện tim: calci trước, lọc sau.'],
 refs:[['ukka_k26','UKKA 2026'],['kdigo_ckd24c','CKD'],['nice203','NICE']],
-pending:['Liều SZC/patiromer – theo module CKD']
+pending:['Bệnh viện có sẵn SZC hoặc patiromer hay không']
 };
-LEC.hypona={title:'Hạ natri máu',upd:'22/12/2026',
+LEC.hypona={title:'Hạ natri máu',upd:'23/12/2026',
 quick:{
  alarm:['Triệu chứng nặng: nôn, co giật, hôn mê, suy hô hấp','Hạ Na cấp (< 48 giờ)','Na tăng > 10 mmol/L/24 giờ (nguy cơ hủy myelin)','Nguy cơ hủy myelin cao: Na ≤ 105, hạ K, nghiện rượu, suy dinh dưỡng, bệnh gan'],
  now:['Đánh giá triệu chứng – mức nặng quyết định điều trị, không chỉ con số','Triệu chứng nặng: '+d('hn_nacl3','NaCl 3% 150 mL')+' trong 20 phút, đo lại Na, tối đa 2 lần nữa (đích tăng 5)','Áp lực thẩm thấu máu, áp lực thẩm thấu niệu, Na niệu, glucose (Na hiệu chỉnh '+H.c('na','Công cụ Na')+')','Rà thuốc: thiazid, SSRI, carbamazepin, desmopressin'],
@@ -125,7 +128,7 @@ s:{
 4:H.h('Chẩn đoán phân biệt')+H.tb(['Nhóm','Na niệu','Ví dụ'],[['Giảm thể tích','< 30 (ngoài thận) / > 30 (thận)','Nôn, tiêu chảy / lợi tiểu, mất muối não'],['Thể tích bình thường','> 30','SIAD, suy giáp, suy thượng thận, thiazid'],['Tăng thể tích','< 30 (thường)','Suy tim, xơ gan, thận hư'],['Uống nhiều nước/ít muối','Áp lực thẩm thấu niệu < 100','Uống bia nhiều, ăn ít ("tea and toast")']]),
 5:H.tb(['Yếu tố','Ý nghĩa'],[['Triệu chứng nặng','Điều trị cấp cứu bất kể Na'],['Cấp (< 48 giờ)','Nguy cơ phù não cao'],['Nguy cơ hủy myelin cao','Giới hạn ≤ 8 mmol/L/24 giờ'+s('us_na13')],['Na < 125','Nhập viện']]),
 6:s('eu_na14')+H.tb(['Mức triệu chứng','Xử trí'],[['Nặng',d('hn_nacl3','NaCl 3% 150 mL')+' trong 20 phút → Na sau 20 phút → nhắc lại tối đa 2 lần đến khi tăng 5 mmol/L; sau đó NaCl 0,9% chậm, điều trị nguyên nhân'],['Vừa','NaCl 3% 150 mL × 1 lần; đích tăng 5 mmol/L/24 giờ'],['Không/nhẹ, mạn','Không nâng Na nhanh; điều trị theo thể tích và nguyên nhân']])+H.box('dang','Giới hạn: tăng ≤ 10 mmol/L trong 24 giờ đầu và ≤ 8 mmol/L mỗi 24 giờ tiếp theo (châu Âu 2014); nguy cơ hủy myelin cao: ≤ 8 mmol/L/24 giờ.'),
-7:s('eu_na14')+s('us_na13')+H.tb(['Thể','Xử trí'],[['Giảm thể tích',d('hn_nacl','NaCl 0,9%')+' 0,5–1 mL/kg/giờ; Na có thể tăng nhanh khi hết giảm thể tích (ADH tắt) – theo dõi sát'],['SIAD','Hạn chế nước (500–800 mL/ngày, dưới lượng nước tiểu); '+d('hn_urea','urea 0,25–0,5 g/kg/ngày')+'; '+d('hn_furo','furosemide')+' + muối; '+d('hn_tolv','tolvaptan')+' (hướng dẫn Mỹ)'],['Tăng thể tích','Hạn chế nước; điều trị bệnh nền; lợi tiểu quai; xơ gan: ngừng lợi tiểu khi Na < 125'],['Do thiazid','Ngừng thiazid'],['Suy giáp/suy thượng thận','Bù hormon'],['Đã tăng quá nhanh',d('hn_d5','Glucose 5% 10 mL/kg/giờ')+' ± '+d('hn_ddavp','desmopressin 2 mcg TM')]])+H.h('Cá thể hóa')+H.tb(['Đối tượng','Điều chỉnh'],[['Người cao tuổi','Thiazid, SSRI, ăn ít; té ngã do hạ Na nhẹ mạn'],['Suy tim','Hạn chế nước, tối ưu điều trị suy tim'],['Xơ gan','Nguy cơ hủy myelin cao; albumin; hạn chế nước'],['Bệnh thận mạn','Đáp ứng urea/lợi tiểu thay đổi'],['Nghiện rượu/suy dinh dưỡng','≤ 8 mmol/L/24 giờ']])+H.p('Chọn phác đồ theo bệnh nhân: '+H.tab('lyplan','tab chọn phác đồ điện giải')+'.'),
+7:s('eu_na14')+s('us_na13')+H.tb(['Thể','Xử trí'],[['Giảm thể tích',d('hn_nacl','NaCl 0,9%')+' 0,5–1 mL/kg/giờ; Na có thể tăng nhanh khi hết giảm thể tích (ADH tắt) – theo dõi sát'],['SIAD','Hạn chế nước (500–800 mL/ngày, dưới lượng nước tiểu); '+d('hn_urea','urea 0,25–0,5 g/kg/ngày')+'; '+d('hn_furo','furosemide')+' + muối; '+d('hn_tolv','tolvaptan')+' (hướng dẫn Mỹ)'],['Tăng thể tích','Hạn chế nước; điều trị bệnh nền; lợi tiểu quai; xơ gan: ngừng lợi tiểu khi Na < 125'],['Do thiazid','Ngừng thiazid'],['Suy giáp/suy thượng thận','Bù hormon'],['Đã tăng quá nhanh',d('hn_d5','Glucose 5% 10 mL/kg/giờ')+' ± '+d('hn_ddavp','desmopressin 2 mcg TM')]])+H.h('Tolvaptan: ba nguồn nói khác nhau')+H.tb(['Nguồn','Nội dung'],[['Châu Âu 2014'+s('eu_na14'),'Không khuyến cáo ở hạ Na vừa; khuyến cáo KHÔNG dùng ở hạ Na nặng'],['Nhóm chuyên gia Mỹ 2013'+s('us_na13'),'Chấp nhận ở SIAD và suy tim khi hạn chế nước không đủ'],['Nhãn FDA'+s('fda_tolv'),'Khởi trị tại bệnh viện, 15 mg/ngày, tăng sau ≥ 24 giờ, tối đa 60 mg; không quá 30 ngày; tránh ở bệnh gan; không dùng cùng NaCl ưu trương; tăng Na > 12 mmol/L/24 giờ có thể gây hủy myelin']])+H.box('caut','Phần mềm xếp tolvaptan sau hạn chế nước, urea và furosemide + muối. Chỉ dùng khi hội chẩn chuyên khoa.')+H.h('Cá thể hóa')+H.tb(['Đối tượng','Điều chỉnh'],[['Người cao tuổi','Thiazid, SSRI, ăn ít; té ngã do hạ Na nhẹ mạn'],['Suy tim','Hạn chế nước, tối ưu điều trị suy tim'],['Xơ gan','Nguy cơ hủy myelin cao; albumin; hạn chế nước'],['Bệnh thận mạn','Đáp ứng urea/lợi tiểu thay đổi'],['Nghiện rượu/suy dinh dưỡng','≤ 8 mmol/L/24 giờ']])+H.p('Chọn phác đồ theo bệnh nhân: '+H.tab('lyplan','tab chọn phác đồ điện giải')+'.'),
 8:H.tb(['Nhóm','Thuốc'],[['Cấp',d('hn_nacl3')+' · '+d('hn_nacl')],['SIAD',d('hn_urea')+' · '+d('hn_furo')+' · '+d('hn_tolv')],['Điều chỉnh quá nhanh',d('hn_d5')+' · '+d('hn_ddavp')]])+H.p('Công cụ: '+H.c('na','Na hiệu chỉnh, tốc độ')+' · '+H.c('fwd','thiếu nước tự do')),
 9:H.tb(['Tình huống','Hướng'],[['Na không tăng dù hạn chế nước','Áp lực thẩm thấu niệu cao (> 500) → urea/thuốc'],['Na tăng quá nhanh','Glucose 5% ± desmopressin'],['Hủy myelin (khởi phát 2–6 ngày sau)','Rối loạn nói, nuốt, liệt tứ chi – MRI; tái hạ Na sớm']]),
 10:s('eu_na14')+H.tb(['Nội dung','Khi nào'],[['Na','Sau NaCl 3%: 20 phút; khi điều chỉnh: 4–6 giờ; rồi hằng ngày'],['Nước vào – ra, cân nặng','Hằng ngày'],['Dấu thần kinh (hủy myelin)','2–6 ngày sau điều chỉnh'],['Ra viện','Nguyên nhân đã xử lý, thuốc gây hạ Na đã rà soát, hướng dẫn hạn chế nước (SIAD)'],['Tái khám','Na sau 1 tuần']])+H.h('Quay lại ngay khi')+H.ul(['Lú lẫn, buồn nôn, té ngã, co giật']),
@@ -155,8 +158,8 @@ cases:[
    ['SIAD: hạn chế nước; urea nếu không đủ; điều trị viêm phổi',true,'Châu Âu 2014.'],
    ['NaCl 0,9% 2 L',false,'Ở SIAD có thể làm Na giảm thêm.']]}}]}],
 pearls:['Triệu chứng quyết định mức khẩn, không chỉ con số Na.','Giới hạn tăng ≤ 10 (≤ 8 nếu nguy cơ cao) mmol/L/24 giờ.','Bù K cũng làm tăng Na.','NaCl 0,9% không phải lựa chọn cho SIAD.','Hết nguyên nhân (giảm thể tích, thuốc) → lợi niệu → Na tăng nhanh.'],
-refs:[['eu_na14','Châu Âu 2014'],['us_na13','Nhóm chuyên gia Mỹ 2013'],['ese14','ESE 2014'],['verb13','Verbalis 2013']],
-pending:['Tolvaptan: khác biệt giữa hướng dẫn Mỹ và châu Âu – chờ thẩm định']
+refs:[['eu_na14','Châu Âu 2014'],['us_na13','Nhóm chuyên gia Mỹ 2013'],['ese14','ESE 2014'],['verb13','Verbalis 2013'],['fda_tolv','Nhãn tolvaptan']],
+pending:['Khoa có dùng tolvaptan hay không; hướng dẫn riêng của Bộ Y tế chưa tìm thấy']
 };
 LEC.register('hypog');LEC.register('hyperk');LEC.register('hypona');
 })();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cardiology Clinical Pro 2026 – V41.3</title>
+<title>Cardiology Clinical Pro 2026 – V42.0</title>
 <meta name="author" content="ThS. BS. Thái Trần Phúc Thiện">
 <meta name="description" content="Hỗ trợ lựa chọn phác đồ tim mạch tương tác theo ESC và AHA/ACC — học tập và tham khảo lâm sàng">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -842,6 +842,112 @@ body.ccp .ecgfig figcaption{padding:8px 10px;font-size:13px;line-height:1.5;back
 }
 body.ccp .toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 
+/* ===== V42 — hệ thống sơ đồ phác đồ =====
+   Màu y khoa dùng chung: đỏ cấp cứu · cam cảnh báo · xanh dương đánh giá · xanh lá điều trị · tím quyết định · xám bổ sung */
+:root{--pur:light-dark(#6d28d9,#c4a6ff);--purb:light-dark(#f3eefe,#2a2140);
+--f-em:light-dark(#fde8ea,#3d1a20);--f-warn:light-dark(#fff0e0,#3a2814);--f-as:light-dark(#e6effc,#182842);--f-tx:light-dark(#e3f4e8,#15301e);--f-end:light-dark(#eef1f3,#232b30);
+--f-cv:light-dark(#fbfcfd,#0c1013);--f-ln:light-dark(#55616a,#93a1aa);--f-hot:light-dark(#0b4f6c,#7fd0f2)}
+.flv{container-type:inline-size;container-name:flv}
+body.ccp .fltb{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;margin:0 0 8px;padding:6px 0;position:sticky;top:0;z-index:5;background:var(--bg2)}
+body.ccp .fltb .icb{flex:none;display:grid;place-items:center;width:40px;height:44px;padding:0;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;list-style:none}
+.fltb .icb::-webkit-details-marker{display:none}.fltb .icb[disabled],.ffh .icb[disabled]{opacity:.45}
+.flmode{flex:1 1 auto;display:flex;min-width:0;height:44px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.flmode button{flex:1 1 auto;min-width:0;border:0;border-left:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;font-size:14px;line-height:1.15;padding:0 5px;cursor:pointer}
+.flmode button:first-child{border-left:0}.flmode button.on{background:var(--brand);color:var(--on)}
+.flmn{position:relative;flex:none}.flmb{position:absolute;right:0;top:50px;z-index:9;display:flex;flex-direction:column;min-width:230px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:0 12px 34px rgb(0 0 0/.3)}
+.flmb button{border:0;border-radius:9px;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:15.5px;text-align:left;padding:11px 12px;cursor:pointer}.flmb button:hover{background:var(--bg3)}
+body.ccp .flv .flh{margin:2px 0 4px;font-size:20px;line-height:1.25}
+.flinf{margin:4px 0;color:var(--ink2);font-size:13.5px}.flinf summary{cursor:pointer}.flinf p{margin:4px 0}
+.fllib:not([open]){display:none}
+/* khung sơ đồ */
+.flcv{position:relative}
+.flwrap{overflow:auto;height:auto;max-height:70vh;max-height:70dvh;border:1.5px solid var(--line);border-radius:14px;background:var(--f-cv);padding:0;overscroll-behavior:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;cursor:grab;outline-offset:2px}
+.flwrap.drag{cursor:grabbing;user-select:none}.flwrap svg{display:block;margin:0 auto;user-select:none;-webkit-user-select:none}
+.m-step .flwrap{max-height:56vh;max-height:56dvh}
+.flzb{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.flzb button{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:24px;font-weight:600;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgb(0 0 0/.18)}
+.flsvg text{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.flsvg .fn{cursor:pointer;outline:none}.flsvg .fn:focus-visible .bx{stroke-width:4}
+.flsvg .bx{stroke-width:2.2}.flsvg .ti,.flsvg .bo{fill:var(--ink)}.flsvg .fe{stroke:var(--f-ln);stroke-width:2}.flsvg .fa{fill:var(--f-ln)}
+.flsvg .fe.hot{stroke:var(--f-hot);stroke-width:5}.flsvg .fah{fill:var(--f-hot)}
+.flsvg .fl{paint-order:stroke;stroke:var(--f-cv);stroke-width:6px;stroke-linejoin:round;fill:var(--ink)}.flsvg .fl.y{fill:var(--grn)}.flsvg .fl.n{fill:var(--red)}
+.flsvg .t-em .bx{fill:var(--f-em);stroke:var(--red)}.flsvg .t-em .ty,.flsvg .t-em .hl{fill:var(--red)}
+.flsvg .t-warn .bx{fill:var(--f-warn);stroke:var(--org)}.flsvg .t-warn .ty,.flsvg .t-warn .hl{fill:light-dark(#9a4a00,#ffa04d)}
+.flsvg .t-assess .bx{fill:var(--f-as);stroke:var(--blu)}.flsvg .t-assess .ty,.flsvg .t-assess .hl{fill:var(--blu)}
+.flsvg .t-tx .bx{fill:var(--f-tx);stroke:var(--grn)}.flsvg .t-tx .ty,.flsvg .t-tx .hl{fill:light-dark(#14602c,#5fd38a)}
+.flsvg .t-q .bx{fill:var(--purb);stroke:var(--pur)}.flsvg .t-q .ty,.flsvg .t-q .hl{fill:var(--pur)}
+.flsvg .t-end .bx{fill:var(--f-end);stroke:var(--gry)}.flsvg .t-end .ty{fill:var(--ink2)}
+.flsvg .t-start .bx{fill:light-dark(#1b2b3a,#dfe7ec);stroke:light-dark(#1b2b3a,#dfe7ec)}.flsvg .t-start text{fill:light-dark(#fff,#10181d)}
+.flsvg .halo{fill:none;stroke:var(--f-hot);stroke-width:5}.flsvg .fn.on .bx{stroke-width:3.4}
+.flsvg .ck{fill:light-dark(#4a5258,#cfd8dd)}.flsvg text.ct{fill:light-dark(#fff,#10181d)}.flsvg .ck.red{fill:var(--red)}.flsvg .ck.bn{fill:var(--brand)}.flsvg text.ck{stroke:none}
+b.hl{font-weight:800}
+.fllegend{gap:4px 12px}.lgi{display:inline-flex;align-items:center;gap:4px;font-size:13px}.lg{width:16px;height:12px}
+.lg-em{background:var(--f-em);border-color:var(--red)}.lg-warn{background:var(--f-warn);border-color:var(--org)}.lg-assess{background:var(--f-as);border-color:var(--blu)}.lg-tx{background:var(--f-tx);border-color:var(--grn)}.lg-q{background:var(--purb);border-color:var(--pur)}.lg-end{background:var(--f-end);border-color:var(--gry)}
+/* thẻ bước */
+.fl2a,.fl2b{min-width:0}
+@container flv (min-width:820px){.fl2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:14px;align-items:start}.fl2.st{grid-template-columns:minmax(340px,1.1fr) minmax(0,1.3fr)}.fl2b{position:sticky;top:64px}.flup{display:none}.fl2 .flstep{margin-top:0}}
+body.ccp .flstep h4{font-size:20px;line-height:1.32;font-weight:800;margin:3px 0 8px}body.ccp .flstep p:not(.note){font-size:17px;line-height:1.55;margin:6px 0}body.ccp .flstep p.note{font-size:14.5px}
+.m-step .flstep{border-width:3px;padding:16px;animation:flin .16s ease-out}@keyframes flin{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.m-step .flstep{animation:none}}
+body.ccp .flnx .flnb{display:block;min-height:56px;font-size:17px;line-height:1.35;padding:13px 14px;border:2px solid var(--brand);background:var(--brand);color:var(--on)}
+body.ccp .flnx .flnb.y{background:var(--grn);border-color:var(--grn)}body.ccp .flnx .flnb.n{background:var(--red);border-color:var(--red)}
+.flnb small{display:block;font-size:13px;font-weight:700;margin-top:3px}.flnb.was{outline:3px solid var(--f-hot);outline-offset:2px}.flnb.sug{box-shadow:0 0 0 4px var(--blub)}
+.fltrail{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.fltrail ol{margin:6px 0 0;padding-left:22px}.fltrail li{margin:2px 0;border-left:4px solid var(--f-hot);padding-left:8px}
+.fltrail button{width:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;text-align:left;padding:8px 0;min-height:44px;cursor:pointer}
+.flswitch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.flswitch .ib,.flend .ib{min-height:44px}.flend{margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.flpos{margin:12px 0 6px}
+/* cấp cứu nhanh */
+.fqt{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none;position:sticky;top:56px;z-index:4;background:var(--bg2)}.fqt::-webkit-scrollbar{display:none}
+.fqt button{flex:none;min-height:44px;padding:0 13px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-weight:800;font-size:15.5px;cursor:pointer}.fqt button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fql{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px;align-items:start}
+.fqc{padding:14px;border:2px solid var(--line);border-left:8px solid var(--ac,var(--line));border-radius:14px;background:var(--bg)}.fqc h4{margin:4px 0 6px;font-size:21px;line-height:1.28;font-weight:800;color:var(--ink)}.fqc p:not(.note){margin:4px 0;font-size:18px;line-height:1.5}
+.fqc .fsh{color:var(--ac)}.fqw{font-size:15px;line-height:1.4;color:var(--ink2)}.fqw b{color:var(--ink)}
+.fqds{display:grid;gap:8px;margin:10px 0 4px}.fqd{display:block;width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.fqd>b{font-size:17px;font-weight:800}.fqd .ds{display:block;font-size:17px;line-height:1.45;margin-top:3px}.fqd .rt{display:block;font-size:14.5px;color:var(--ink2);margin-top:3px}.fqd .al{display:block;margin-top:5px;font-weight:700;font-size:15px}.fqd .al.red{color:var(--red)}.fqd .al.orange{color:var(--org)}
+.fqd .hl,.fqc.fs-em .hl{color:light-dark(#a50d25,#ff8794)}.fqm{margin-top:8px;min-height:44px;border:0;background:none;padding:0;color:var(--brand);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+/* so sánh hướng dẫn */
+.flci{margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.flcit{border:0;background:none;padding:0 0 4px;color:var(--ink);font:inherit;font-size:17px;font-weight:800;text-align:left;cursor:pointer}
+.flct{display:flex;gap:0;border:1.5px solid var(--line);border-radius:11px;overflow:hidden;margin:6px 0}.flct button{flex:1;min-height:44px;border:0;background:var(--bg2);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.flct button.on{background:var(--brand);color:var(--on)}
+.flc2>div{padding:8px 0}.flc2 p{margin:4px 0!important;font-size:16.5px!important;line-height:1.55}.flc2 mark{background:light-dark(#ffe9a8,#5b4710);color:inherit;border-radius:4px;padding:0 2px}
+.flcmp[data-show=erc] .cA,.flcmp[data-show=aha] .cE{display:none}
+@container flv (min-width:620px){.flcs .flct{display:none}.flcs .flcmp .cA,.flcs .flcmp .cE{display:block}.flcs .flc2{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+/* toàn màn hình */
+#flfs{position:fixed;inset:0;z-index:68;display:flex;flex-direction:column;background:var(--f-cv);color:var(--ink);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+.ffh{display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--bg)}.ffh b{flex:1;min-width:0;font-size:15px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ffh .icb{display:grid;place-items:center;width:42px;height:42px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}.ffx{min-height:42px;padding:0 14px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font:inherit;font-weight:800}
+#flfs .flcv{flex:1 1 0px;min-height:0}#flfs .flwrap{position:absolute;inset:0;max-height:none;border:0;border-radius:0}
+.ffs{flex:none;border-top:1px solid var(--line);background:var(--bg);padding:0 12px env(safe-area-inset-bottom,0px);box-shadow:0 -6px 20px rgb(0 0 0/.18)}.ffg{width:100%;min-height:46px;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ffc{display:none;max-height:46vh;max-height:46dvh;overflow:auto;padding-bottom:10px}.ffs.open .ffc{display:block}
+/* chừa hai bên khi xoay ngang iPhone */
+@media screen{body.ccp .bd{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}body.ccp .hd{padding-right:max(12px,env(safe-area-inset-right,0px))}}
+@media screen and (max-height:500px) and (orientation:landscape){
+ body.ccp .gbar,body.ccp .srch{display:none}body.ccp .sbtn{display:inline-flex}body.ccp .hd{flex-wrap:nowrap;padding-top:4px;padding-bottom:4px}body.ccp #menuBtn{display:inline-flex!important}
+ body.ccp .bd,body.ccp.unpin .bd{grid-template-columns:minmax(0,1fr)}
+ body.ccp .nav{position:fixed;top:0;left:0;bottom:0;width:min(60vw,420px);height:100%;margin:0;z-index:70;transform:translateX(-104%);transition:transform .2s}body.ccp .nav.open{transform:none}
+ .flwrap,.m-step .flwrap{max-height:calc(100dvh - 118px)}
+}
+@media print{:root{color-scheme:light!important}#flfs{display:none!important}.prpg{break-inside:avoid;text-align:center}.prpg+.prpg{break-before:page}.prpg svg{display:block;margin:0 auto;max-width:100%}#printArea h3{break-after:avoid}#printArea tr{break-inside:avoid}.prbr{break-before:page}.prn{margin:6px 0;break-inside:avoid;font-size:12px}.flsvg .bx,.flsvg .ck{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* nhãn màu: chữ đảo theo nền sáng/tối */
+.tag,.pill,.bdg,body.ccp .lecn,.btn.red,.mm>li>span,.emh,body.ccp .sp-lg,.ivd.on .ivav,.ivc .chip.on,.opt button.dang.on{color:var(--on)}
+.tag.navy,.tag.teal{color:#fff}.opt button.dang.on{background:var(--red);border-color:var(--red)}
+.tag.gray{background:light-dark(#5d656a,#9aa4aa)}.tag.orange,.pill.orange{background:light-dark(#b25600,#ffa04d)}
+.ivx{color:var(--org)}
+.fllib{background:var(--bg);color:var(--ink)}
+.flstep{--ac:light-dark(#0f766e,#4fc3b5);border-color:var(--ac);background:light-dark(#f0fdfa,#12262a);color:var(--ink)}.flstep .fsh,.fltrail .fsh{color:var(--ac,var(--ink2))}
+.flstep.fs-em{--ac:var(--red);background:var(--redb)}.flstep.fs-warn{--ac:var(--org);background:var(--orgb)}
+.fldb{background:var(--bg);color:var(--ink)}.fldb.na{background:var(--bg2);opacity:1}.fldb.bad{border-color:var(--red)}
+.flnb.lk{background:var(--bg);color:light-dark(#0f766e,#4fc3b5);border-color:light-dark(#0f766e,#4fc3b5)}
+body.ccp .flgl{background:var(--blub);border-color:var(--line);color:var(--ink)}
+body.ccp .rxg dt.glon,body.ccp .rxg dd.glon{background:light-dark(#ecfeff,#12262a);border-left-color:light-dark(#0f766e,#4fc3b5)}
+body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(#fcd34d,#6b5414);color:var(--ink)}
+
+.flstep,.fqc{--ac:var(--ink2)}.flstep.fs-em,.fqc.fs-em{--ac:var(--red)}.flstep.fs-warn,.fqc.fs-warn{--ac:light-dark(#b25600,#ffa04d)}.flstep.fs-assess,.fqc.fs-assess{--ac:var(--blu)}.flstep.fs-tx,.fqc.fs-tx{--ac:var(--grn)}.flstep.fs-q,.fqc.fs-q{--ac:var(--pur)}
+.flstep.fs-em{background:var(--f-em)}.flstep.fs-warn{background:var(--f-warn)}.flstep.fs-assess{background:var(--f-as)}.flstep.fs-tx{background:var(--f-tx)}.flstep.fs-q{background:var(--purb)}.flstep.fs-end,.flstep.fs-start{background:var(--f-end)}
+
+@container flv (max-width:560px){body.ccp .flgl{padding:0;border:0;background:none;margin:4px 0 8px}.flgl>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.flgl .seg{display:flex;width:100%}.flgl .seg button{flex:1;min-height:42px;font-size:14.5px}}
+
+.flv .flpos{color:var(--ink2)}
+@media screen and (max-height:500px) and (orientation:landscape){body.ccp .logo{font-size:14px}body.ccp .logo .la{font-size:11px}body.ccp .flgl{display:inline-flex;padding:0;border:0;background:none;margin:0 0 6px}.flgl>span{display:none}body.ccp .flv .flh{font-size:16px}body.ccp .fltb{padding:3px 0;margin-bottom:4px}}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
@@ -857,7 +963,7 @@ body.ccp .toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
   <header class="hd">
     <svg class="ecg" viewBox="0 0 520 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 H70 l6 -4 6 4 H120 l4 4 8 -34 8 42 6 -8 H190 q10 -10 20 0 H260 l6 -4 6 4 H310 l4 4 8 -34 8 42 6 -8 H380 q10 -10 20 0 H450 l6 -4 6 4 H520"/></svg>
     <button class="ib menu" id="menuBtn" data-menu="1" aria-label="Mở danh mục bệnh lý"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M4 6h16M4 18h16"/></svg></button>
-    <div class="logo" data-go="home" role="link" tabindex="0" style="cursor:pointer"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28 C6 20 2 15 2 10 a7 7 0 0 1 14-2 a7 7 0 0 1 14 2 c0 5-4 10-14 18z" fill="#c8102e"/><path d="M5 15 h6 l2-4 3 8 2-5 h9" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div class="lt"><span class="ln">CARDIOLOGY <b>CLINICAL PRO</b> 2026 <span class="ver">V41.3</span></span><span class="la">Tác giả: ThS. BS. Thái Trần Phúc Thiện</span></div></div>
+    <div class="logo" data-go="home" role="link" tabindex="0" style="cursor:pointer"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28 C6 20 2 15 2 10 a7 7 0 0 1 14-2 a7 7 0 0 1 14 2 c0 5-4 10-14 18z" fill="#c8102e"/><path d="M5 15 h6 l2-4 3 8 2-5 h9" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div class="lt"><span class="ln">CARDIOLOGY <b>CLINICAL PRO</b> 2026 <span class="ver">V42.0</span></span><span class="la">Tác giả: ThS. BS. Thái Trần Phúc Thiện</span></div></div>
     <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="Tìm bệnh, thuốc hoặc từ khóa… (phím /)" aria-label="Tìm kiếm bệnh lý và thuốc"><div class="sres" role="listbox"></div></div>
     <div class="ctl">
       <button class="ib sbtn" data-sopenq="1" aria-label="Tìm kiếm"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -9038,11 +9144,31 @@ body.ccp .toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
  */
 (function (G) {
   var CCP = G.CCP, FL = CCP.flows;
-  var CW = 246, GX = 40, GY = 48, PX = 14, LH = 17, TLH = 19, M = 16;
-  var COL = { start: ["#1e293b", "#1e293b", "#fff"], assess: ["#dbeafe", "#2563eb", "#0f172a"], q: ["#fce7f3", "#db2777", "#0f172a"], tx: ["#dcfce7", "#16a34a", "#0f172a"], warn: ["#ffedd5", "#ea580c", "#0f172a"], em: ["#fee2e2", "#dc2626", "#0f172a"], end: ["#f1f5f9", "#64748b", "#0f172a"] };
+  /* V42 — kích thước đọc được trên điện thoại: chữ nội dung 16, tiêu đề ô 18 */
+  var CW = 284, PX = 15, LH = 22, TLH = 23, M = 20, FB = 16, FT = 18, FL2 = 15;
+  var TYPE = { start: "Bắt đầu", assess: "Đánh giá", q: "? Quyết định", tx: "Điều trị", warn: "⚠ Cảnh báo", em: "⚡ Cấp cứu", end: "Theo dõi / kết thúc" };
   function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function vw(t) { var n = 0; for (var i = 0; i < t.length; i++) { var c = t[i]; n += c !== c.toLowerCase() ? 1.3 : 1; } return n; }
-  function wrap(t, w) { var out = []; String(t || "").split("\n").forEach(function (ln) { var words = ln.split(" "), cur = ""; words.forEach(function (x) { if (vw((cur + " " + x).trim()) > w && cur) { out.push(cur); cur = x; } else cur = (cur + " " + x).trim(); }); if (cur) out.push(cur); }); return out; }
+  /* Đo chữ thật bằng canvas khi có trình duyệt; ngoài trình duyệt thì ước lượng */
+  var CTX = null, MC = {}, FAM = '"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+  function tw(s, size, bold) { var k = size + (bold ? "b" : "r") + s; if (MC[k] != null) return MC[k]; var w; if (typeof document !== "undefined") { if (!CTX) CTX = document.createElement("canvas").getContext("2d"); CTX.font = (bold ? 800 : 500) + " " + size + "px " + FAM; w = CTX.measureText(s).width * 1.03; } else w = vw(s) * size * (bold ? 0.6 : 0.55); return (MC[k] = w); }
+  function remeasure() { MC = {}; }
+  var UNIT = "(?:mg|µg|mcg|g|mL|J|UI|IU|mEq|mmol|đv|đơn vị|ống|viên|lọ|giây|phút|giờ|ngày|tuần|tháng|mmHg|lần\\/phút|nhịp\\/phút|lần|ms|mm|cm|%)";
+  function glue(s) { return String(s || "").replace(new RegExp("(\\d) (?=" + UNIT + "(?![a-zà-ỹ]))", "g"), "$1\u00a0"); }
+  function wrapPx(t, w, size, bold) { var out = []; glue(t).split("\n").forEach(function (ln) { var cur = ""; ln.split(" ").forEach(function (x) { var y = cur ? cur + " " + x : x; if (cur && tw(y, size, bold) > w) { out.push(cur); cur = x; } else cur = y; }); if (cur) out.push(cur); }); return out; }
+  /* Tô đậm tên thuốc, liều, đường dùng, thời gian, năng lượng sốc — chỉ đổi cách hiển thị, không đổi chữ */
+  var HRE = null;
+  function hre() {
+    if (HRE) return HRE;
+    var skip = /^(thuốc|globulin|natri|kali|acid|độ|dung|liều|bù|theo|chuyển|khử|tạo|thông|sốc|chọc|máy|kháng|nghiệm|xét)$/i, set = {};
+    [CCP.drugs || {}, FL.FD || {}].forEach(function (D) { Object.keys(D).forEach(function (k) { var w = String(D[k].n || "").split(/[\s(\/,—-]+/)[0]; if (w.length > 4 && !skip.test(w)) set[w.toLowerCase().replace(/e$/, "")] = 1; }); });
+    "naloxon,protamin,labetalol,esmolol,methyldopa,nifedipin,nitroprussid,procainamid,midodrin,fludrocortison,vancomycin,gentamicin,ampicillin,cloxacillin,ceftriaxon,cefazolin,daptomycin,rifampicin,idarucizumab,morphin,ibutilid,vernakalant,isoprenalin,dopamin,hydralazin,phentolamin,epoprostenol,sotatercept,heparin,furosemid,metoprolol,bivalirudin".split(",").forEach(function (x) { set[x] = 1; });
+    var names = Object.keys(set).sort(function (a, b) { return b.length - a.length; }).map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "e?"; });
+    HRE = new RegExp("(^|[^\\p{L}\\d])((?:" + names.concat(["magnesi(?: sulfat)?", "vitamin K", "kali clorid", "calci gluconat", "DOAC", "PCC"]).join("|") + ")(?![\\p{L}])|(?:TM/IO|TM|IO|dưới da|dưới lưỡi|tiêm bắp)(?![\\p{L}])|[≥≤<>≈]?\\d[\\d.,]*(?:\\s?[–-]\\s?\\d[\\d.,]*)?[\\s\\u00a0]?" + UNIT + "(?:/(?:kg|phút|giờ|ngày|lần|mL))*(?![\\p{L}])(?:\\s?×\\s?\\d+)?|[≥≤<>]\\s?\\d[\\d.,]*(?:\\s?[–\\/-]\\s?\\d[\\d.,]*)?)", "giu");
+    return HRE;
+  }
+  function hi(s) { var out = [], last = 0, m, r = hre(); s = String(s || ""); r.lastIndex = 0; while ((m = r.exec(s))) { var a = m.index + m[1].length; if (a > last) out.push([s.slice(last, a), 0]); out.push([m[2], 1]); last = a + m[2].length; if (r.lastIndex === m.index) r.lastIndex++; } if (last < s.length) out.push([s.slice(last), 0]); return out; }
+  function hiHtml(s) { return hi(s).map(function (x) { return x[1] ? '<b class="hl">' + esc(x[0]) + "</b>" : esc(x[0]); }).join("").replace(/\n/g, "<br>"); }
   function n(x) { return x !== undefined && x !== null && x !== "" && !isNaN(+x); }
   function arr(P, k) { return Array.isArray(P[k]) ? P[k] : []; }
 
@@ -9057,67 +9183,116 @@ body.ccp .toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
     return (o.b ? o.b + (v ? "\n" : "") : "") + v;
   }
   function glName(gl, lab) { lab = lab || GLD; return gl === "aha" ? lab.aha : gl === "esc" ? lab.erc : "So sánh " + lab.aha + " và " + lab.erc; }
-  function layout(f, gl) {
-    var nodes = f.nodes, by = {}, rows = {}, maxC = 0, maxR = 0, ML = M;
-    nodes.forEach(function (o) { o.nx.forEach(function (e) { if (e[2] === "loop" && o.c === 0) { var t = nodes.filter(function (x) { return x.id === e[0]; })[0]; if (t && t.c === 0) ML = 34; } }); });
+  function chips(o, by, opt) {
+    var H = (opt && opt.hints) || {}, t = [];
+    if (o.ctx && H[o.ctx]) t.push(["BN: " + H[o.ctx], "bn"]);
+    if (((opt && opt.red) || {})[o.id]) t.push(["⚠ thuốc", "red"]);
+    if (o.dr.length) t.push([o.dr.length + " thuốc/thủ thuật", "dr"]);
+    o.nx.forEach(function (e) { if (e[2] === "hide" && by[e[0]]) t.push(["→ " + (e[1] || by[e[0]].ti.replace(/\n/g, " ")), "go"]); });
+    return t;
+  }
+  /* V42 — bố trí ô + chia làn cho từng đường nối: mỗi ô nguồn một vạch ngang riêng trong khe hàng, mỗi đường dài một làn dọc riêng trong khe cột */
+  function layout(f, gl, opt) {
+    var nodes = f.nodes, by = {}, rows = {}, maxC = 0, maxR = 0, cell = {};
+    nodes.forEach(function (o) { by[o.id] = o; });
     nodes.forEach(function (o) {
-      var q = o.t === "q", tw = q ? 24 : 28, bw = q ? 30 : 34, bt = body(o, gl, f.glab);
-      o._tl = wrap(o.ti, tw); o._bl = bt ? wrap(bt, bw) : [];
-      o._h = PX * 2 + o._tl.length * TLH + (o._bl.length ? 4 + o._bl.length * LH : 0) + (q ? 18 : 0);
-      by[o.id] = o; rows[o.r] = Math.max(rows[o.r] || 0, o._h); maxC = Math.max(maxC, o.c); maxR = Math.max(maxR, o.r);
+      var q = o.t === "q", wIn = CW - (q ? 52 : 30), bt = body(o, gl, f.glab);
+      o._tl = wrapPx(o.ti, wIn - (o.link && !q ? 14 : 0), FT, true); o._bl = bt ? wrapPx(bt, wIn, FB, false) : [];
+      o._ch = []; var cx = 0, cr = 0; chips(o, by, opt).forEach(function (c) { var ls = wrapPx(c[0], wIn - 18, 14, true), w = Math.max.apply(null, ls.map(function (x) { return tw(x, 14, true); })) + 18; if (cx && cx + w > wIn) { cx = 0; cr += 1; } o._ch.push({ ls: ls, k: c[1], x: cx, r: cr, w: w }); cx += w + 6; });
+      var rh = []; o._ch.forEach(function (c) { rh[c.r] = Math.max(rh[c.r] || 0, 8 + c.ls.length * 16); }); var yy = 0; o._cy0 = rh.map(function (h) { var v = yy; yy += h + 5; return v; }); o._chH = yy;
+      o._h = PX * 2 + 18 + o._tl.length * TLH + (o._bl.length ? 6 + o._bl.length * LH : 0) + (yy ? 8 + yy : 0) + (q ? 8 : 0);
+      rows[o.r] = Math.max(rows[o.r] || 0, o._h); maxC = Math.max(maxC, o.c); maxR = Math.max(maxR, o.r); cell[o.r + "," + o.c] = o;
     });
-    var ry = [], y = M; for (var r = 0; r <= maxR; r++) { ry[r] = y; y += (rows[r] || 40) + GY; }
-    nodes.forEach(function (o) { o._x = ML + o.c * (CW + GX); o._w = CW; o._y = ry[o.r] + ((rows[o.r] || o._h) - o._h) / 2; o._cx = o._x + CW / 2; o._cy = o._y + o._h / 2; });
-    var loopR = nodes.some(function (o) { return o.nx.some(function (e) { return e[2] === "loop" && o.c === maxC; }); });
-    return { by: by, ry: ry, rh: rows, W: ML + M + (maxC + 1) * CW + maxC * GX + (loopR ? 24 : 0), H: y - GY + M, maxC: maxC };
-  }
-  /* Vòng lặp hồi sức: đường nét đứt đi ngược lên qua khe bên cạnh */
-  function loopPath(s, t) {
-    var left = t.c < s.c || (t.c === s.c && s.c === 0), gx, x1, x2;
-    if (left) { x1 = s._x; gx = t.c === s.c ? s._x - 14 : s._x - 14; x2 = t.c === s.c ? t._x : t._x + t._w; }
-    else { x1 = s._x + s._w; gx = s._x + s._w + 14; x2 = t.c === s.c ? t._x + t._w : t._x; }
-    var d = "M" + x1 + "," + s._cy + " H" + gx + " V" + t._cy + " H" + x2;
-    if (t.c === s.c && left) return { d: d, lx: gx - 4, ly: (s._cy + t._cy) / 2, rot: true, loop: true };
-    if (t.c === s.c) return { d: d, lx: gx + 4, ly: s._cy + 18, anc: "start", loop: true };
-    return { d: d, lx: left ? x2 + 8 : x2 - 8, ly: t._cy - 7, anc: left ? "start" : "end", loop: true };
-  }
-  function edgePath(L, s, t, e) {
-    if (e && e[2] === "loop") return loopPath(s, t);
-    if (t.r === s.r) { var lr = t.c > s.c; var x1 = lr ? s._x + s._w : s._x, x2 = lr ? t._x : t._x + t._w; return { d: "M" + x1 + "," + s._cy + " H" + x2, lx: (x1 + x2) / 2, ly: s._cy - 6, anc: "middle" }; }
-    var sb = s._y + s._h, rowBot = L.ry[s.r] + L.rh[s.r], y1 = rowBot + GY / 2, tTop = t._y;
-    var blocked = false; for (var k in L.by) { var o = L.by[k]; if (o !== s && o !== t && o.c === t.c && o.r > s.r && o.r < t.r) blocked = true; }
-    if (t.c === s.c && !blocked) return { d: "M" + s._cx + "," + sb + " V" + tTop, lx: s._cx + 6, ly: sb + 14, anc: "start" };
-    if (!blocked) return { d: "M" + s._cx + "," + sb + " V" + y1 + " H" + t._cx + " V" + tTop, lx: (s._cx + t._cx) / 2, ly: y1 - 5, anc: "middle" };
-    var lane = t.c > 0 ? t._x - GX / 2 : t._x + t._w + GX / 2, y2 = L.ry[t.r] - GY / 2;
-    return { d: "M" + s._cx + "," + sb + " V" + y1 + " H" + lane + " V" + y2 + " H" + t._cx + " V" + tTop, lx: (s._cx + lane) / 2, ly: y1 - 5, anc: "middle" };
+    // --- phân loại đường nối ---
+    var E = [], src = {}, ent = {}, lanes = {}, side = {}, strl = {};
+    function inCol(c, a, b) { for (var r = a + 1; r < b; r++) if (cell[r + "," + c]) return true; return false; }
+    function inRow(r, a, b) { for (var c = Math.min(a, b) + 1; c < Math.max(a, b); c++) if (cell[r + "," + c]) return true; return false; }
+    function lane(g, e) { (lanes[g] = lanes[g] || []).push(e); e.lane = g; }
+    nodes.forEach(function (o) { o.nx.forEach(function (x) {
+      var t = by[x[0]]; if (!t || x[2] === "hide") return; var e = { s: o, t: t, l: x[1] || "", k: x[2] };
+      if (x[2] === "loop" || t.r < o.r) { e.ty = "loop"; e.left = t.c < o.c || (t.c === o.c && o.c === 0); lane(e.left ? o.c : o.c + 1, e); }
+      else if (t.r === o.r) { if (inRow(o.r, o.c, t.c)) { e.ty = "under"; (src[o.r] = src[o.r] || {})[o.id] = 1; lane(t.c > o.c ? t.c : t.c + 1, e); } else { e.ty = "side"; } }
+      else if (t.c === o.c && !inCol(t.c, o.r, t.r)) e.ty = "str";
+      else { (src[o.r] = src[o.r] || {})[o.id] = 1; if (!inCol(t.c, o.r, t.r)) e.ty = "bend"; else { e.ty = "lane"; var g = t.c > o.c ? t.c : t.c < o.c ? t.c + 1 : (t.c === maxC && maxC > 0 ? t.c : t.c + 1); lane(g, e); (ent[t.r - 1] = ent[t.r - 1] || {})[t.id] = 1; } }
+      E.push(e);
+    }); });
+    // --- bề rộng khe cột: đủ cho nhãn ngang và các làn dọc ---
+    var gap = [], g; for (g = 0; g <= maxC + 1; g++) gap[g] = (g === 0 || g === maxC + 1) ? M : 56;
+    E.forEach(function (e) { if (e.ty === "side" && e.l && Math.abs(e.t.c - e.s.c) === 1) { e.ls = wrapPx(e.l, 104, FL2, true); var w = Math.max.apply(null, e.ls.map(function (x) { return tw(x, FL2, true); })) + 34, k = Math.max(e.s.c, e.t.c); gap[k] = Math.max(gap[k], w); } });
+    Object.keys(lanes).forEach(function (k) { var extra = lanes[k].length * 15 + 26; gap[k] = Math.max(gap[k], extra); var sideL = E.some(function (e) { return e.ty === "side" && Math.max(e.s.c, e.t.c) === +k; }); if (sideL) gap[k] += lanes[k].length * 15; });
+    var X = [], x = 0; for (var c = 0; c <= maxC; c++) { x += gap[c]; X[c] = x; x += CW; } var W = x + gap[maxC + 1];
+    function laneX(e) { var k = e.lane, i = lanes[k].indexOf(e), left = k === 0 ? 0 : X[k - 1] + CW; return left + 14 + i * 15; }
+    // --- nhãn và chiều cao khe hàng ---
+    nodes.forEach(function (o) { o._x = X[o.c]; o._w = CW; o._cx = o._x + CW / 2; });
+    var hT = {}; // số dòng nhãn lớn nhất trên vạch ngang của mỗi ô nguồn
+    E.forEach(function (e) {
+      if (e.ty === "bend" || e.ty === "lane" || e.ty === "under") { e.xe = e.ty === "bend" ? e.t._cx : laneX(e); var d = Math.abs(e.xe - e.s._cx); e.lw = Math.min(d - 14, CW + 10); if (e.l) e.ls = wrapPx(e.l, Math.max(70, e.lw), FL2, true); hT[e.s.id] = Math.max(hT[e.s.id] || 0, e.ls ? e.ls.length : 0); }
+      if (e.ty === "str" && e.l) { e.ls = wrapPx(e.l, CW / 2 - 12, FL2, true); strl[e.s.r] = Math.max(strl[e.s.r] || 0, e.ls.length); }
+    });
+    var RY = [], y = M, srcY = {}, entY = {}, r;
+    for (r = 0; r <= maxR; r++) {
+      RY[r] = y; y += rows[r] || 40; var y0 = y; y += 10;
+      Object.keys(src[r] || {}).map(function (id) { return by[id]; }).sort(function (a, b) { return a.c - b.c; }).forEach(function (o) { y += 8 + (hT[o.id] || 0) * 18; srcY[o.id] = y; });
+      if (strl[r]) y += 6 + strl[r] * 18; e0(r);
+      Object.keys(ent[r] || {}).forEach(function (id) { y += 12; entY[id] = y; });
+      y += 24; if (y - y0 < 52) y = y0 + 52;
+    }
+    function e0(rr) { E.forEach(function (e) { if (e.ty === "str" && e.s.r === rr && e.ls) e.ly = y - (e.ls.length - 1) * 18 - 2; }); }
+    nodes.forEach(function (o) { o._y = RY[o.r] + (rows[o.r] - o._h) / 2; o._cy = o._y + o._h / 2; });
+    function ed(o, right, yy) { var k = o.t === "q" ? 18 * Math.abs(yy - o._cy) / (o._h / 2) : 0; return right ? o._x + CW - k : o._x + k; } // mép ô tại độ cao yy (ô quyết định hình lục giác)
+    E.forEach(function (e) {
+      var s = e.s, t = e.t, sb = s._y + s._h, yy, xx, dir;
+      if (e.ty === "str") { e.d = "M" + s._cx + "," + sb + " V" + t._y; e.lx = s._cx + 9; e.anc = "start"; }
+      else if (e.ty === "side") { dir = t.c > s.c; var ym = Math.min(Math.max(s._cy, t._y + 14), t._y + t._h - 14), rv = E.some(function (g2) { return g2.ty === "side" && g2.s === t && g2.t === s; }); if (rv) ym = s._cy + (dir ? -15 : 15); var x1 = ed(s, dir, ym), x2 = ed(t, !dir, ym); e.dn = rv && !dir; e.d = "M" + x1 + "," + ym + " H" + x2; var np = (lanes[Math.max(s.c, t.c)] || []).length; e.lx = (x1 + x2) / 2 + (np ? np * 7 : 0); if (!e.ls && e.l) e.ls = [e.l]; if (e.ls) e.ly = e.dn ? ym + 20 : ym - 8 - (e.ls.length - 1) * 18; e.anc = "middle"; }
+      else if (e.ty === "loop") { xx = laneX(e); var ys = s._cy + s._h / 4, yt = t._cy + (t.c === s.c ? -t._h / 4 : t._h / 4), a = ed(s, !e.left, ys), b = ed(t, t.c === s.c ? !e.left : e.left, yt); e.d = "M" + a + "," + ys + " H" + xx + " V" + yt + " H" + b; if (e.l) { e.ls = [e.l]; e.rot = true; e.lx = xx - 5; e.ly = (s._cy + yt) / 2; } }
+      else { yy = srcY[s.id]; dir = e.xe > s._cx ? 1 : -1;
+        if (e.ty === "bend") e.d = "M" + s._cx + "," + sb + " V" + yy + " H" + e.xe + " V" + t._y;
+        else if (e.ty === "lane") e.d = "M" + s._cx + "," + sb + " V" + yy + " H" + e.xe + " V" + entY[t.id] + " H" + t._cx + " V" + t._y;
+        else e.d = "M" + s._cx + "," + sb + " V" + yy + " H" + e.xe + " V" + t._cy + " H" + (t.c > s.c ? t._x : t._x + CW);
+        if (e.ls) { var span = Math.abs(e.xe - s._cx), half = Math.min(span / 2, (CW + 40) / 2); e.lx = e.xe - dir * half; e.ly = yy - 7 - (e.ls.length - 1) * 18; e.anc = "middle"; } }
+    });
+    // --- nhãn tự tìm chỗ trống: không đè ô, đường khác hay nhãn khác ---
+    function seg(e) { var a = [], X0 = 0, Y0 = 0; e.d.replace(/([MHV])([^MHV]+)/g, function (m, c, v) { v = v.trim(); if (c === "M") { v = v.split(","); X0 = +v[0]; Y0 = +v[1]; } else if (c === "H") { a.push([Math.min(X0, +v), Y0, Math.max(X0, +v), Y0]); X0 = +v; } else { a.push([X0, Math.min(Y0, +v), X0, Math.max(Y0, +v)]); Y0 = +v; } }); return a; }
+    var SG = E.map(seg), done = [];
+    function box(e, lx, ly, anc) { var w = Math.max.apply(null, e.ls.map(function (q) { return tw(q, FL2, true); })), hh = e.ls.length * 18; if (e.rot) return [lx - 14, ly - w / 2, lx + 4, ly + w / 2]; var x0 = anc === "middle" ? lx - w / 2 : anc === "end" ? lx - w : lx; return [x0, ly - 14, x0 + w, ly + hh - 13]; }
+    function bad(bx) { var n0 = 0; function hit(q, p) { return q[0] - p < bx[2] && q[2] + p > bx[0] && q[1] - p < bx[3] && q[3] + p > bx[1]; } if (bx[0] < 2 || bx[2] > W - 2) n0 += 5; nodes.forEach(function (o) { if (hit([o._x, o._y, o._x + CW, o._y + o._h], 0)) n0 += 9; }); SG.forEach(function (S1) { S1.forEach(function (q) { if (hit(q, 2)) n0 += 3; }); }); done.forEach(function (q) { if (hit(q, 3)) n0 += 6; }); return n0; }
+    E.forEach(function (e) {
+      if (!e.ls) return; var C = [[e.lx, e.ly, e.anc]], k, hh = (e.ls.length - 1) * 18, s = e.s, t = e.t;
+      if (e.ty === "str") { var a = s._y + s._h + 16, b = t._y - 12 - hh; for (k = b; k >= a; k -= 6) { C.push([s._cx + 9, k, "start"]); C.push([s._cx - 9, k, "end"]); } }
+      else if (e.ty === "side") { [0, 6, 12, -6].forEach(function (d) { C.push([e.lx + d, e.ly, "middle"]); C.push([e.lx - d, e.ly, "middle"]); C.push([e.lx + d, e.dn ? e.ly : e.ly + hh + 30, "middle"]); C.push([e.lx - d, e.dn ? e.ly : e.ly + hh + 30, "middle"]); }); }
+      else if (e.rot) { var y1 = Math.min(s._cy, t._cy), y2 = Math.max(s._cy, t._cy); for (k = y1 + 50; k < y2 - 50; k += 14) { C.push([e.lx, k, "middle"]); C.push([e.lx + 19, k, "middle"]); } }
+      else { var lo = Math.min(s._cx, e.xe), hi2 = Math.max(s._cx, e.xe); for (k = 0; k <= 20; k++) { C.push([lo + (hi2 - lo) * k / 20, e.ly, "middle"]); C.push([lo + (hi2 - lo) * k / 20, e.ly + hh + 26, "middle"]); } }
+      var best = null; C.some(function (c) { var bx = box(e, c[0], c[1], c[2]), v = bad(bx); if (!best || v < best[0]) best = [v, c, bx]; return v === 0; });
+      e.lx = best[1][0]; e.ly = best[1][1]; e.anc = best[1][2]; done.push(best[2]);
+    });
+    return { by: by, E: E, W: W, H: y - 24 + M - 18, maxC: maxC };
   }
   function svg(f, opt) {
-    opt = opt || {}; var L = layout(f, opt.gl), cur = opt.cur, path = opt.path || [], full = opt.full !== false, H = opt.hints || {}, z = opt.zoom || 1;
-    var on = {}; path.concat(cur ? [cur] : []).forEach(function (x) { on[x] = 1; });
-    var nxt = {}; if (cur && L.by[cur]) L.by[cur].nx.forEach(function (e) { nxt[e[0]] = 1; });
-    var s = '<svg class="flsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + L.W + " " + L.H + '" width="' + Math.round(L.W * z) + '" height="' + Math.round(L.H * z) + '" role="img" aria-label="' + esc(f.n) + '"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker></defs>';
-    var lab = "";
-    f.nodes.forEach(function (o) { o.nx.forEach(function (e) { var t = L.by[e[0]]; if (!t || e[2] === "hide") return; var p = edgePath(L, o, t, e), hot = !full && on[o.id] && (on[t.id] || (o.id === cur && nxt[t.id])), dim = !full && !hot;
-      s += '<path d="' + p.d + '" fill="none" stroke="' + (hot ? "#0f766e" : "#475569") + '" stroke-width="' + (hot ? 3 : 1.6) + '" marker-end="url(#' + (hot ? "ahh" : "ah") + ')"' + (p.loop ? ' stroke-dasharray="7 5"' : "") + ' opacity="' + (dim ? 0.3 : 1) + '"/>';
-      if (e[1]) lab += '<text x="' + p.lx + '" y="' + p.ly + '"' + (p.rot ? ' transform="rotate(-90 ' + p.lx + " " + p.ly + ')" text-anchor="middle"' : "") + ' font-size="12.5" font-weight="800"' + (p.rot ? "" : ' text-anchor="' + p.anc + '"') + ' fill="' + (/^Có/.test(e[1]) ? "#047857" : /^Không/.test(e[1]) ? "#b91c1c" : "#334155") + '" opacity="' + (dim ? 0.35 : 1) + '" paint-order="stroke" stroke="#fff" stroke-width="4">' + esc(e[1]) + "</text>"; }); });
+    opt = opt || {}; var L = layout(f, opt.gl, opt), cur = opt.cur, path = (opt.path || []).concat(cur ? [cur] : []), z = opt.zoom || 1, pair = {}, on = {};
+    if (opt.trail !== false) path.forEach(function (id, i) { on[id] = 1; if (i) pair[path[i - 1] + ">" + id] = 1; });
+    var id = "m" + (opt.uid || "a"), s = '<svg class="flsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + Math.round(L.W) + " " + Math.round(L.H) + '" width="' + Math.round(L.W * z) + '" height="' + Math.round(L.H * z) + '" role="img" aria-label="' + esc(f.n) + '"><defs>' + ["", "h"].map(function (k) { return '<marker id="' + id + k + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="' + (k ? 5 : 8) + '" markerHeight="' + (k ? 5 : 8) + '" orient="auto-start-reverse"><path class="fa' + k + '" d="M0,0 L10,5 L0,10 z"/></marker>'; }).join("") + "</defs>", lab = "", hot = "";
+    L.E.forEach(function (e) { var h = pair[e.s.id + ">" + e.t.id], p = '<path class="fe' + (h ? " hot" : "") + '" d="' + e.d + '" fill="none" marker-end="url(#' + id + (h ? "h" : "") + ')"' + (e.ty === "loop" ? ' stroke-dasharray="8 6"' : "") + "/>"; if (h) hot += p; else s += p;
+      if (e.ls) { var cl = /^Có/.test(e.l) ? "y" : /^Không/.test(e.l) ? "n" : "o"; e.ls.forEach(function (x, i) { lab += '<text class="fl ' + cl + '" x="' + e.lx + '" y="' + (e.ly + i * 18) + '"' + (e.rot ? ' transform="rotate(-90 ' + e.lx + " " + e.ly + ')" text-anchor="middle"' : ' text-anchor="' + e.anc + '"') + ' font-size="' + FL2 + '" font-weight="800">' + esc(x) + "</text>"; }); } });
+    s += hot;
     f.nodes.forEach(function (o) {
-      var c = COL[o.t] || COL.tx, x = o._x, y = o._y, w = o._w, h = o._h, isC = o.id === cur, dim = !full && !on[o.id] && !nxt[o.id];
-      s += '<g class="fn" data-fn="' + o.id + '" tabindex="0" role="button" aria-label="' + esc(o.ti) + '" opacity="' + (dim ? 0.35 : 1) + '" style="cursor:pointer">';
-      if (o.t === "q") s += '<polygon points="' + [x + 16, y, x + w - 16, y, x + w, y + h / 2, x + w - 16, y + h, x + 16, y + h, x, y + h / 2].join(",") + '" fill="' + c[0] + '" stroke="' + (isC ? "#0f766e" : c[1]) + '" stroke-width="' + (isC ? 4 : 2) + '"/>';
-      else s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.t === "start" ? 22 : 10) + '" fill="' + c[0] + '" stroke="' + (isC ? "#0f766e" : c[1]) + '" stroke-width="' + (isC ? 4 : 2) + '"/>';
-      var ty = y + PX + 13;
-      o._tl.forEach(function (ln) { s += '<text x="' + (x + w / 2) + '" y="' + ty + '" text-anchor="middle" font-size="15" font-weight="800" fill="' + c[2] + '">' + esc(ln) + "</text>"; ty += TLH; });
-      if (o._bl.length) { ty += 2; o._bl.forEach(function (ln) { s += '<text x="' + (x + w / 2) + '" y="' + ty + '" text-anchor="middle" font-size="13" fill="' + c[2] + '">' + esc(ln) + "</text>"; ty += LH; }); }
-      var tags = [];
-      if (o.ctx && H[o.ctx]) tags.push(["BN: " + H[o.ctx], "#0f766e"]);
-      if ((opt.red || {})[o.id]) tags.push(["⚠ thuốc", "#dc2626"]);
-      if (o.dr.length) tags.push(["💊 " + o.dr.length, "#475569"]);
-      o.nx.forEach(function (e) { if (e[2] === "hide" && L.by[e[0]]) tags.push(["→ " + (e[1] || L.by[e[0]].ti), "#64748b"]); });
-      var tx0 = x + 6; tags.forEach(function (tg) { var tw = tg[0].length * 6.6 + 10; s += '<rect x="' + tx0 + '" y="' + (y + h - 2) + '" width="' + tw + '" height="17" rx="8" fill="' + tg[1] + '"/><text x="' + (tx0 + tw / 2) + '" y="' + (y + h + 10) + '" font-size="10.5" font-weight="700" text-anchor="middle" fill="#fff">' + esc(tg[0]) + "</text>"; tx0 += tw + 4; });
-      if (o.link) s += '<text x="' + (x + w - 8) + '" y="' + (y + 14) + '" text-anchor="end" font-size="13" fill="' + c[1] + '">↗</text>';
+      var x = o._x, y = o._y, w = o._w, h = o._h, isC = o.id === cur, q = o.t === "q", cx = x + w / 2;
+      function shape(k, cls) { return q ? '<polygon class="' + cls + '" points="' + [x + 18 - k / 2, y - k, x + w - 18 + k / 2, y - k, x + w + k, y + h / 2, x + w - 18 + k / 2, y + h + k, x + 18 - k / 2, y + h + k, x - k, y + h / 2].join(",") + '"/>' : '<rect class="' + cls + '" x="' + (x - k) + '" y="' + (y - k) + '" width="' + (w + 2 * k) + '" height="' + (h + 2 * k) + '" rx="' + ((o.t === "start" ? 24 : 12) + k) + '"/>'; }
+      s += '<g class="fn t-' + o.t + (isC ? " cur" : "") + (on[o.id] ? " on" : "") + '" data-fn="' + o.id + '" tabindex="0" role="button" aria-label="' + esc(TYPE[o.t] + ": " + o.ti) + '">' + (isC ? shape(6, "halo") : "") + shape(0, "bx");
+      var ty = y + PX + (q ? 4 : 0) + 10;
+      s += '<text class="ty" x="' + cx + '" y="' + ty + '" text-anchor="middle" font-size="14" font-weight="800">' + (isC ? "● ĐANG XEM · " : on[o.id] ? "✓ " : "") + TYPE[o.t].toUpperCase() + "</text>"; ty += 8;
+      o._tl.forEach(function (ln) { ty += TLH; s += '<text class="ti" x="' + cx + '" y="' + (ty - 5) + '" text-anchor="middle" font-size="' + FT + '" font-weight="800">' + esc(ln) + "</text>"; });
+      if (o._bl.length) { ty += 6; o._bl.forEach(function (ln) { ty += LH; s += '<text class="bo" x="' + cx + '" y="' + (ty - 6) + '" text-anchor="middle" font-size="' + FB + '" font-weight="500">' + hi(ln).map(function (z2) { return z2[1] ? '<tspan class="hl" font-weight="800">' + esc(z2[0]) + "</tspan>" : esc(z2[0]); }).join("") + "</text>"; }); }
+      if (o._ch.length) { ty += 8; var rw = []; o._ch.forEach(function (c) { rw[c.r] = c.x + c.w; }); o._ch.forEach(function (c) { var bx = cx - rw[c.r] / 2 + c.x, by2 = ty + o._cy0[c.r]; s += '<rect class="ck ' + c.k + '" x="' + bx + '" y="' + by2 + '" width="' + c.w + '" height="' + (8 + c.ls.length * 16) + '" rx="11"/>' + c.ls.map(function (ln, i) { return '<text class="ct ' + c.k + '" x="' + (bx + c.w / 2) + '" y="' + (by2 + 16 + i * 16) + '" text-anchor="middle" font-size="14" font-weight="700">' + esc(ln) + "</text>"; }).join(""); }); }
+      if (o.link) s += '<text class="ty" x="' + (x + w - (q ? 26 : 12)) + '" y="' + (y + 22) + '" text-anchor="end" font-size="16" font-weight="800">↗</text>';
       s += "</g>";
     });
-    return s + lab + "</svg>";
+    var tail = lab + "</svg>";
+    if (opt && opt.pageH) { // bản in: cắt theo khe giữa các hàng để chữ đủ lớn, không cắt ngang ô
+      var cuts = [0], y0 = 0, lim = opt.pageH(L.W);
+      while (L.H - y0 > lim) { var y1 = 0; for (var yy = y0 + lim; yy > y0 + 120; yy -= 4) { if (!f.nodes.some(function (o) { return o._y - 3 < yy && o._y + o._h + 3 > yy; })) { y1 = yy; break; } } if (!y1) y1 = y0 + lim; cuts.push(y1); y0 = y1; }
+      var hd = s.slice(0, s.indexOf(">") + 1), inner = s.slice(hd.length) + tail; return cuts.map(function (a, i) { var hh = (cuts[i + 1] || L.H) - a; return '<div class="prpg">' + hd.replace(/viewBox="[^"]*"/, 'viewBox="0 ' + a + " " + L.W + " " + hh + '"').replace(/ width="[^"]*"/, ' width="' + (L.W * opt.mm(L.W)).toFixed(1) + 'mm"').replace(/ height="[^"]*"/, ' height="' + (hh * opt.mm(L.W)).toFixed(1) + 'mm"') + inner + '<div class="note">' + esc(f.n) + " · phần " + (i + 1) + "/" + cuts.length + "</div></div>"; }).join("");
+    }
+    return s + tail;
   }
 
   /* Gợi ý theo dữ liệu đã nhập (không tự quyết định) */
@@ -9175,7 +9350,7 @@ body.ccp .toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
     if (hr !== null && hr >= 150) return ["tachy", "Nhịp nhanh"];
     return null;
   }
-  CCP.flowUI = { body: body, glName: glName, layout: layout, svg: svg, hints: hints, flags: flags, pick: pick };
+  CCP.flowUI = { TYPE: TYPE, hi: hiHtml, remeasure: remeasure, esc: esc, body: body, glName: glName, layout: layout, svg: svg, hints: hints, flags: flags, pick: pick };
 })(typeof window !== "undefined" ? window : globalThis);
 
 </script>
@@ -9607,7 +9782,7 @@ body.ccp .toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
   function closeDrawers() { $(".nav").classList.remove("open"); $(".side").classList.remove("open"); $(".scrim").classList.remove("on"); }
 
   /* ---------- Thanh bên trái ---------- */
-  var TOOLS = [["home", "Trang chủ", "home"], ["em", "Cấp cứu nhanh", "siren"], ["drugs", "Thư viện thuốc", "pill"], ["iv", "Tính liều truyền TM", "syringe"], ["flow", "Sơ đồ xử trí rối loạn nhịp", "siren"], ["sc", "Thang điểm lâm sàng", "gauge"], ["learn", "Học tập", "cap"], ["fav", "Yêu thích & lịch sử", "mark"], ["refs", "Nguồn hướng dẫn", "file"]];
+  var TOOLS = [["home", "Trang chủ", "home"], ["em", "Cấp cứu nhanh", "siren"], ["drugs", "Thư viện thuốc", "pill"], ["iv", "Tính liều truyền TM", "syringe"], ["flow", "Sơ đồ xử trí", "siren"], ["sc", "Thang điểm lâm sàng", "gauge"], ["learn", "Học tập", "cap"], ["fav", "Yêu thích & lịch sử", "mark"], ["refs", "Nguồn hướng dẫn", "file"]];
   var NAVC = ST.get("navc", {}); // trạng thái thu gọn nhóm bệnh
   function dzTabs(d) {
     var tabs = TABS.filter(function (t) { if (t[0] === "pt" && d.nopt) return false; if (t[0] === "pt" || t[0] === "mm" || t[0] === "ref") return true; if (t[0] === "cmp") return !!d.cmp; if (t[0] === "inf") return !!CCP.inf.map[d.id]; return !!(d.tabs && d.tabs[t[0]]); });
@@ -9676,7 +9851,7 @@ body.ccp .toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 
   }
   function legend() { return '<div class="legend"><span class="tag red">Cấp cứu</span><span class="tag orange">Nguy cơ cao</span><span class="tag blue">Chẩn đoán & theo dõi</span><span class="tag green">Phù hợp điều kiện đã chọn</span><span class="tag gray">Không phù hợp / chưa đủ dữ kiện</span></div>'; }
-  var AUTHOR = "ThS. BS. Thái Trần Phúc Thiện", APPNAME = "CARDIOLOGY CLINICAL PRO 2026", APPVER = "V41.3";
+  var AUTHOR = "ThS. BS. Thái Trần Phúc Thiện", APPNAME = "CARDIOLOGY CLINICAL PRO 2026", APPVER = "V42.0";
   function intro() { return '<section class="intro"><div class="ib1"><div class="in-n">' + APPNAME + ' – ' + APPVER + '</div><div class="in-a">Tác giả: ' + AUTHOR + '</div></div><h4>Giới thiệu phần mềm</h4><p>Công cụ hỗ trợ lựa chọn phác đồ tim mạch tương tác theo hướng dẫn ESC và AHA/ACC: chọn bệnh → nhập thông số cần thiết → nhận phác đồ cá thể hóa gồm thuốc cụ thể (hàm lượng, số viên/ống, đường dùng, số lần/ngày, thời gian), liều điều chỉnh theo tuổi, cân nặng, CrCl/eGFR và tốc độ truyền tĩnh mạch tính sẵn. Phần mềm không lưu thông tin định danh bệnh nhân và chỉ hỗ trợ quyết định lâm sàng.</p></section>'; }
   function disc() { return '<p class="disc">Phần mềm chỉ hỗ trợ học tập và tham khảo quyết định lâm sàng, không thay thế đánh giá của bác sĩ. Nội dung, liều thuốc và công thức tính phải được kiểm chứng độc lập với hướng dẫn gốc, tờ hướng dẫn sử dụng thuốc và quy trình của bệnh viện trước khi áp dụng. Không nhập thông tin định danh bệnh nhân — dữ liệu lâm sàng chỉ tồn tại trong phiên làm việc và không được lưu.</p><p class="auth-f">' + APPNAME + ' – ' + APPVER + ' · Tác giả: ' + AUTHOR + '</p>'; }
 
@@ -9829,32 +10004,75 @@ body.ccp .toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
   function fmtN(v, st) { return st < 1 ? (+v).toFixed(1).replace(".", ",") : String(Math.round(v)); }
   function multi(key, list, lbl) { var cur = S.P[key] || []; return "<h4>" + lbl + '</h4><div class="opt">' + list.map(function (o) { return '<button data-pm="' + key + '" data-v="' + o[0] + '" class="' + (cur.indexOf(o[0]) >= 0 ? "on" : "") + '">' + o[1] + "</button>"; }).join("") + "</div>"; }
   /* ===== V37 — SƠ ĐỒ XỬ TRÍ RỐI LOẠN NHỊP ===== */
-  S.fl = { id: "tachy", cur: "s", hist: [], full: true, z: 1, auto: true };
+  S.fl = { id: "tachy", cur: "s", hist: [], mode: ST.get("flm", "all"), z: 1, auto: true, ans: {}, fs: false, qf: "now" };
+  if (["all", "step", "quick"].indexOf(S.fl.mode) < 0) S.fl.mode = "all";
   function flModule() { return S.dz && dz(S.dz) ? (CCP.plans.group[S.dz] || S.dz) : null; }
   function flPN() { return CCP.ecg ? CCP.ecg.norm(S.P) : S.P; }
   function flRed(f, P) { var r = {}; f.nodes.forEach(function (o) { if (o.dr.some(function (k) { return CCP.flowUI.flags(k, P, flModule()).some(function (x) { return x[0] === "red"; }); })) r[o.id] = 1; }); return r; }
   function flHasP() { return ["hr", "sbp", "ef", "k", "qrs", "ecgr", "hmod"].some(function (k) { return S.P[k] != null && S.P[k] !== ""; }) || (S.P.cdx || []).length; }
-  function flowView() {
-    var FL = CCP.flows, F = FL.F, f = F[S.fl.id], P = flPN(), H = CCP.flowUI.hints(P, flModule()), node = null;
-    f.nodes.forEach(function (o) { if (o.id === S.fl.cur) node = o; }); node = node || f.nodes[0];
-    var h = '<div class="ct flv"><div class="ttl"><div><h2>Sơ đồ xử trí và điều trị rối loạn nhịp tim</h2><div class="en">Chạm vào ô để xem chi tiết · chạm thuốc để xem liều, cách pha · ' + FL.ver + " · cập nhật " + FL.upd + "</div></div></div>";
-    if (flHasP()) { var ctxs = []; if (S.P.hr) ctxs.push("tần số " + S.P.hr); if (S.P.sbp) ctxs.push("HA " + S.P.sbp + (S.P.dbp ? "/" + S.P.dbp : "")); if (S.P.ef) ctxs.push("LVEF " + S.P.ef + "%"); if (S.P.k) ctxs.push("K⁺ " + S.P.k); if (S.P.ecgr && CCP.ecg) ctxs.push("ECG: " + CCP.ecg.LBL[S.P.ecgr]); if (S.P.dbp && !S.P.sbp) ctxs.push("HATTr " + S.P.dbp); if (S.P.hmod) { var HM = { none: "không có tổn thương cơ quan đích cấp", malignant: "THA ác tính/TMA/AKI", enceph: "bệnh não do THA", strokeNo: "đột quỵ TMN không tiêu sợi huyết", strokeLysis: "đột quỵ TMN có tái tưới máu", ich: "xuất huyết não", acs: "HCVC", ape: "phù phổi cấp", dissection: "bóc tách ĐMC", preecl: "tiền sản giật/sản giật", pheo: "u tủy thượng thận" }; ctxs.push("bệnh cảnh: " + (HM[S.P.hmod] || S.P.hmod)); } h += '<div class="pi blue noprint">Đang dùng dữ liệu đã nhập: ' + ctxs.join(", ") + (H.lowef === "Có" ? ' · <b>bối cảnh suy tim/LVEF giảm → cảnh báo thuốc giảm co bóp</b>' : "") + ". Gợi ý “BN: …” trên ô quyết định chỉ để tham khảo — bác sĩ quyết định.</div>"; }
-    // Thư viện
-    h += '<details class="fllib noprint"' + (S.fl.lib ? " open" : "") + '><summary>Thư viện sơ đồ (' + Object.keys(F).length + ' sơ đồ) — đang mở: <b>' + f.n + "</b></summary>" + FL.IDX.map(function (g) { return '<div class="flg"><div class="note">' + g[0] + '</div><div class="opt">' + g[1].map(function (x) { return '<button data-fl="' + x[0] + '" data-fln="' + x[1] + '" class="' + (S.fl.id === x[0] && S.fl.cur === x[1] ? "on" : "") + '">' + x[2] + "</button>"; }).join("") + "</div></div>"; }).join("") + "</details>";
-    // Thanh công cụ
-    h += '<div class="fltb noprint"><button class="ib" data-flback="1"' + (S.fl.hist.length ? "" : " disabled") + '>' + ic("left") + 'Quay lại</button><button class="ib" data-flhome="1">Bước đầu</button><button class="ib" data-flfull="1">' + (S.fl.full ? "Đi từng bước" : "Xem toàn bộ") + '</button><button class="ib" data-flz="-">−</button><button class="ib" data-flz="fit">Vừa màn hình</button><button class="ib" data-flz="+">+</button><button class="ib" data-print="1">In / PDF</button></div>';
-    var fsrc = f.srcv ? (S.gl === "aha" ? f.srcv.aha : S.gl === "esc" ? f.srcv.erc : f.srcv.aha + " | " + f.srcv.erc) : f.src;
-    h += '<h3 class="flh">' + f.n + '</h3><div class="note">Nguồn: ' + fsrc + " · phiên bản " + f.ver + "</div>";
-    if (f.gls) h += '<div class="flgl noprint"><span>Đang hiển thị: <b>' + CCP.flowUI.glName(S.gl, f.glab) + '</b></span><div class="seg"><button data-g="esc" class="' + (S.gl === "esc" ? "on" : "") + '">' + ((f.glab || {}).erc || "ERC") + '</button><button data-g="aha" class="' + (S.gl === "aha" ? "on" : "") + '">' + ((f.glab || {}).aha || "AHA") + '</button><button data-g="both" class="' + (S.gl === "both" ? "on" : "") + '">So sánh</button></div></div><div class="note printonly">Theo: ' + CCP.flowUI.glName(S.gl, f.glab) + "</div>";
-    h += '<div class="flwrap" id="flwrap">' + CCP.flowUI.svg(f, { cur: node.id, path: S.fl.hist, full: S.fl.full, hints: H, zoom: S.fl.z, red: flRed(f, P), gl: S.gl }) + "</div>";
-    h += '<div class="fllegend note"><span class="lg lg-assess"></span>Đánh giá <span class="lg lg-q"></span>Câu hỏi quyết định <span class="lg lg-tx"></span>Điều trị <span class="lg lg-warn"></span>Cảnh báo <span class="lg lg-em"></span>Cấp cứu</div>';
-    // Thẻ bước hiện tại
-    h += '<div class="flstep fs-' + node.t + '" id="flstep"><div class="fsh">' + (node.t === "q" ? "Câu hỏi quyết định" : { start: "Bắt đầu", assess: "Đánh giá", tx: "Điều trị", warn: "Cảnh báo", em: "Cấp cứu", end: "Kết thúc / theo dõi" }[node.t]) + "</div><h4>" + node.ti + "</h4>" + (function () { var bt = CCP.flowUI.body(node, S.gl, f.glab); return bt ? "<p>" + bt.replace(/\n/g, "<br>") + "</p>" : ""; })() + (node.d ? '<p class="note">' + node.d + "</p>" : "") + (node.cor ? '<p class="note">Khuyến cáo: ' + node.cor + "</p>" : "");
+  function flSvg(f, P, H, extra) { return CCP.flowUI.svg(f, Object.assign({ cur: S.fl.cur, path: S.fl.hist, trail: S.fl.mode === "step", hints: H, zoom: S.fl.z, red: flRed(f, P), gl: S.gl }, extra || {})); }
+  function flCanvas(f, P, H, id, uid) {
+    return '<div class="flcv"><div class="flwrap" id="' + id + '" tabindex="0" aria-label="Sơ đồ, kéo để di chuyển, chụm hai ngón để phóng">' + flSvg(f, P, H, { uid: uid }) + '</div><div class="flzb noprint"><button data-flz="+" aria-label="Phóng to">+</button><button data-flz="-" aria-label="Thu nhỏ">−</button><button data-flz="fit" aria-label="Vừa màn hình">' + FLIC.fit + "</button>" + (id === "flfw" ? "" : '<button data-flfs="1" aria-label="Toàn màn hình">' + FLIC.fs + "</button>") + "</div></div>";
+  }
+  var FLIC = { fit: '<svg viewBox="0 0 24 24" class="i" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 12h8M8 12l2-2M8 12l2 2M16 12l-2-2M16 12l-2 2"/></svg>', fs: '<svg viewBox="0 0 24 24" class="i" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>', re: '<svg viewBox="0 0 24 24" class="i" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2.3 6.3M4 5v6h6"/></svg>', more: '<svg viewBox="0 0 24 24" class="i" fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>' };
+  function flDrugBtn(k, P) { var d = CCP.flows.FD[k], fl = CCP.flowUI.flags(k, P, flModule()), red = fl.some(function (x) { return x[0] === "red"; }); return '<button class="fldb' + (d.av === "no" ? " na" : "") + (red ? " bad" : "") + '" data-fld="' + k + '"><b>' + d.n + "</b>" + (d.av === "no" ? ' <span class="tag gray">BV không có</span>' : "") + (red ? ' <span class="tag red">⚠ chống chỉ định</span>' : fl.some(function (x) { return x[0] === "orange"; }) ? ' <span class="tag orange">thận trọng</span>' : "") + "</button>"; }
+  // Thẻ của một ô — dùng chung cho cả ba chế độ
+  function flCard(f, node, P, H, id) {
+    var step = S.fl.mode === "step", h = '<div class="flstep fs-' + node.t + '"' + (id ? ' id="' + id + '"' : "") + '><div class="fsh">' + (step ? "Bước " + (S.fl.hist.length + 1) + " · " : "") + CCP.flowUI.TYPE[node.t] + "</div><h4>" + node.ti + "</h4>";
+    if (S.gl === "both" && node.bv && node.bv.aha && node.bv.erc) h += (node.b ? "<p>" + CCP.flowUI.hi(node.b) + "</p>" : "") + flCmp(f, node, "c");
+    else { var bt = CCP.flowUI.body(node, S.gl, f.glab); if (bt) h += "<p>" + CCP.flowUI.hi(bt) + "</p>"; }
+    h += (node.d ? '<p class="note">' + node.d + "</p>" : "") + (node.cor ? '<p class="note">Khuyến cáo: ' + node.cor + "</p>" : "");
     if (node.ctx && H[node.ctx]) h += '<div class="pi blue">Theo dữ liệu đã nhập: <b>' + H[node.ctx] + "</b> (tham khảo)</div>";
-    if (node.dr.length) h += '<div class="fldr">' + node.dr.map(function (k) { var d = FL.FD[k], fl = CCP.flowUI.flags(k, P, flModule()), red = fl.some(function (x) { return x[0] === "red"; }); return '<button class="fldb' + (d.av === "no" ? " na" : "") + (red ? " bad" : "") + '" data-fld="' + k + '">' + d.n + (d.av === "no" ? ' <span class="tag gray">BV không có</span>' : "") + (red ? ' <span class="tag red">⚠ chống chỉ định</span>' : fl.some(function (x) { return x[0] === "orange"; }) ? ' <span class="tag orange">thận trọng</span>' : "") + "</button>"; }).join("") + "</div>";
-    if (node.nx.length) h += '<div class="flnx">' + node.nx.map(function (e) { var t = null; f.nodes.forEach(function (o) { if (o.id === e[0]) t = o; }); return '<button class="flnb' + (node.ctx && H[node.ctx] && e[1] && e[1].indexOf(H[node.ctx].replace("?", "")) === 0 ? " sug" : "") + '" data-flnext="' + e[0] + '">' + (e[1] ? "<b>" + e[1] + "</b> → " : "Tiếp → ") + t.ti + "</button>"; }).join("") + "</div>";
-    if (node.link) { var lk = node.link; h += /^dz:/.test(lk) ? '<button class="flnb lk" data-dz="' + lk.slice(3) + '" data-tab="' + ((dz(lk.slice(3)) || {}).nopt ? 'med">Mở bài giảng' : 'pt">Mở phác đồ cá thể hóa') + ' ↗</button>' : '<button class="flnb lk" data-fl="' + lk + '" data-fln="s">Mở sơ đồ: ' + FL.F[lk].n + " ↗</button>"; }
-    h += "</div>";
+    if (node.dr.length) h += '<div class="fldr">' + node.dr.map(function (k) { return flDrugBtn(k, P); }).join("") + "</div>";
+    if (node.nx.length) h += '<div class="flnx' + (node.t === "q" ? " yn" : "") + '">' + node.nx.map(function (e) { var t = flN(f, e[0]), cl = /^Có/.test(e[1] || "") ? " y" : /^Không/.test(e[1] || "") ? " n" : "", was = S.fl.ans[node.id] === e[0]; return '<button class="flnb' + cl + (was ? " was" : "") + (node.ctx && H[node.ctx] && e[1] && e[1].indexOf(H[node.ctx].replace("?", "")) === 0 ? " sug" : "") + '" data-flnext="' + e[0] + '">' + (e[1] ? "<b>" + e[1] + "</b> " : "<b>Tiếp</b> ") + "<span>→ " + t.ti.replace(/\n/g, " ") + "</span>" + (was ? '<small>✓ đã chọn lần trước</small>' : "") + "</button>"; }).join("") + "</div>";
+    else if (step) h += '<div class="flend"><b>Hết nhánh này.</b> <button class="ib" data-flhome="1">Làm lại từ đầu</button></div>';
+    if (node.link) { var lk = node.link; h += /^dz:/.test(lk) ? '<button class="flnb lk" data-dz="' + lk.slice(3) + '" data-tab="' + ((dz(lk.slice(3)) || {}).nopt ? 'med">Mở bài giảng' : 'pt">Mở phác đồ cá thể hóa') + ' ↗</button>' : '<button class="flnb lk" data-fl="' + lk + '" data-fln="s">Mở sơ đồ: ' + CCP.flows.F[lk].n + " ↗</button>"; }
+    return h + "</div>";
+  }
+  // So sánh hai hướng dẫn: tô phần khác nhau; máy tính hai cột, điện thoại chuyển tab
+  function flDiff(a, b) { var N = function (s) { return s.toLowerCase().replace(/[.,;:()·]/g, ""); }, set = {}; b.split(/\s+/).forEach(function (w) { set[N(w)] = 1; }); return CCP.flowUI.esc(a).split(/(\s+)/).map(function (w) { return /^\s+$/.test(w) ? (/\n/.test(w) ? "<br>" : " ") : N(w) && !set[N(CCP.flowUI.esc(w) === w ? w : w.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"))] ? "<mark>" + w + "</mark>" : w; }).join("").replace(/<\/mark>( )<mark>/g, " "); }
+  function flCmp(f, o, uid) { var L = { aha: (f.glab || {}).aha || "AHA 2025", erc: (f.glab || {}).erc || "ERC 2025" }, k = S.fl.ct || "erc"; return '<div class="flcmp" data-show="' + k + '"><div class="flct noprint"><button data-flct="erc" class="' + (k === "erc" ? "on" : "") + '">' + L.erc + '</button><button data-flct="aha" class="' + (k === "aha" ? "on" : "") + '">' + L.aha + '</button></div><div class="flc2"><div class="cE"><b>' + L.erc + "</b><p>" + (o.bv.erc ? flDiff(o.bv.erc, o.bv.aha || "") : "—") + '</p></div><div class="cA"><b>' + L.aha + "</b><p>" + (o.bv.aha ? flDiff(o.bv.aha, o.bv.erc || "") : "—") + "</p></div></div></div>"; }
+  function flCmpAll(f) {
+    var N = f.nodes.filter(function (o) { return o.bv; }); if (!N.length) return "";
+    return '<section class="flcs"><h4 class="flh2">Khác nhau giữa hai hướng dẫn (' + N.length + ' ô)</h4><p class="note">Chữ tô nền là phần chỉ có ở hướng dẫn đó. Tô tự động theo từ ngữ, không phải nhận định chuyên môn.</p>' + (f.srcv ? '<p class="note">Nguồn: ' + f.srcv.erc + " | " + f.srcv.aha + "</p>" : "") + N.map(function (o) { return '<div class="flci"><button class="flcit" data-fn="' + o.id + '">' + o.ti.replace(/\n/g, " ") + "</button>" + (o.b ? '<p class="note">Chung: ' + CCP.flowUI.hi(o.b) + "</p>" : "") + flCmp(f, o, o.id) + "</div>"; }).join("") + "</section>";
+  }
+  // Chế độ tra cứu cấp cứu nhanh: danh sách dọc, hành động trước, thuốc kèm liều ngay trên thẻ
+  function flQuick(f, P) {
+    var into = {}; f.nodes.forEach(function (o) { o.nx.forEach(function (e) { (into[e[0]] = into[e[0]] || []).push(o.t === "q" ? o.ti.replace(/\n/g, " ") + (e[1] ? " → <b>" + e[1] + "</b>" : "") : (e[1] ? "<b>" + e[1] + "</b> · " : "") + "sau: " + o.ti.replace(/\n/g, " ")); }); });
+    var by = function (ts) { return f.nodes.filter(function (o) { return ts.indexOf(o.t) >= 0; }).sort(function (a, b) { return a.r - b.r || a.c - b.c; }); };
+    var sets = { now: by(["em"]), tx: by(["tx"]), warn: by(["warn"]), all: by(["start", "assess", "q", "em", "tx", "warn", "end"]) }, keys = []; f.nodes.forEach(function (o) { o.dr.forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); }); });
+    var tabs = [["now", "Làm ngay", sets.now.length], ["drug", "Thuốc & liều", keys.length], ["tx", "Điều trị", sets.tx.length], ["warn", "Cảnh báo", sets.warn.length], ["all", "Tất cả ô", sets.all.length]].filter(function (x) { return x[2]; }), q = S.fl.qf; if (!tabs.some(function (x) { return x[0] === q; })) q = tabs[0][0];
+    var dl = function (k) { var d = CCP.flows.FD[k], fl = CCP.flowUI.flags(k, P, flModule()).filter(function (x) { return x[0] === "red" || x[0] === "orange"; }), gd = S.gl === "aha" ? d.aha : S.gl === "esc" ? d.erc : ""; return '<button class="fqd' + (d.av === "no" ? " na" : "") + '" data-fld="' + k + '"><b>' + d.n + "</b>" + (d.av === "no" ? ' <span class="tag gray">BV không có</span>' : d.av === "u" ? ' <span class="tag orange">BV chưa rõ</span>' : "") + '<span class="ds">' + CCP.flowUI.hi(gd || d.dose || "—") + "</span>" + (d.route && d.route !== "—" ? '<span class="rt">Đường dùng: ' + CCP.flowUI.hi(d.route) + "</span>" : "") + (d.when ? '<span class="rt">Khi nào: ' + CCP.flowUI.hi(d.when) + "</span>" : "") + fl.map(function (x) { return '<span class="al ' + x[0] + '">⚠ ' + x[1] + "</span>"; }).join("") + "</button>"; };
+    var h = '<div class="fqt" role="tablist">' + tabs.map(function (x) { return '<button data-flqf="' + x[0] + '" class="' + (x[0] === q ? "on" : "") + '">' + x[1] + " <small>" + x[2] + "</small></button>"; }).join("") + '</div><div class="fql">';
+    if (q === "drug") h += keys.map(dl).join("");
+    else h += sets[q].map(function (o) { var bt = CCP.flowUI.body(o, S.gl, f.glab), w = into[o.id] || []; return '<article class="fqc fs-' + o.t + '"><div class="fsh">' + CCP.flowUI.TYPE[o.t] + "</div>" + (w.length ? '<div class="fqw">Khi: ' + w.join(" <i>hoặc</i> ") + "</div>" : "") + "<h4>" + o.ti + "</h4>" + (bt ? "<p>" + CCP.flowUI.hi(bt) + "</p>" : "") + (o.cor ? '<p class="note">Khuyến cáo: ' + o.cor + "</p>" : "") + (o.dr.length ? '<div class="fqds">' + o.dr.map(dl).join("") + "</div>" : "") + '<button class="fqm" data-flat="' + o.id + '">Đi tiếp từ ô này ›</button></article>'; }).join("");
+    return h + '</div>' + (q === "all" ? "" : '<p class="note">Đang lọc. Đủ mọi ô, kể cả câu hỏi và đánh giá: mục “Tất cả ô” hoặc chế độ Tổng quan.</p>');
+  }
+  function flowView() {
+    var FL = CCP.flows, F = FL.F, f = F[S.fl.id], P = flPN(), H = CCP.flowUI.hints(P, flModule()), node = null, md = S.fl.mode;
+    f.nodes.forEach(function (o) { if (o.id === S.fl.cur) node = o; }); node = node || f.nodes[0]; if (md === "step") flFix(f);
+    var h = '<div class="ct flv m-' + md + '">';
+    // Thanh công cụ gọn một hàng
+    h += '<div class="fltb noprint"><button class="icb" data-flback="1" aria-label="Quay lại" title="Quay lại"' + (S.fl.hist.length ? "" : " disabled") + ">" + ic("left") + '</button><button class="icb" data-flhome="1" aria-label="Bắt đầu lại" title="Bắt đầu lại">' + FLIC.re + '</button><div class="flmode" role="group" aria-label="Chế độ xem">' + [["all", "Tổng quan"], ["step", "Từng bước"], ["quick", "Cấp cứu nhanh"]].map(function (x) { return '<button data-flmode="' + x[0] + '" class="' + (md === x[0] ? "on" : "") + '" aria-pressed="' + (md === x[0]) + '">' + x[1] + "</button>"; }).join("") + '</div><details class="flmn"><summary class="icb" aria-label="Thêm chức năng">' + FLIC.more + '</summary><div class="flmb"><button data-flfs="1">Toàn màn hình</button><button data-flz="fit">Vừa màn hình</button><button data-flz="1">Cỡ đọc chuẩn (100%)</button><button data-print="1">In / PDF sơ đồ</button><button data-fllib="1">Thư viện ' + Object.keys(F).length + " sơ đồ</button></div></details></div>";
+    h += '<h3 class="flh">' + f.n + "</h3>";
+    var fsrc = f.srcv ? (S.gl === "aha" ? f.srcv.aha : S.gl === "esc" ? f.srcv.erc : f.srcv.aha + " | " + f.srcv.erc) : f.src;
+    if (f.gls) h += '<div class="flgl noprint"><span>Đang hiển thị: <b>' + CCP.flowUI.glName(S.gl, f.glab) + '</b></span><div class="seg"><button data-g="esc" class="' + (S.gl === "esc" ? "on" : "") + '">' + ((f.glab || {}).erc || "ERC") + '</button><button data-g="aha" class="' + (S.gl === "aha" ? "on" : "") + '">' + ((f.glab || {}).aha || "AHA") + '</button><button data-g="both" class="' + (S.gl === "both" ? "on" : "") + '">So sánh</button></div></div>';
+    h += '<details class="fllib noprint"' + (S.fl.lib ? " open" : "") + '><summary>Thư viện sơ đồ (' + Object.keys(F).length + ' sơ đồ) — đang mở: <b>' + f.n + "</b></summary>" + FL.IDX.map(function (g) { return '<div class="flg"><div class="note">' + g[0] + '</div><div class="opt">' + g[1].map(function (x) { return '<button data-fl="' + x[0] + '" data-fln="' + x[1] + '" class="' + (S.fl.id === x[0] && S.fl.cur === x[1] ? "on" : "") + '">' + x[2] + "</button>"; }).join("") + "</div></div>"; }).join("") + "</details>";
+    if (flHasP()) { var ctxs = []; if (S.P.hr) ctxs.push("tần số " + S.P.hr); if (S.P.sbp) ctxs.push("HA " + S.P.sbp + (S.P.dbp ? "/" + S.P.dbp : "")); if (S.P.ef) ctxs.push("LVEF " + S.P.ef + "%"); if (S.P.k) ctxs.push("K⁺ " + S.P.k); if (S.P.ecgr && CCP.ecg) ctxs.push("ECG: " + CCP.ecg.LBL[S.P.ecgr]); if (S.P.dbp && !S.P.sbp) ctxs.push("HATTr " + S.P.dbp); if (S.P.hmod) { var HM = { none: "không có tổn thương cơ quan đích cấp", malignant: "THA ác tính/TMA/AKI", enceph: "bệnh não do THA", strokeNo: "đột quỵ TMN không tiêu sợi huyết", strokeLysis: "đột quỵ TMN có tái tưới máu", ich: "xuất huyết não", acs: "HCVC", ape: "phù phổi cấp", dissection: "bóc tách ĐMC", preecl: "tiền sản giật/sản giật", pheo: "u tủy thượng thận" }; ctxs.push("bệnh cảnh: " + (HM[S.P.hmod] || S.P.hmod)); } h += '<div class="pi blue noprint">Đang dùng dữ liệu đã nhập: ' + ctxs.join(", ") + (H.lowef === "Có" ? ' · <b>bối cảnh suy tim/LVEF giảm → cảnh báo thuốc giảm co bóp</b>' : "") + ". Gợi ý “BN: …” trên ô quyết định chỉ để tham khảo — bác sĩ quyết định.</div>"; }
+    if (md === "quick") h += flQuick(f, P);
+    else {
+      var LG = '<div class="fllegend note">' + ["em", "warn", "assess", "tx", "q", "end"].map(function (k) { return '<span class="lgi"><span class="lg lg-' + k + '"></span>' + CCP.flowUI.TYPE[k].replace(/^[^A-Za-zÀ-ỹĐ]+/, "") + "</span>"; }).join("") + "</div>";
+      if (md === "all") {
+        h += '<div class="fl2"><div class="fl2a">' + flCanvas(f, P, H, "flwrap", "a") + LG + '</div><div class="fl2b">' + flCard(f, node, P, H, "flstep") + '<div class="flswitch noprint"><button class="ib" data-flmode="step">Đi từng bước từ ô này</button><button class="ib flup" data-fltop="1">Lên lại sơ đồ</button></div></div></div>';
+      } else {
+        h += '<div class="fl2 st"><div class="fl2b">' + flCard(f, node, P, H, "flstep");
+        if (S.fl.ans[node.id] && node.nx.some(function (e) { return e[0] === S.fl.ans[node.id]; })) h += '<div class="flswitch noprint"><button class="ib" data-flnext="' + S.fl.ans[node.id] + '">Tới lại bước đã chọn ›</button></div>';
+        if (S.fl.hist.length) h += '<div class="fltrail"><div class="fsh">Đường đã đi — chạm để quay lại bước đó</div><ol>' + S.fl.hist.map(function (id, i) { var o = flN(f, id), nid = S.fl.hist[i + 1] || node.id, e = o.nx.filter(function (x) { return x[0] === nid; })[0]; return '<li><button data-fljump="' + i + '">' + o.ti.replace(/\n/g, " ") + (e && e[1] ? " <b>→ " + e[1] + "</b>" : "") + "</button></li>"; }).join("") + "</ol></div>";
+        h += '</div><div class="fl2a"><div class="fsh flpos">Vị trí trên sơ đồ</div>' + flCanvas(f, P, H, "flwrap", "a") + LG + "</div></div>";
+      }
+    }
+    h += '<details class="flinf noprint"><summary>Nguồn: ' + fsrc + "</summary><p class=\"note\">Phiên bản " + f.ver + " · " + FL.ver + " · cập nhật " + FL.upd + "</p></details>";
+    if (S.gl === "both" && f.gls) h += flCmpAll(f);
     // Bảng thuốc của sơ đồ
     var keys = []; f.nodes.forEach(function (o) { o.dr.forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); }); });
     h += '<h4 class="flh2">Bảng thuốc & thủ thuật trong sơ đồ này</h4><div class="tw"><table class="fltab"><thead><tr><th>Thuốc / thủ thuật</th><th>Bối cảnh</th><th>Liều</th><th>BV</th><th>BN này</th></tr></thead><tbody>' + keys.map(function (k) { var d = FL.FD[k], fl = CCP.flowUI.flags(k, P, flModule()).filter(function (x) { return x[0] !== "gray"; }); return '<tr><td><button class="dl" data-fld="' + k + '">' + d.n + "</button></td><td>" + d.g + "</td><td>" + d.dose + "</td><td>" + (d.av === "yes" ? '<span class="tag green">Có</span>' : d.av === "no" ? '<span class="tag gray">Không có</span>' : '<span class="tag orange">Chưa rõ</span>') + "</td><td>" + (fl.length ? fl.map(function (x) { return '<span class="tag ' + x[0] + '">' + x[1] + "</span>"; }).join(" ") : '<span class="note">—</span>') + "</td></tr>"; }).join("") + "</tbody></table></div>";
@@ -9873,9 +10091,33 @@ body.ccp .toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
       ["4. Đường dùng", d.route], ["5. Tốc độ tiêm/truyền", d.rate], ["6. Cách pha", d.prep], ["Thể tích cần lấy", vol], ["7. Dung môi tương thích", d.solv], ["Thời điểm dùng trong chu kỳ hồi sức", d.when], ["8. Thời gian truyền/tác dụng", d.dur], ["9. Nhắc lại / tối đa", d.rep], ["10. Chống chỉ định", d.ci], ["11. Cảnh báo / thận trọng", d.caut], ["12. Theo dõi", d.monit], ["13. Phương án tiếp theo", d.next], ["Khuyến cáo", d.cor], ["Nguồn hướng dẫn", d.src]].filter(Boolean);
     return '<h3>' + d.n + "</h3>" + (d.av === "no" ? '<div class="pi gray"><b>Bệnh viện KHÔNG có</b> — chỉ để tham khảo theo hướng dẫn; xem “Phương án tiếp theo”.</div>' : d.av === "u" ? '<div class="pi orange">Chưa xác minh sẵn có tại bệnh viện.</div>' : '<div class="pi green">Bệnh viện có</div>') + fl.filter(function (x) { return x[0] !== "gray"; }).map(function (x) { return '<div class="pi ' + x[0] + '"><b>Theo dữ liệu BN:</b> ' + x[1] + "</div>"; }).join("") + '<dl class="rxg">' + rows.filter(function (r) { return r[1] && r[1] !== "—"; }).map(function (r) { return "<dt" + (r[2] ? ' class="glon"' : "") + ">" + r[0] + "</dt><dd" + (r[2] ? ' class="glon"' : "") + ">" + r[1] + "</dd>"; }).join("") + "</dl>" + (d.reg && d.av !== "no" && CCP.inf.regs[d.reg] ? '<button class="flnb" data-iv="' + CCP.inf.regs[d.reg].d + '" data-ivr="' + d.reg + '">Mở bộ tính liều (đã chọn sẵn phác đồ) ›</button>' : "") + '<button class="flnb" data-sclose="1">Đóng — quay lại đúng bước đang xem</button><p class="note">Bác sĩ kiểm tra lại liều theo cân nặng, chức năng thận/gan và tờ hướng dẫn sử dụng. Cần thẩm định chuyên môn trước khi dùng lâm sàng.</p>';
   }
-  function flFit(first) { var w = $("#flwrap"), sv = w && w.querySelector("svg"); if (!sv) return; if (first && S.fl.auto) { var vb = sv.viewBox.baseVal.width, cw = w.clientWidth - 4; if (cw > 0 && vb > cw) { S.fl.z = Math.max(S.fl.fitAll ? 0.3 : 0.72, cw / vb); sv.setAttribute("width", Math.round(vb * S.fl.z)); sv.setAttribute("height", Math.round(sv.viewBox.baseVal.height * S.fl.z)); } S.fl.auto = false; S.fl.fitAll = false; }
-    var cn = sv.querySelector('[data-fn="' + S.fl.cur + '"]'); if (cn && (!S.fl.full || first)) { var bb = cn.getBBox(); w.scrollLeft = Math.max(0, (bb.x + bb.width / 2) * S.fl.z - w.clientWidth / 2); w.scrollTop = Math.max(0, bb.y * S.fl.z - 40); } }
-  function flGo(id, node) { if (id && CCP.flows.F[id] && id !== S.fl.id) { S.fl.id = id; S.fl.hist = []; S.fl.auto = true; } if (node) { if (node !== S.fl.cur) S.fl.hist.push(S.fl.cur); S.fl.cur = node; } try { history.replaceState(null, "", "#flow-" + S.fl.id); } catch (e) {} if (S.view !== "flow") { go("flow"); try { $(".main").scrollTop = 0; window.scrollTo(0, 0); } catch (e) {} } else { var sc = $(".main").scrollTop; $(".main").innerHTML = flowView(); flFit(true); $(".main").scrollTop = sc; } }
+  function flW() { return $("#flfw") || $("#flwrap"); }
+  function flSetZ(z, px, py) { // phóng quanh điểm (px,py) trong khung nhìn
+    var w = flW(), sv = w && w.querySelector("svg"); if (!sv) return; var vb = sv.viewBox.baseVal, o = S.fl.z; z = Math.min(3, Math.max(0.08, z)); px = px == null ? w.clientWidth / 2 : px; py = py == null ? w.clientHeight / 2 : py;
+    var cx = (w.scrollLeft + px) / o, cy = (w.scrollTop + py) / o; S.fl.z = z; sv.setAttribute("width", Math.round(vb.width * z)); sv.setAttribute("height", Math.round(vb.height * z)); w.scrollLeft = cx * z - px; w.scrollTop = cy * z - py;
+  }
+  function flFit(first) {
+    var w = flW(), sv = w && w.querySelector("svg"); if (!sv) return; var vb = sv.viewBox.baseVal, cw = w.clientWidth - 4, ch = w.clientHeight - 4;
+    if (first && S.fl.auto && cw > 0) { var z = S.fl.fitAll ? Math.min(cw / vb.width, ch / vb.height, 1) : innerWidth > 900 ? Math.min(1.1, Math.max(0.8, cw / vb.width)) : 1; if (S.fl.fitAll) z = Math.max(0.08, z); S.fl.z = z; sv.setAttribute("width", Math.round(vb.width * z)); sv.setAttribute("height", Math.round(vb.height * z)); S.fl.auto = false; S.fl.fitAll = false; }
+    if (first) flCenter();
+  }
+  // Đưa ô đang xem vào giữa khung sơ đồ
+  function flCenter(sm) { var w = flW(), cn = w && w.querySelector('[data-fn="' + S.fl.cur + '"]'); if (!cn) return; var b = cn.getBBox(), z = S.fl.z, L = Math.max(0, (b.x + b.width / 2) * z - w.clientWidth / 2), T = Math.max(0, b.height * z > w.clientHeight - 20 ? b.y * z - 10 : (b.y + b.height / 2) * z - w.clientHeight / 2); if (sm && w.scrollTo) w.scrollTo({ left: L, top: T, behavior: "smooth" }); else { w.scrollLeft = L; w.scrollTop = T; } }
+  // Toàn màn hình: lớp phủ riêng, có thẻ chi tiết phía dưới
+  function flFs() {
+    var e = $("#flfs"); if (!S.fl.fs || S.view !== "flow") { if (e) e.remove(); document.body.classList.remove("flfs"); return; }
+    var f = CCP.flows.F[S.fl.id], P = flPN(), H = CCP.flowUI.hints(P, flModule()), node = flN(f, S.fl.cur) || f.nodes[0], old = e && e.querySelector("#flfw"), pos = old && [old.scrollLeft, old.scrollTop];
+    if (!e) { e = document.createElement("div"); e.id = "flfs"; document.body.appendChild(e); document.body.classList.add("flfs"); }
+    e.innerHTML = '<div class="ffh"><b>' + f.n + '</b><button class="icb" data-flback="1" aria-label="Quay lại"' + (S.fl.hist.length ? "" : " disabled") + ">" + ic("left") + '</button><button class="icb" data-flhome="1" aria-label="Bắt đầu lại">' + FLIC.re + '</button><button class="ffx" data-flfs="0">Đóng</button></div>' + flCanvas(f, P, H, "flfw", "f") + '<div class="ffs' + (S.fl.sheet ? " open" : "") + '"><button class="ffg" data-flsheet="1" aria-expanded="' + !!S.fl.sheet + '">' + (S.fl.sheet ? "Thu gọn chi tiết ▾" : "Chi tiết: " + node.ti.replace(/\n/g, " ") + " ▴") + '</button><div class="ffc">' + flCard(f, node, P, H, "") + "</div></div>";
+    if (S.fl.auto) flFit(true); else if (pos) { var w = $("#flfw"); w.scrollLeft = pos[0]; w.scrollTop = pos[1]; } else flCenter();
+  }
+  function flN(f, id) { for (var i = 0; i < f.nodes.length; i++) if (f.nodes[i].id === id) return f.nodes[i]; return null; }
+  // Đường ngắn nhất từ ô đầu tới ô đang xem (V42.0) — để "đi từng bước" luôn có đường đi thật, không phải các ô đã chạm ngẫu nhiên
+  function flPath(f, to) { var st = f.nodes[0].id, pre = {}, q = [st], x; pre[st] = 0; while (q.length) { x = q.shift(); if (x === to) break; flN(f, x).nx.forEach(function (e) { if (!(e[0] in pre)) { pre[e[0]] = x; q.push(e[0]); } }); } if (!(to in pre)) return []; var r = []; x = pre[to]; while (x) { r.unshift(x); x = pre[x]; } return r; }
+  function flFix(f) { var c = S.fl.hist.concat([S.fl.cur]), ok = c[0] === f.nodes[0].id && c.every(function (id, i) { return !i || (flN(f, c[i - 1]) || { nx: [] }).nx.some(function (e) { return e[0] === id; }); }); if (!ok) S.fl.hist = flPath(f, S.fl.cur); }
+  function flMode(m) { S.fl.mode = m; ST.set("flm", m); S.fl.auto = true; S.fl.fs = false; flGo(); flShow(".flh"); }
+  function flShow(sel) { setTimeout(function () { var e = $(sel), tb = $(".fltb"); if (e) { e.style.scrollMarginTop = ((tb ? tb.offsetHeight : 0) + 10) + "px"; e.scrollIntoView({ block: "start", behavior: "smooth" }); } }, 30); }
+  function flGo(id, node) { if (id && CCP.flows.F[id] && id !== S.fl.id) { S.fl.id = id; S.fl.hist = []; S.fl.ans = {}; S.fl.auto = true; } if (node) { if (node !== S.fl.cur) S.fl.hist.push(S.fl.cur); S.fl.cur = node; } try { history.replaceState(null, "", "#flow-" + S.fl.id); } catch (e) {} if (S.view !== "flow") { go("flow"); try { $(".main").scrollTop = 0; window.scrollTo(0, 0); } catch (e) {} } else { var sc = $(".main").scrollTop, w0 = $("#flwrap"), p0 = w0 && [w0.scrollLeft, w0.scrollTop], au = S.fl.auto; $(".main").innerHTML = flowView(); if (!S.fl.fs) { var w1 = $("#flwrap"); if (p0 && w1 && !au) { w1.scrollLeft = p0[0]; w1.scrollTop = p0[1]; flCenter(true); } else flFit(true); } $(".main").scrollTop = sc; } flFs(); }
   // V38: giữ nguyên vị trí và bước đang xem khi mở/đóng cửa sổ thuốc
   function flRestore() { var p = S.fl.pos; if (!p || S.view !== "flow" || p[3] !== S.fl.cur) return; var mn = $(".main"), fw = $("#flwrap"); if (mn) mn.scrollTop = p[0]; if (fw) { fw.scrollTop = p[1]; fw.scrollLeft = p[2]; } }
   function flBtnHtml(P) { var pk = CCP.flowUI.pick(CCP.ecg ? CCP.ecg.norm(P) : P); return pk ? '<button class="flcta" data-fl="' + pk[0] + '" data-fln="s">' + ic("siren") + "XEM SƠ ĐỒ XỬ TRÍ VÀ ĐIỀU TRỊ <span>— " + pk[1] + "</span></button>" : ""; }
@@ -10347,6 +10589,15 @@ body.ccp .toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
   function pickSearch(i) { var x = SR[i]; if (!x) return; $(".sres").classList.remove("on"); $("#q").value = ""; if (x.t === "dz") go("dz", x.id); else if (x.t === "drug") openSide(drugHtml(x.id)); else if (x.t === "sc") go("sc", x.id); else go("iv", x.id); }
 
   /* ---------- In ---------- */
+  // V42: in đúng sơ đồ đang xem + nội dung đầy đủ từng ô + bảng thuốc
+  function printFlow() {
+    var f = CCP.flows.F[S.fl.id], P = flPN(), src = f.srcv ? (S.gl === "aha" ? f.srcv.aha : S.gl === "esc" ? f.srcv.erc : f.srcv.aha + " | " + f.srcv.erc) : f.src, keys = [];
+    f.nodes.forEach(function (o) { o.dr.forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); }); });
+    var h = "<h2>" + f.n + '</h2><p class="pr-auth"><b>' + APPNAME + " – " + APPVER + "</b> · Tác giả: " + AUTHOR + '</p><p class="note">' + (f.gls ? "Theo: " + CCP.flowUI.glName(S.gl, f.glab) + " · " : "") + "Nguồn: " + src + " · Phiên bản " + f.ver + " · In ngày " + new Date().toLocaleDateString("vi-VN") + '</p><div class="prfl">' + CCP.flowUI.svg(f, { gl: S.gl, uid: "p", trail: false, mm: function (W) { return Math.min(0.25, 184 / W); }, pageH: function (W) { return 228 / Math.min(0.25, 184 / W); } }) + '</div><h3 class="prbr">Nội dung từng ô</h3>' + f.nodes.map(function (o) { return '<div class="prn"><b>' + CCP.flowUI.TYPE[o.t] + " — " + o.ti.replace(/\n/g, " ") + "</b><br>" + CCP.flowUI.hi(CCP.flowUI.body(o, S.gl, f.glab)) + (o.d ? "<br><i>" + o.d + "</i>" : "") + (o.cor ? "<br>Khuyến cáo: " + o.cor : "") + (o.nx.length ? "<br>→ " + o.nx.map(function (e) { return (e[1] ? e[1] + ": " : "") + flN(f, e[0]).ti.replace(/\n/g, " "); }).join(" · ") : "") + "</div>"; }).join("");
+    if (keys.length) h += '<h3>Thuốc và thủ thuật</h3><table class="tbl"><thead><tr><th>Tên</th><th>Liều</th><th>Đường dùng</th><th>Bệnh viện</th></tr></thead><tbody>' + keys.map(function (k) { var d = CCP.flows.FD[k]; return "<tr><td>" + d.n + "</td><td>" + d.dose + "</td><td>" + (d.route || "") + "</td><td>" + (d.av === "yes" ? "Có" : d.av === "no" ? "Không có" : "Chưa rõ") + "</td></tr>"; }).join("") + "</tbody></table>";
+    $("#printArea").innerHTML = h + disc(); if (inFrame()) toast("Nếu hộp thoại in không mở: mở file HTML tải về rồi in từ trình duyệt.");
+    try { window.print(); } catch (e) {}
+  }
   function printDz() {
     var d = dz(S.dz), gname = S.gl === "esc" ? "ESC" : S.gl === "aha" ? "AHA/ACC" : "ESC và AHA/ACC";
     var h = "<h2>" + d.name + " — " + d.en + '</h2><p class="pr-auth"><b>' + APPNAME + ' – ' + APPVER + '</b> · Tác giả: ' + AUTHOR + '</p><p class="note">Hướng dẫn hiển thị: ' + gname + " · In ngày " + new Date().toLocaleDateString("vi-VN") + "</p>";
@@ -10367,6 +10618,7 @@ body.ccp .toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
     $$(".seg.md button").forEach(function (b) { b.classList.toggle("on", S.view === "learn" ? b.dataset.m === "learn" : b.dataset.m === S.mode); });
     renderNav();
     var m = $(".main"), v = S.view;
+    if (v !== "flow" && $("#flfs")) { S.fl.fs = false; flFs(); }
     if (v === "dz") m.innerHTML = dzView();
     else if (v === "em") m.innerHTML = emHome();
     else if (v === "drugs") m.innerHTML = drugsView();
@@ -10422,14 +10674,22 @@ body.ccp .toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
       $$('[data-pm="' + D.pm + '"]').forEach(function (b) { b.classList.toggle("on", a.indexOf(b.dataset.v) >= 0); }); results(); return; }
     if (D.plcopy) { var pa = $("#res"); if (!pa) return; var tx = pa.cloneNode(true); $$("details.eng,.ctl,button", tx).forEach(function (x) { x.remove(); }); $$("details", tx).forEach(function (x) { x.setAttribute("open", ""); }); copy(APPNAME + " – " + APPVER + "\nTác giả: " + AUTHOR + "\n" + dz(S.dz).name + " — " + new Date().toLocaleDateString("vi-VN") + "\n\n" + (tx.innerText || tx.textContent).replace(/\n{3,}/g, "\n\n") + "\n\nCông cụ hỗ trợ quyết định lâm sàng — đối chiếu hướng dẫn gốc, tờ HDSD và quy trình BV.", "Đã sao chép phác đồ"); return; }
     if (D.reset) { S.P = { comorb: [], meds: [], allergy: [] }; render(); toast("Đã xóa toàn bộ dữ kiện"); return; }
-    if (D.fl) { S.fl.lib = false; if (D.fl !== S.fl.id) { S.fl.id = D.fl; S.fl.hist = []; S.fl.auto = true; S.fl.cur = D.fln || "s"; flGo(); } else flGo(null, D.fln || "s"); if (S.view === "flow") setTimeout(function () { var e = $(".flh"), tb = $(".fltb"); if (e) { e.style.scrollMarginTop = ((tb ? tb.offsetHeight : 0) + 10) + "px"; e.scrollIntoView({ block: "start", behavior: "smooth" }); } }, 30); return; }
-    if (D.fn) { flGo(null, D.fn); setTimeout(function () { var e = $("#flstep"); if (e) e.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 30); return; }
-    if (D.flnext) { flGo(null, D.flnext); return; }
-    if (D.flback) { if (S.fl.hist.length) { S.fl.cur = S.fl.hist.pop(); flGo(); } return; }
-    if (D.flhome) { S.fl.hist = []; S.fl.cur = "s"; flGo(); return; }
-    if (D.flfull) { S.fl.full = !S.fl.full; flGo(); return; }
-    if (D.flz) { var w = $("#flwrap"), sv = w && w.querySelector("svg"); if (D.flz === "fit") { S.fl.auto = true; S.fl.fitAll = true; S.fl.z = 1; flGo(); return; } S.fl.z = Math.min(2.5, Math.max(0.35, S.fl.z * (D.flz === "+" ? 1.25 : 0.8))); if (sv) { sv.setAttribute("width", Math.round(sv.viewBox.baseVal.width * S.fl.z)); sv.setAttribute("height", Math.round(sv.viewBox.baseVal.height * S.fl.z)); } return; }
-    if (D.fld) { var mn = $(".main"), fw = $("#flwrap"); S.fl.pos = [mn ? mn.scrollTop : 0, fw ? fw.scrollTop : 0, fw ? fw.scrollLeft : 0, S.fl.cur]; openSide(flowDrugHtml(D.fld)); flRestore(); setTimeout(flRestore, 60); return; }
+    if (D.fl) { S.fl.lib = false; if (D.fl !== S.fl.id) { S.fl.id = D.fl; S.fl.hist = []; S.fl.ans = {}; S.fl.auto = true; S.fl.cur = D.fln || "s"; flGo(); } else flGo(null, D.fln || "s"); if (S.view === "flow") setTimeout(function () { var e = $(".flh"), tb = $(".fltb"); if (e) { e.style.scrollMarginTop = ((tb ? tb.offsetHeight : 0) + 10) + "px"; e.scrollIntoView({ block: "start", behavior: "smooth" }); } }, 30); return; }
+    if (D.fn) { if (S.fl.fs) S.fl.sheet = true; flGo(null, D.fn); if (!S.fl.fs) setTimeout(function () { var e = $("#flstep"); if (e) e.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 30); return; }
+    if (D.flnext) { S.fl.ans[S.fl.cur] = D.flnext; flGo(null, D.flnext); if (S.fl.mode === "step" && !S.fl.fs) flShow("#flstep"); return; }
+    if (D.flmode) { flMode(D.flmode); return; }
+    if (D.fltop) { flShow("#flwrap"); return; }
+    if (D.flat) { S.fl.cur = D.flat; S.fl.hist = []; flMode("step"); return; }
+    if (D.flqf) { S.fl.qf = D.flqf; flGo(); return; }
+    if (D.flct) { S.fl.ct = D.flct; flGo(); return; }
+    if (D.fllib) { S.fl.lib = !S.fl.lib; flGo(); if (S.fl.lib) flShow(".fllib"); return; }
+    if (D.flsheet) { S.fl.sheet = !S.fl.sheet; flFs(); return; }
+    if (D.flfs != null) { S.fl.fs = D.flfs === "1"; S.fl.sheet = false; S.fl.auto = true; if (S.fl.fs) flFs(); else { flFs(); flGo(); } return; }
+    if (D.fljump) { S.fl.cur = S.fl.hist[+D.fljump]; S.fl.hist = S.fl.hist.slice(0, +D.fljump); flGo(); flShow("#flstep"); return; }
+    if (D.flback) { if (S.fl.hist.length) { S.fl.cur = S.fl.hist.pop(); flGo(); if (S.fl.mode === "step" && !S.fl.fs) flShow("#flstep"); } return; }
+    if (D.flhome) { S.fl.hist = []; S.fl.ans = {}; S.fl.cur = CCP.flows.F[S.fl.id].nodes[0].id; flGo(); if (S.fl.mode === "step" && !S.fl.fs) flShow("#flstep"); return; }
+    if (D.flz) { var mn0 = t.closest(".flmn"); if (mn0) mn0.open = false; if (D.flz === "fit") { S.fl.auto = true; S.fl.fitAll = true; flFit(true); return; } flSetZ(D.flz === "1" ? 1 : S.fl.z * (D.flz === "+" ? 1.25 : 0.8)); return; }
+    if (D.fld) { var mn = $(".main"), fw = $("#flwrap"); if (S.fl.fs && innerWidth > 1180) { S.fl.fs = false; flFs(); } S.fl.pos = [mn ? mn.scrollTop : 0, fw ? fw.scrollTop : 0, fw ? fw.scrollLeft : 0, S.fl.cur]; openSide(flowDrugHtml(D.fld)); flRestore(); setTimeout(flRestore, 60); return; }
     if (D.afset) { S.P.afset = D.afset; $$('[data-pf="afset"]').forEach(function (b) { b.classList.toggle("on", b.dataset.v === D.afset); }); results(); setTimeout(function () { var el = $(D.afset === "ed" ? "#af2" : "#af14"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 30); return; }
     if (D.afgo) { var eg = $("#af" + D.afgo); if (eg) eg.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (D.afcopy) { var plA = CCP.plans.build(S.dz, S.P, S.gl === "both" ? "esc" : S.gl, dz(S.dz)), XA = plA.af; if (!XA) return; var strip = function (x) { return String(x || "").replace(/<[^>]+>/g, ""); };
@@ -10437,7 +10697,7 @@ body.ccp .toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
       var lines = ["BỆNH ÁN TÓM TẮT — " + dz(S.dz).name + " (không chứa thông tin định danh)", "Chẩn đoán: " + XA.cls.map(function (c) { return strip(c[1]); }).join("; "), "Mức độ: " + strip(XA.level[1] + " — " + XA.level[2]), "Sinh hiệu: tần số " + (S.P.hr || "?") + " nhịp/phút, HA " + (S.P.sbp || "?") + "/" + (S.P.dbp || "?") + " mmHg, SpO₂ " + (S.P.spo2 || "?") + "%", "LVEF " + (S.P.ef || "?") + "%, creatinin " + (S.P.scr || "?") + " µmol/L" + (plA.D && plA.D.crcl ? ", CrCl " + Math.round(plA.D.crcl) + " mL/phút" : ""), XA.scores.name + ": " + (XA.scores.min === XA.scores.max ? XA.scores.min : XA.scores.min + "–" + XA.scores.max) + "; HAS-BLED ≥" + XA.hb.min, "Kiểm soát tần số: " + strip(XA.rate.path.join(" ")), "Kháng đông: " + strip(XA.anti[0][1]), "Chuyển nhịp: " + strip((XA.cv[0] || [])[1]), "Hướng xử trí: " + strip(XA.dispo.cat[1])];
       copy(lines.join("\n"), "Đã sao chép bệnh án"); return; }
     if (D.fav) { var p = D.fav.split(":"); togFav(p[0], p[1]); var on2 = isFav(p[0], p[1]); t.classList.toggle("on", on2); t.setAttribute("aria-pressed", on2); if (t.classList.contains("bmk") === false) t.textContent = on2 ? "★ Đã lưu" : "☆ Lưu"; renderNav(); toast(on2 ? "Đã thêm vào Yêu thích" : "Đã bỏ khỏi Yêu thích"); return; }
-    if (D.print) { printDz(); return; }
+    if (D.print) { if (S.view === "flow") printFlow(); else printDz(); return; }
     if (D.copy) { var d = dz(S.dz); copy(APPNAME + " – " + APPVER + "\nTác giả: " + AUTHOR + "\n\n" + d.name + "\n\n" + TABS.map(function (x) { return d.tabs && d.tabs[x[0]] ? TABFULL[x[0]].toUpperCase() + "\n" + strip(fmt(d.tabs[x[0]])) : ""; }).filter(Boolean).join("\n\n"), "Đã sao chép nội dung phác đồ"); return; }
     if (D.dcopy) { copy(drugText(D.dcopy), "Đã sao chép bảng thuốc"); return; }
     if (D.dcsv) { download("thuoc-" + D.dcsv + ".csv", csv([D.dcsv]), "text/csv"); return; }
@@ -10490,6 +10750,20 @@ body.ccp .toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
   window.addEventListener("hashchange", function () { var h = (location.hash || "").slice(1); if ((S.view === "dz" && h === S.dz) || h === S.view || (S.view === "flow" && h === "flow-" + S.fl.id)) return; fromHash(); });
   (function () { var ly = 0, lock = 0, m = $(".main"); function setC(on) { if (document.body.classList.contains("compact") === on) return; document.body.classList.toggle("compact", on); lock = Date.now() + 350; }
     m.addEventListener("scroll", function () { var y = m.scrollTop; if (window.innerWidth > 900 || Date.now() < lock || document.activeElement === $("#q")) { ly = y; return; } if (y > 140 && y > ly + 6) setC(true); else if (y < ly - 30 || y < 40) setC(false); ly = y; }, { passive: true }); })();
+  (function () { var g = null, m = null, inW = function (e) { return e.target.closest && e.target.closest(".flwrap"); };
+    var D2 = function (e) { var a = e.touches[0], b = e.touches[1]; return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); };
+    document.addEventListener("touchstart", function (e) { if (e.touches.length === 2 && inW(e)) { g = { d: D2(e), z: S.fl.z }; e.preventDefault(); } }, { passive: false });
+    document.addEventListener("touchmove", function (e) { if (!g || e.touches.length !== 2) return; e.preventDefault(); var w = flW(), r = w.getBoundingClientRect(), k = r.width / (w.offsetWidth || r.width) || 1; flSetZ(g.z * D2(e) / g.d, ((e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left) / k, ((e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top) / k); }, { passive: false });
+    ["touchend", "touchcancel"].forEach(function (n) { document.addEventListener(n, function (e) { if (e.touches.length < 2) g = null; }); });
+    ["gesturestart", "gesturechange"].forEach(function (n) { document.addEventListener(n, function (e) { if (inW(e)) e.preventDefault(); }, { passive: false }); });
+    document.addEventListener("wheel", function (e) { if (!e.ctrlKey || !inW(e)) return; e.preventDefault(); var w = flW(), r = w.getBoundingClientRect(); flSetZ(S.fl.z * Math.exp(-e.deltaY / 300), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+    document.addEventListener("mousedown", function (e) { var w = inW(e); if (w && e.button === 0) m = { w: w, x: e.clientX, y: e.clientY, l: w.scrollLeft, t: w.scrollTop, mv: 0 }; });
+    document.addEventListener("mousemove", function (e) { if (!m) return; var dx = e.clientX - m.x, dy = e.clientY - m.y; if (Math.abs(dx) + Math.abs(dy) > 5) m.mv = 1; if (m.mv) { m.w.scrollLeft = m.l - dx; m.w.scrollTop = m.t - dy; m.w.classList.add("drag"); e.preventDefault(); } });
+    document.addEventListener("mouseup", function () { if (!m) return; var w = m.w, mv = m.mv; m = null; w.classList.remove("drag"); if (mv) { var stop = function (e) { e.stopPropagation(); e.preventDefault(); }; window.addEventListener("click", stop, { capture: true, once: true }); setTimeout(function () { window.removeEventListener("click", stop, { capture: true }); }, 60); } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && S.fl.fs) { S.fl.fs = false; flFs(); flGo(); } });
+    var rs; window.addEventListener("resize", function () { clearTimeout(rs); rs = setTimeout(function () { if (S.view === "flow" && flW()) flCenter(); }, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { CCP.flowUI.remeasure(); if (S.view === "flow") { S.fl.auto = true; flGo(); } });
+  })();
   buildIdx(); applyTheme(); fsApply(); rpApply(); pinApply(); fromHash();
 })();
 

@@ -1,5 +1,5 @@
-/* Cardiology Clinical Pro 2026 – V39.1: dùng ngoại tuyến. Chỉ phục vụ trang Tim mạch; KHÔNG can thiệp thư mục /noitonghop/. */
-const CACHE="ccp-v39-1";
+/* Cardiology Clinical Pro 2026 – V39.2: dùng ngoại tuyến. Chỉ phục vụ trang Tim mạch; KHÔNG can thiệp thư mục /noitonghop/. */
+const CACHE="ccp-v39-2";
 const FILES=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png","./apple-touch-icon-v2.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("ccp-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

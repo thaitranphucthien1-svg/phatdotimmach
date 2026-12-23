@@ -2,8 +2,8 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cardiology Clinical Pro 2026 – V41.2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cardiology Clinical Pro 2026 – V41.3</title>
 <meta name="author" content="ThS. BS. Thái Trần Phúc Thiện">
 <meta name="description" content="Hỗ trợ lựa chọn phác đồ tim mạch tương tác theo ESC và AHA/ACC — học tập và tham khảo lâm sàng">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -545,7 +545,14 @@ details.fold[open]>summary{margin-bottom:10px}
 html[data-fs="0"] body.ccp .main>*,html[data-fs="0"] body.ccp .side>*,html[data-fs="0"] body.ccp .sp-body>*{zoom:.9}html[data-fs="2"] body.ccp .main>*,html[data-fs="2"] body.ccp .side>*,html[data-fs="2"] body.ccp .sp-body>*{zoom:1.12}html[data-fs="3"] body.ccp .main>*,html[data-fs="3"] body.ccp .side>*,html[data-fs="3"] body.ccp .sp-body>*{zoom:1.25}
 body.ccp .app{background:var(--bg2)}
 body.ccp{font-size:16px;line-height:1.6}
-body.ccp .app{grid-template-rows:auto auto 1fr}
+/* V41.3: khung cột flex cố định theo màn hình. Khung lưới cũ (auto auto 1fr) làm Safari giữ chiều cao cũ khi thanh tìm kiếm tự ẩn → hở khoảng đen ở mọi bài */
+@media screen{
+ html{background:var(--bg2)}
+ body.ccp{position:fixed;top:0;right:0;bottom:0;left:0;height:auto} /* cố định body, không cố định .app: nếu không lớp mờ sẽ đè lên ngăn danh mục */
+ body.ccp .app{display:flex;flex-direction:column;height:100%}
+ body.ccp .app>*{flex:none;min-width:0}
+ body.ccp .app>.bd{flex:1 1 0px;min-height:0;grid-template-rows:minmax(0,1fr)}
+}
 body.ccp .i{width:18px;height:18px}
 /* thanh công cụ */
 body.ccp .hd{flex-wrap:nowrap;gap:10px}
@@ -821,6 +828,20 @@ body.ccp .ecgfig svg{display:block;width:100%;height:auto}
 body.ccp .ecgfig figcaption{padding:8px 10px;font-size:13px;line-height:1.5;background:var(--bg);border-top:1px solid var(--line)}
 @media(prefers-color-scheme:dark){body.ccp .ecgfig figcaption{background:var(--bg2)}}
 
+/* V41.3: phủ tới mép màn hình iPhone, chừa tai thỏ và vạch dưới */
+@media screen{
+ body.ccp .hd{padding-top:calc(8px + env(safe-area-inset-top,0px))}
+}
+@media screen and (max-width:900px){
+ body.ccp .hd,body.ccp.compact .hd{padding-top:calc(4px + env(safe-area-inset-top,0px))}
+ body.ccp .main{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+ body.ccp .nav{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+}
+@media screen and (max-width:1180px){
+ body.ccp .side{padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+}
+body.ccp .toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
@@ -836,7 +857,7 @@ body.ccp .ecgfig figcaption{padding:8px 10px;font-size:13px;line-height:1.5;back
   <header class="hd">
     <svg class="ecg" viewBox="0 0 520 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 H70 l6 -4 6 4 H120 l4 4 8 -34 8 42 6 -8 H190 q10 -10 20 0 H260 l6 -4 6 4 H310 l4 4 8 -34 8 42 6 -8 H380 q10 -10 20 0 H450 l6 -4 6 4 H520"/></svg>
     <button class="ib menu" id="menuBtn" data-menu="1" aria-label="Mở danh mục bệnh lý"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M4 6h16M4 18h16"/></svg></button>
-    <div class="logo" data-go="home" role="link" tabindex="0" style="cursor:pointer"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28 C6 20 2 15 2 10 a7 7 0 0 1 14-2 a7 7 0 0 1 14 2 c0 5-4 10-14 18z" fill="#c8102e"/><path d="M5 15 h6 l2-4 3 8 2-5 h9" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div class="lt"><span class="ln">CARDIOLOGY <b>CLINICAL PRO</b> 2026 <span class="ver">V41.2</span></span><span class="la">Tác giả: ThS. BS. Thái Trần Phúc Thiện</span></div></div>
+    <div class="logo" data-go="home" role="link" tabindex="0" style="cursor:pointer"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28 C6 20 2 15 2 10 a7 7 0 0 1 14-2 a7 7 0 0 1 14 2 c0 5-4 10-14 18z" fill="#c8102e"/><path d="M5 15 h6 l2-4 3 8 2-5 h9" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div class="lt"><span class="ln">CARDIOLOGY <b>CLINICAL PRO</b> 2026 <span class="ver">V41.3</span></span><span class="la">Tác giả: ThS. BS. Thái Trần Phúc Thiện</span></div></div>
     <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="Tìm bệnh, thuốc hoặc từ khóa… (phím /)" aria-label="Tìm kiếm bệnh lý và thuốc"><div class="sres" role="listbox"></div></div>
     <div class="ctl">
       <button class="ib sbtn" data-sopenq="1" aria-label="Tìm kiếm"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -9655,7 +9676,7 @@ body.ccp .ecgfig figcaption{padding:8px 10px;font-size:13px;line-height:1.5;back
 
   }
   function legend() { return '<div class="legend"><span class="tag red">Cấp cứu</span><span class="tag orange">Nguy cơ cao</span><span class="tag blue">Chẩn đoán & theo dõi</span><span class="tag green">Phù hợp điều kiện đã chọn</span><span class="tag gray">Không phù hợp / chưa đủ dữ kiện</span></div>'; }
-  var AUTHOR = "ThS. BS. Thái Trần Phúc Thiện", APPNAME = "CARDIOLOGY CLINICAL PRO 2026", APPVER = "V41.2";
+  var AUTHOR = "ThS. BS. Thái Trần Phúc Thiện", APPNAME = "CARDIOLOGY CLINICAL PRO 2026", APPVER = "V41.3";
   function intro() { return '<section class="intro"><div class="ib1"><div class="in-n">' + APPNAME + ' – ' + APPVER + '</div><div class="in-a">Tác giả: ' + AUTHOR + '</div></div><h4>Giới thiệu phần mềm</h4><p>Công cụ hỗ trợ lựa chọn phác đồ tim mạch tương tác theo hướng dẫn ESC và AHA/ACC: chọn bệnh → nhập thông số cần thiết → nhận phác đồ cá thể hóa gồm thuốc cụ thể (hàm lượng, số viên/ống, đường dùng, số lần/ngày, thời gian), liều điều chỉnh theo tuổi, cân nặng, CrCl/eGFR và tốc độ truyền tĩnh mạch tính sẵn. Phần mềm không lưu thông tin định danh bệnh nhân và chỉ hỗ trợ quyết định lâm sàng.</p></section>'; }
   function disc() { return '<p class="disc">Phần mềm chỉ hỗ trợ học tập và tham khảo quyết định lâm sàng, không thay thế đánh giá của bác sĩ. Nội dung, liều thuốc và công thức tính phải được kiểm chứng độc lập với hướng dẫn gốc, tờ hướng dẫn sử dụng thuốc và quy trình của bệnh viện trước khi áp dụng. Không nhập thông tin định danh bệnh nhân — dữ liệu lâm sàng chỉ tồn tại trong phiên làm việc và không được lưu.</p><p class="auth-f">' + APPNAME + ' – ' + APPVER + ' · Tác giả: ' + AUTHOR + '</p>'; }
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cardiology Clinical Pro 2026 – V42.0</title>
+<title>Cardiology Clinical Pro 2026 – V42.1</title>
 <meta name="author" content="ThS. BS. Thái Trần Phúc Thiện">
 <meta name="description" content="Hỗ trợ lựa chọn phác đồ tim mạch tương tác theo ESC và AHA/ACC — học tập và tham khảo lâm sàng">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -850,7 +850,7 @@ body.ccp .toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 .flv{container-type:inline-size;container-name:flv}
 body.ccp .fltb{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;margin:0 0 8px;padding:6px 0;position:sticky;top:0;z-index:5;background:var(--bg2)}
 body.ccp .fltb .icb{flex:none;display:grid;place-items:center;width:40px;height:44px;padding:0;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;list-style:none}
-.fltb .icb::-webkit-details-marker{display:none}.fltb .icb[disabled],.ffh .icb[disabled]{opacity:.45}
+.fltb .icb::-webkit-details-marker{display:none}.fltb .icb[disabled]{opacity:.45}
 .flmode{flex:1 1 auto;display:flex;min-width:0;height:44px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
 .flmode button{flex:1 1 auto;min-width:0;border:0;border-left:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;font-size:14px;line-height:1.15;padding:0 5px;cursor:pointer}
 .flmode button:first-child{border-left:0}.flmode button.on{background:var(--brand);color:var(--on)}
@@ -912,11 +912,16 @@ body.ccp .flnx .flnb.y{background:var(--grn);border-color:var(--grn)}body.ccp .f
 .flcmp[data-show=erc] .cA,.flcmp[data-show=aha] .cE{display:none}
 @container flv (min-width:620px){.flcs .flct{display:none}.flcs .flcmp .cA,.flcs .flcmp .cE{display:block}.flcs .flc2{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
 /* toàn màn hình */
-#flfs{position:fixed;inset:0;z-index:68;display:flex;flex-direction:column;background:var(--f-cv);color:var(--ink);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
-.ffh{display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--bg)}.ffh b{flex:1;min-width:0;font-size:15px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.ffh .icb{display:grid;place-items:center;width:42px;height:42px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}.ffx{min-height:42px;padding:0 14px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font:inherit;font-weight:800}
-#flfs .flcv{flex:1 1 0px;min-height:0}#flfs .flwrap{position:absolute;inset:0;max-height:none;border:0;border-radius:0}
-.ffs{flex:none;border-top:1px solid var(--line);background:var(--bg);padding:0 12px env(safe-area-inset-bottom,0px);box-shadow:0 -6px 20px rgb(0 0 0/.18)}.ffg{width:100%;min-height:46px;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ffc{display:none;max-height:46vh;max-height:46dvh;overflow:auto;padding-bottom:10px}.ffs.open .ffc{display:block}
+#flfs{position:fixed;inset:0;width:100%;height:100%;z-index:9000;background:var(--f-cv);color:var(--ink);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);box-sizing:border-box;overflow:hidden;overscroll-behavior:none;animation:fsin .16s ease-out}
+@keyframes fsin{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){#flfs{animation:none}}
+.fscv{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#flfs.drag .fscv{cursor:grabbing}.fscv svg{display:block;width:100%;height:100%}
+.fsx,.fsb button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1.5px solid var(--line);border-radius:50%;background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);font:inherit;font-size:24px;font-weight:600;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgb(0 0 0/.25);touch-action:manipulation;transition:opacity .15s;-webkit-tap-highlight-color:transparent}
+.fsx{position:absolute;z-index:3;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fsb{position:absolute;z-index:2;display:flex;gap:8px;right:calc(8px + env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px))}#flfs.drag .fsb,#flfs.drag .fsx{opacity:.35}
+.fssh{position:absolute;z-index:4;left:0;right:0;bottom:0;max-height:48%;display:flex;flex-direction:column;background:var(--bg);border-top:1.5px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 26px rgb(0 0 0/.28);padding:0 calc(12px + env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) calc(12px + env(safe-area-inset-left,0px))}.fssh[hidden]{display:none}
+.fsg{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;color:var(--ink2);font-weight:700;font-size:14.5px}.fsk{min-height:44px;border:0;background:none;color:var(--brand);font:inherit;font-weight:700;font-size:15.5px;padding:0 4px;cursor:pointer}.fsc{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:12px}.fsc .flstep{margin:0}
+@media(orientation:landscape){.fssh{left:auto;top:0;max-height:none;width:min(44%,440px);border-top:0;border-left:1.5px solid var(--line);border-radius:0;padding-top:env(safe-area-inset-top,0px);padding-left:12px}#flfs .fssh:not([hidden]){z-index:4}.fsg{padding-right:52px;min-height:60px}.fsx{z-index:5}.fsb{flex-direction:column-reverse}}
+.flfsb{position:absolute;z-index:3;top:10px;right:10px;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:13px;background:var(--brand);color:var(--on);cursor:pointer;box-shadow:0 2px 10px rgb(0 0 0/.28)}.flfsb svg{width:24px;height:24px}
 /* chừa hai bên khi xoay ngang iPhone */
 @media screen{body.ccp .bd{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}body.ccp .hd{padding-right:max(12px,env(safe-area-inset-right,0px))}}
 @media screen and (max-height:500px) and (orientation:landscape){
@@ -948,6 +953,8 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
 .flv .flpos{color:var(--ink2)}
 @media screen and (max-height:500px) and (orientation:landscape){body.ccp .logo{font-size:14px}body.ccp .logo .la{font-size:11px}body.ccp .flgl{display:inline-flex;padding:0;border:0;background:none;margin:0 0 6px}.flgl>span{display:none}body.ccp .flv .flh{font-size:16px}body.ccp .fltb{padding:3px 0;margin-bottom:4px}}
 
+@media screen{body.flfs .app{visibility:hidden}}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
@@ -963,7 +970,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
   <header class="hd">
     <svg class="ecg" viewBox="0 0 520 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 H70 l6 -4 6 4 H120 l4 4 8 -34 8 42 6 -8 H190 q10 -10 20 0 H260 l6 -4 6 4 H310 l4 4 8 -34 8 42 6 -8 H380 q10 -10 20 0 H450 l6 -4 6 4 H520"/></svg>
     <button class="ib menu" id="menuBtn" data-menu="1" aria-label="Mở danh mục bệnh lý"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M4 6h16M4 18h16"/></svg></button>
-    <div class="logo" data-go="home" role="link" tabindex="0" style="cursor:pointer"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28 C6 20 2 15 2 10 a7 7 0 0 1 14-2 a7 7 0 0 1 14 2 c0 5-4 10-14 18z" fill="#c8102e"/><path d="M5 15 h6 l2-4 3 8 2-5 h9" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div class="lt"><span class="ln">CARDIOLOGY <b>CLINICAL PRO</b> 2026 <span class="ver">V42.0</span></span><span class="la">Tác giả: ThS. BS. Thái Trần Phúc Thiện</span></div></div>
+    <div class="logo" data-go="home" role="link" tabindex="0" style="cursor:pointer"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28 C6 20 2 15 2 10 a7 7 0 0 1 14-2 a7 7 0 0 1 14 2 c0 5-4 10-14 18z" fill="#c8102e"/><path d="M5 15 h6 l2-4 3 8 2-5 h9" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div class="lt"><span class="ln">CARDIOLOGY <b>CLINICAL PRO</b> 2026 <span class="ver">V42.1</span></span><span class="la">Tác giả: ThS. BS. Thái Trần Phúc Thiện</span></div></div>
     <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="Tìm bệnh, thuốc hoặc từ khóa… (phím /)" aria-label="Tìm kiếm bệnh lý và thuốc"><div class="sres" role="listbox"></div></div>
     <div class="ctl">
       <button class="ib sbtn" data-sopenq="1" aria-label="Tìm kiếm"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -9851,7 +9858,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
 
   }
   function legend() { return '<div class="legend"><span class="tag red">Cấp cứu</span><span class="tag orange">Nguy cơ cao</span><span class="tag blue">Chẩn đoán & theo dõi</span><span class="tag green">Phù hợp điều kiện đã chọn</span><span class="tag gray">Không phù hợp / chưa đủ dữ kiện</span></div>'; }
-  var AUTHOR = "ThS. BS. Thái Trần Phúc Thiện", APPNAME = "CARDIOLOGY CLINICAL PRO 2026", APPVER = "V42.0";
+  var AUTHOR = "ThS. BS. Thái Trần Phúc Thiện", APPNAME = "CARDIOLOGY CLINICAL PRO 2026", APPVER = "V42.1";
   function intro() { return '<section class="intro"><div class="ib1"><div class="in-n">' + APPNAME + ' – ' + APPVER + '</div><div class="in-a">Tác giả: ' + AUTHOR + '</div></div><h4>Giới thiệu phần mềm</h4><p>Công cụ hỗ trợ lựa chọn phác đồ tim mạch tương tác theo hướng dẫn ESC và AHA/ACC: chọn bệnh → nhập thông số cần thiết → nhận phác đồ cá thể hóa gồm thuốc cụ thể (hàm lượng, số viên/ống, đường dùng, số lần/ngày, thời gian), liều điều chỉnh theo tuổi, cân nặng, CrCl/eGFR và tốc độ truyền tĩnh mạch tính sẵn. Phần mềm không lưu thông tin định danh bệnh nhân và chỉ hỗ trợ quyết định lâm sàng.</p></section>'; }
   function disc() { return '<p class="disc">Phần mềm chỉ hỗ trợ học tập và tham khảo quyết định lâm sàng, không thay thế đánh giá của bác sĩ. Nội dung, liều thuốc và công thức tính phải được kiểm chứng độc lập với hướng dẫn gốc, tờ hướng dẫn sử dụng thuốc và quy trình của bệnh viện trước khi áp dụng. Không nhập thông tin định danh bệnh nhân — dữ liệu lâm sàng chỉ tồn tại trong phiên làm việc và không được lưu.</p><p class="auth-f">' + APPNAME + ' – ' + APPVER + ' · Tác giả: ' + AUTHOR + '</p>'; }
 
@@ -10004,7 +10011,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
   function fmtN(v, st) { return st < 1 ? (+v).toFixed(1).replace(".", ",") : String(Math.round(v)); }
   function multi(key, list, lbl) { var cur = S.P[key] || []; return "<h4>" + lbl + '</h4><div class="opt">' + list.map(function (o) { return '<button data-pm="' + key + '" data-v="' + o[0] + '" class="' + (cur.indexOf(o[0]) >= 0 ? "on" : "") + '">' + o[1] + "</button>"; }).join("") + "</div>"; }
   /* ===== V37 — SƠ ĐỒ XỬ TRÍ RỐI LOẠN NHỊP ===== */
-  S.fl = { id: "tachy", cur: "s", hist: [], mode: ST.get("flm", "all"), z: 1, auto: true, ans: {}, fs: false, qf: "now" };
+  S.fl = { id: "tachy", cur: "s", hist: [], mode: ST.get("flm", "all"), z: 1, auto: true, ans: {}, qf: "now" };
   if (["all", "step", "quick"].indexOf(S.fl.mode) < 0) S.fl.mode = "all";
   function flModule() { return S.dz && dz(S.dz) ? (CCP.plans.group[S.dz] || S.dz) : null; }
   function flPN() { return CCP.ecg ? CCP.ecg.norm(S.P) : S.P; }
@@ -10012,7 +10019,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
   function flHasP() { return ["hr", "sbp", "ef", "k", "qrs", "ecgr", "hmod"].some(function (k) { return S.P[k] != null && S.P[k] !== ""; }) || (S.P.cdx || []).length; }
   function flSvg(f, P, H, extra) { return CCP.flowUI.svg(f, Object.assign({ cur: S.fl.cur, path: S.fl.hist, trail: S.fl.mode === "step", hints: H, zoom: S.fl.z, red: flRed(f, P), gl: S.gl }, extra || {})); }
   function flCanvas(f, P, H, id, uid) {
-    return '<div class="flcv"><div class="flwrap" id="' + id + '" tabindex="0" aria-label="Sơ đồ, kéo để di chuyển, chụm hai ngón để phóng">' + flSvg(f, P, H, { uid: uid }) + '</div><div class="flzb noprint"><button data-flz="+" aria-label="Phóng to">+</button><button data-flz="-" aria-label="Thu nhỏ">−</button><button data-flz="fit" aria-label="Vừa màn hình">' + FLIC.fit + "</button>" + (id === "flfw" ? "" : '<button data-flfs="1" aria-label="Toàn màn hình">' + FLIC.fs + "</button>") + "</div></div>";
+    return '<div class="flcv"><div class="flwrap" id="' + id + '" tabindex="0" aria-label="Sơ đồ, kéo để di chuyển, chụm hai ngón để phóng">' + flSvg(f, P, H, { uid: uid }) + '</div><div class="flzb noprint"><button data-flz="+" aria-label="Phóng to">+</button><button data-flz="-" aria-label="Thu nhỏ">−</button><button data-flz="fit" aria-label="Vừa màn hình">' + FLIC.fit + "</button>" + "</div>" + '<button class="flfsb noprint" data-flfs="1" aria-label="Mở toàn màn hình" title="Toàn màn hình">' + FLIC.fs + '</button></div>';
   }
   var FLIC = { fit: '<svg viewBox="0 0 24 24" class="i" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 12h8M8 12l2-2M8 12l2 2M16 12l-2-2M16 12l-2 2"/></svg>', fs: '<svg viewBox="0 0 24 24" class="i" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>', re: '<svg viewBox="0 0 24 24" class="i" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2.3 6.3M4 5v6h6"/></svg>', more: '<svg viewBox="0 0 24 24" class="i" fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>' };
   function flDrugBtn(k, P) { var d = CCP.flows.FD[k], fl = CCP.flowUI.flags(k, P, flModule()), red = fl.some(function (x) { return x[0] === "red"; }); return '<button class="fldb' + (d.av === "no" ? " na" : "") + (red ? " bad" : "") + '" data-fld="' + k + '"><b>' + d.n + "</b>" + (d.av === "no" ? ' <span class="tag gray">BV không có</span>' : "") + (red ? ' <span class="tag red">⚠ chống chỉ định</span>' : fl.some(function (x) { return x[0] === "orange"; }) ? ' <span class="tag orange">thận trọng</span>' : "") + "</button>"; }
@@ -10091,7 +10098,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
       ["4. Đường dùng", d.route], ["5. Tốc độ tiêm/truyền", d.rate], ["6. Cách pha", d.prep], ["Thể tích cần lấy", vol], ["7. Dung môi tương thích", d.solv], ["Thời điểm dùng trong chu kỳ hồi sức", d.when], ["8. Thời gian truyền/tác dụng", d.dur], ["9. Nhắc lại / tối đa", d.rep], ["10. Chống chỉ định", d.ci], ["11. Cảnh báo / thận trọng", d.caut], ["12. Theo dõi", d.monit], ["13. Phương án tiếp theo", d.next], ["Khuyến cáo", d.cor], ["Nguồn hướng dẫn", d.src]].filter(Boolean);
     return '<h3>' + d.n + "</h3>" + (d.av === "no" ? '<div class="pi gray"><b>Bệnh viện KHÔNG có</b> — chỉ để tham khảo theo hướng dẫn; xem “Phương án tiếp theo”.</div>' : d.av === "u" ? '<div class="pi orange">Chưa xác minh sẵn có tại bệnh viện.</div>' : '<div class="pi green">Bệnh viện có</div>') + fl.filter(function (x) { return x[0] !== "gray"; }).map(function (x) { return '<div class="pi ' + x[0] + '"><b>Theo dữ liệu BN:</b> ' + x[1] + "</div>"; }).join("") + '<dl class="rxg">' + rows.filter(function (r) { return r[1] && r[1] !== "—"; }).map(function (r) { return "<dt" + (r[2] ? ' class="glon"' : "") + ">" + r[0] + "</dt><dd" + (r[2] ? ' class="glon"' : "") + ">" + r[1] + "</dd>"; }).join("") + "</dl>" + (d.reg && d.av !== "no" && CCP.inf.regs[d.reg] ? '<button class="flnb" data-iv="' + CCP.inf.regs[d.reg].d + '" data-ivr="' + d.reg + '">Mở bộ tính liều (đã chọn sẵn phác đồ) ›</button>' : "") + '<button class="flnb" data-sclose="1">Đóng — quay lại đúng bước đang xem</button><p class="note">Bác sĩ kiểm tra lại liều theo cân nặng, chức năng thận/gan và tờ hướng dẫn sử dụng. Cần thẩm định chuyên môn trước khi dùng lâm sàng.</p>';
   }
-  function flW() { return $("#flfw") || $("#flwrap"); }
+  function flW() { return $("#flwrap"); }
   function flSetZ(z, px, py) { // phóng quanh điểm (px,py) trong khung nhìn
     var w = flW(), sv = w && w.querySelector("svg"); if (!sv) return; var vb = sv.viewBox.baseVal, o = S.fl.z; z = Math.min(3, Math.max(0.08, z)); px = px == null ? w.clientWidth / 2 : px; py = py == null ? w.clientHeight / 2 : py;
     var cx = (w.scrollLeft + px) / o, cy = (w.scrollTop + py) / o; S.fl.z = z; sv.setAttribute("width", Math.round(vb.width * z)); sv.setAttribute("height", Math.round(vb.height * z)); w.scrollLeft = cx * z - px; w.scrollTop = cy * z - py;
@@ -10103,21 +10110,91 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
   }
   // Đưa ô đang xem vào giữa khung sơ đồ
   function flCenter(sm) { var w = flW(), cn = w && w.querySelector('[data-fn="' + S.fl.cur + '"]'); if (!cn) return; var b = cn.getBBox(), z = S.fl.z, L = Math.max(0, (b.x + b.width / 2) * z - w.clientWidth / 2), T = Math.max(0, b.height * z > w.clientHeight - 20 ? b.y * z - 10 : (b.y + b.height / 2) * z - w.clientHeight / 2); if (sm && w.scrollTo) w.scrollTo({ left: L, top: T, behavior: "smooth" }); else { w.scrollLeft = L; w.scrollTop = T; } }
-  // Toàn màn hình: lớp phủ riêng, có thẻ chi tiết phía dưới
-  function flFs() {
-    var e = $("#flfs"); if (!S.fl.fs || S.view !== "flow") { if (e) e.remove(); document.body.classList.remove("flfs"); return; }
-    var f = CCP.flows.F[S.fl.id], P = flPN(), H = CCP.flowUI.hints(P, flModule()), node = flN(f, S.fl.cur) || f.nodes[0], old = e && e.querySelector("#flfw"), pos = old && [old.scrollLeft, old.scrollTop];
-    if (!e) { e = document.createElement("div"); e.id = "flfs"; document.body.appendChild(e); document.body.classList.add("flfs"); }
-    e.innerHTML = '<div class="ffh"><b>' + f.n + '</b><button class="icb" data-flback="1" aria-label="Quay lại"' + (S.fl.hist.length ? "" : " disabled") + ">" + ic("left") + '</button><button class="icb" data-flhome="1" aria-label="Bắt đầu lại">' + FLIC.re + '</button><button class="ffx" data-flfs="0">Đóng</button></div>' + flCanvas(f, P, H, "flfw", "f") + '<div class="ffs' + (S.fl.sheet ? " open" : "") + '"><button class="ffg" data-flsheet="1" aria-expanded="' + !!S.fl.sheet + '">' + (S.fl.sheet ? "Thu gọn chi tiết ▾" : "Chi tiết: " + node.ti.replace(/\n/g, " ") + " ▴") + '</button><div class="ffc">' + flCard(f, node, P, H, "") + "</div></div>";
-    if (S.fl.auto) flFit(true); else if (pos) { var w = $("#flfw"); w.scrollLeft = pos[0]; w.scrollTop = pos[1]; } else flCenter();
+  /* ---------- V42.1: chế độ toàn màn hình độc lập ----------
+     Lớp phủ riêng trên toàn bộ phần mềm; trang bên dưới giữ nguyên, không dựng lại.
+     Phóng/kéo bằng viewBox nên chữ và đường nối luôn sắc nét, không có thanh cuộn. */
+  var FS = null, fsReq = false; // fsReq: chính phần mềm đã xin toàn màn hình của trình duyệt
+  function fsBox() { var r = FS.cv.getBoundingClientRect(), cs = getComputedStyle(FS.el), n = function (k) { return parseFloat(cs.getPropertyValue(k)) || 0; }, w = r.width, h = r.height, land = w > h, sh = FS.sel ? FS.sh.getBoundingClientRect() : null, I = { l: n("padding-left") + 8, r: n("padding-right") + (land ? 60 : 8), t: n("padding-top") + (land ? 8 : 56), b: n("padding-bottom") + (land ? 8 : 60) }; if (sh && sh.width) { if (land) I.r = w - sh.left + 8; else I.b = h - sh.top + 8; } return { w: w, h: h, I: I, land: land, aw: Math.max(60, w - I.l - I.r), ah: Math.max(60, h - I.t - I.b) }; }
+  function fsDraw() { if (!FS || FS.raf) return; FS.raf = requestAnimationFrame(function () { if (!FS) return; FS.raf = 0; var b = FS.cv.getBoundingClientRect(); FS.sv.setAttribute("viewBox", [FS.x, FS.y, b.width / FS.z, b.height / FS.z].map(function (v) { return +v.toFixed(2); }).join(" ")); }); }
+  function fsClamp(o) { var b = fsBox(), vw = b.w / o.z, vh = b.h / o.z; o.x = Math.min(FS.W - 0.35 * vw, Math.max(-0.65 * vw, o.x)); o.y = Math.min(FS.H - 0.35 * vh, Math.max(-0.65 * vh, o.y)); return o; }
+  function fsZoom(z, px, py) { var b = fsBox(); z = Math.min(4, Math.max(Math.min(0.5, FS.whole * 0.8), z)); if (px == null) { px = b.I.l + b.aw / 2; py = b.I.t + b.ah / 2; } var cx = FS.x + px / FS.z, cy = FS.y + py / FS.z; return fsClamp({ z: z, x: cx - px / z, y: cy - py / z }); }
+  function fsSet(o, anim) {
+    cancelAnimationFrame(FS.an); if (!anim || (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches)) { FS.x = o.x; FS.y = o.y; FS.z = o.z; fsDraw(); return; }
+    var a = { x: FS.x, y: FS.y, z: FS.z }, t0 = performance.now(); (function st(n) { if (!FS) return; var k = Math.min(1, (n - t0) / 200); k = k < 0 ? 0 : 1 - Math.pow(1 - k, 3); FS.z = a.z + (o.z - a.z) * k; FS.x = a.x + (o.x - a.x) * k; FS.y = a.y + (o.y - a.y) * k; fsDraw(); if (k < 1) FS.an = requestAnimationFrame(st); })(t0);
   }
+  function fsNode(id) { return FS.sv.querySelector('[data-fn="' + id + '"] .bx').getBBox(); }
+  // "whole": trọn sơ đồ; "read": vừa chiều rộng nhưng chữ vẫn đọc được, bắt đầu ở ô đang xem
+  function fsFit(kind, anim) {
+    var b = fsBox(); FS.whole = Math.min(b.aw / FS.W, b.ah / FS.H); FS.fit = kind; var z, x, y;
+    if (kind === "whole" || FS.whole >= 0.75) { z = Math.min(1.6, FS.whole); x = FS.W / 2 - (b.I.l + b.aw / 2) / z; y = FS.H / 2 - (b.I.t + b.ah / 2) / z; }
+    else {
+      z = Math.min(1.25, Math.max(0.62, b.aw / FS.W)); var n = fsNode(FS.cur), vw = b.aw / z, vh = b.ah / z, cx = n.x + n.width / 2, cy = n.y + n.height / 2;
+      cx = FS.W <= vw ? FS.W / 2 : Math.min(FS.W - vw / 2, Math.max(vw / 2, cx)); cy = FS.H <= vh ? FS.H / 2 : Math.min(FS.H - vh / 2, Math.max(vh / 2, cy)); x = cx - (b.I.l + b.aw / 2) / z; y = cy - (b.I.t + b.ah / 2) / z;
+    }
+    fsSet({ x: x, y: y, z: z }, anim);
+  }
+  function fsShow(id) { var b = fsBox(), n = fsNode(id), z = FS.z, vh = b.ah / z; fsSet({ z: z, x: n.x + n.width / 2 - (b.I.l + b.aw / 2) / z, y: n.height > vh ? n.y - b.I.t / z : n.y + n.height / 2 - (b.I.t + b.ah / 2) / z }, true); }
+  function fsPaint() { var f = CCP.flows.F[FS.id], P = flPN(), H = CCP.flowUI.hints(P, flModule()); FS.cv.innerHTML = flSvg(f, P, H, { uid: "f", cur: FS.cur, zoom: 1 }); FS.sv = FS.cv.querySelector("svg"); var v = FS.sv.viewBox.baseVal; FS.W = v.width; FS.H = v.height; FS.sv.setAttribute("width", "100%"); FS.sv.setAttribute("height", "100%"); FS.sv.setAttribute("preserveAspectRatio", "xMinYMin meet"); }
+  function fsSheet(id, drug) { // thẻ chi tiết của ô vừa chạm; không đổi lựa chọn ở trang bên dưới
+    FS.sel = id || null; FS.sh.hidden = !id; if (!id) { FS.sh.innerHTML = ""; return; }
+    var f = CCP.flows.F[FS.id], P = flPN(), H = CCP.flowUI.hints(P, flModule()), m = S.fl.mode, body; S.fl.mode = "all"; body = drug ? flowDrugHtml(drug) : flCard(f, flN(f, id), P, H, ""); S.fl.mode = m;
+    FS.sh.innerHTML = '<div class="fsg">' + (drug ? '<button class="fsk" data-fsnode="' + id + '">‹ Về ô sơ đồ</button>' : "<span>Chi tiết ô</span>") + '<button class="fsk" data-fsclose="1">Ẩn chi tiết</button></div><div class="fsc">' + body + "</div>"; FS.sh.querySelector(".fsc").scrollTop = 0;
+  }
+  function fsPick(id) { FS.cur = id; var o = { x: FS.x, y: FS.y, z: FS.z }; fsPaint(); FS.sv.setAttribute("viewBox", [o.x, o.y, FS.cv.clientWidth / o.z, FS.cv.clientHeight / o.z].join(" ")); fsSheet(id); fsShow(id); }
+  function fsNative() { var d = document, e = d.documentElement; return { on: d.fullscreenElement || d.webkitFullscreenElement, rq: e.requestFullscreen || e.webkitRequestFullscreen, ex: d.exitFullscreen || d.webkitExitFullscreen }; }
+  // iPad: vuốt xuống trong toàn màn hình của Safari sẽ tự thoát, trùng thao tác kéo sơ đồ → chỉ dùng lớp phủ
+  function fsIOS() { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform || "") && navigator.maxTouchPoints > 1); }
+  function fsOpen(btn) {
+    if (FS || S.view !== "flow") return; var mn = $(".main"), w = $("#flwrap"), el = document.createElement("div"), B = function (a, l, h) { return '<button data-fsz="' + a + '" aria-label="' + l + '" title="' + l + '">' + h + "</button>"; };
+    el.id = "flfs"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Sơ đồ toàn màn hình: " + CCP.flows.F[S.fl.id].n);
+    el.innerHTML = '<div class="fscv"></div><button class="fsx" data-fsx="1" aria-label="Thoát toàn màn hình" title="Thoát toàn màn hình">' + ic("x") + '</button><div class="fsb">' + B("-", "Thu nhỏ", "−") + B("fit", "Vừa màn hình", FLIC.fit) + B("+", "Phóng to", "+") + '</div><div class="fssh" hidden></div>';
+    FS = { el: el, cv: el.firstChild, sh: el.lastChild, id: S.fl.id, cur: (flN(CCP.flows.F[S.fl.id], S.fl.cur) || CCP.flows.F[S.fl.id].nodes[0]).id, x: 0, y: 0, z: 1, whole: 1, auto: true, btn: btn, keep: [mn.scrollTop, w ? w.scrollLeft : 0, w ? w.scrollTop : 0] };
+    document.body.appendChild(el); document.body.classList.add("flfs"); $(".app").inert = true; fsPaint(); fsFit("read"); fsGest(FS); var x = el.querySelector(".fsx"); try { x.focus({ preventScroll: true }); } catch (e) {}
+    el.addEventListener("click", fsClick); var N = fsNative(); if (N.rq && !fsIOS() && !N.on) { try { var pr = N.rq.call(document.documentElement); fsReq = true; if (pr && pr.catch) pr.catch(function () { fsReq = false; }); } catch (e) { fsReq = false; } }
+  }
+  function fsKeep(k) { var mn = $(".main"), w = $("#flwrap"); if (mn) mn.scrollTop = k[0]; if (w) { w.scrollLeft = k[1]; w.scrollTop = k[2]; } }
+  function fsClose() {
+    if (!FS) return; var o = FS, N = fsNative(); FS = null; cancelAnimationFrame(o.an); cancelAnimationFrame(o.raf); if (o.off) o.off(); document.body.classList.remove("flfs"); $(".app").inert = false; o.el.remove(); S.fl.fsT = Date.now();
+    if (o.nat && N.on && N.ex) { try { var pr = N.ex.call(document); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+    if (o.id !== S.fl.id || S.view !== "flow") return; fsKeep(o.keep); if (o.nat) [80, 300, 600].forEach(function (d) { setTimeout(function () { if (!FS && S.view === "flow") fsKeep(o.keep); }, d); }); try { if (o.btn && o.btn.isConnected) o.btn.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function fsClick(e) {
+    if (FS && FS.mv) { e.stopPropagation(); e.preventDefault(); return; } var t = e.target.closest("[data-fsx],[data-fsz],[data-fsclose],[data-fsnode],[data-fld],[data-flnext],[data-flhome],[data-flct],[data-fn],button,a"); if (!t) { if (FS.sel && e.target.closest(".fscv")) fsSheet(null); e.stopPropagation(); return; }
+    var D = t.dataset, own = true; FS.auto = false;
+    if (D.fsx) fsClose(); else if (D.fsz) { if (D.fsz === "fit") { fsSheet(null); FS.auto = true; fsFit(FS.fit === "whole" ? "read" : "whole", true); } else { FS.fit = ""; fsSet(fsZoom(FS.z * (D.fsz === "+" ? 1.3 : 1 / 1.3)), true); } }
+    else if (D.fsclose) fsSheet(null); else if (D.fsnode) fsSheet(D.fsnode); else if (D.fld && FS.sel) fsSheet(FS.sel, D.fld); else if (D.flnext) fsPick(D.flnext); else if (D.flhome) fsPick(CCP.flows.F[FS.id].nodes[0].id); else if (D.flct) { S.fl.ct = D.flct; fsSheet(FS.sel); } else if (D.fn) { if (FS.sel === D.fn) fsSheet(null); else fsPick(D.fn); } else { own = false; if (D.dz || D.fl || D.go) fsClose(); }
+    if (own) { e.stopPropagation(); e.preventDefault(); }
+  }
+  // Kéo tự do mọi hướng, chụm hai ngón, bánh xe chuột, phím
+  function fsGest(F) {
+    var P = {}, ks = function () { return Object.keys(P); }, g = null, v = null, opt = { passive: false };
+    function two() { var k = ks(), a = P[k[0]], b = P[k[1]]; return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+    function dn(e) { if (e.pointerType === "mouse" && e.button) return; cancelAnimationFrame(F.an); if (!ks().length) { F.mv = false; F.ds = [e.clientX, e.clientY]; } P[e.pointerId] = { x: e.clientX, y: e.clientY }; v = null; if (ks().length === 2) { g = two(); F.mv = true; } }
+    function mv(e) {
+      var q = P[e.pointerId]; if (!q || FS !== F) return; var dx = e.clientX - q.x, dy = e.clientY - q.y, n = ks().length; if (n === 1 && !F.mv && Math.hypot(e.clientX - F.ds[0], e.clientY - F.ds[1]) < 7) return; q.x = e.clientX; q.y = e.clientY; if (!F.mv) { F.mv = true; F.el.classList.add("drag"); } F.auto = false; F.fit = "";
+      if (n >= 2) { var w = two(), o = fsZoom(F.z * w.d / g.d, w.x, w.y); o.x -= (w.x - g.x) / o.z; o.y -= (w.y - g.y) / o.z; g = w; fsClamp(o); F.x = o.x; F.y = o.y; F.z = o.z; }
+      else { var c = fsClamp({ z: F.z, x: F.x - dx / F.z, y: F.y - dy / F.z }), t = performance.now(); F.x = c.x; F.y = c.y; if (v) { var dt = Math.max(1, t - v.t); v = { t: t, x: 0.6 * dx / dt + 0.4 * v.x, y: 0.6 * dy / dt + 0.4 * v.y }; } else v = { t: t, x: 0, y: 0 }; }
+      fsDraw();
+    }
+    function up(e) {
+      if (!P[e.pointerId]) return; delete P[e.pointerId]; var n = ks().length; if (n >= 2) { g = two(); return; } if (n === 1) { v = null; return; } F.el.classList.remove("drag"); setTimeout(function () { F.mv = false; }, 40);
+      if (v && FS === F && performance.now() - v.t < 60 && Math.hypot(v.x, v.y) > 0.25) { var l = performance.now(); (function st(n2) { if (FS !== F) return; var dt = Math.max(0, Math.min(40, n2 - l)); l = n2; var c = fsClamp({ z: F.z, x: F.x - v.x * dt / F.z, y: F.y - v.y * dt / F.z }); F.x = c.x; F.y = c.y; fsDraw(); var k = Math.pow(0.994, dt); v.x *= k; v.y *= k; if (Math.hypot(v.x, v.y) > 0.03) F.an = requestAnimationFrame(st); })(l); }
+    }
+    function wh(e) { if (!e.target.closest(".fscv")) return; e.preventDefault(); cancelAnimationFrame(F.an); F.auto = false; F.fit = ""; var u = e.deltaMode === 1 ? 24 : 1; if (e.ctrlKey || e.metaKey) { var o = fsZoom(F.z * Math.exp(-e.deltaY * u / 250), e.clientX, e.clientY); F.x = o.x; F.y = o.y; F.z = o.z; } else { var c = fsClamp({ z: F.z, x: F.x + (e.shiftKey ? e.deltaY : e.deltaX) * u / F.z, y: F.y + (e.shiftKey ? 0 : e.deltaY) * u / F.z }); F.x = c.x; F.y = c.y; } fsDraw(); }
+    function key(e) { var s = 90 / F.z, m = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key]; if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); if (F.sel) fsSheet(null); else fsClose(); } else if (e.target.closest && e.target.closest(".fssh")) return; else if (m) { e.preventDefault(); fsSet(fsClamp({ z: F.z, x: F.x + m[0], y: F.y + m[1] })); } else if (e.key === "+" || e.key === "=" || e.key === "-") { e.preventDefault(); fsSet(fsZoom(F.z * (e.key === "-" ? 1 / 1.3 : 1.3)), true); } else if (e.key === "0") fsFit("whole", true); else if ((e.key === "Enter" || e.key === " ") && e.target.dataset && e.target.dataset.fn) { e.preventDefault(); e.stopPropagation(); fsPick(e.target.dataset.fn); } }
+    function no(e) { if (!e.target.closest || !e.target.closest(".fssh")) e.preventDefault(); }
+    var bw = F.cv.clientWidth, bh = F.cv.clientHeight, ro = new ResizeObserver(function () { if (FS !== F) return; var w = F.cv.clientWidth, h = F.cv.clientHeight; if (w === bw && h === bh) return; if (F.auto) fsFit(F.fit || "read"); else { F.x += (bw - w) / 2 / F.z; F.y += (bh - h) / 2 / F.z; fsSet(fsClamp({ x: F.x, y: F.y, z: F.z })); } bw = w; bh = h; }); ro.observe(F.cv);
+    F.cv.addEventListener("pointerdown", dn); window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up); F.el.addEventListener("wheel", wh, opt); document.addEventListener("keydown", key, true);
+    ["touchmove", "gesturestart", "gesturechange"].forEach(function (n) { F.el.addEventListener(n, no, opt); }); F.off = function () { ro.disconnect(); window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up); document.removeEventListener("keydown", key, true); };
+  }
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(function (n) { document.addEventListener(n, function () { var N = fsNative(); if (N.on) { if (FS) FS.nat = true; else if (fsReq) { fsReq = false; try { N.ex.call(document); } catch (e) {} } } else if (FS && FS.nat) fsClose(); }); });
   function flN(f, id) { for (var i = 0; i < f.nodes.length; i++) if (f.nodes[i].id === id) return f.nodes[i]; return null; }
-  // Đường ngắn nhất từ ô đầu tới ô đang xem (V42.0) — để "đi từng bước" luôn có đường đi thật, không phải các ô đã chạm ngẫu nhiên
+  // Đường ngắn nhất từ ô đầu tới ô đang xem (V42.1) — để "đi từng bước" luôn có đường đi thật, không phải các ô đã chạm ngẫu nhiên
   function flPath(f, to) { var st = f.nodes[0].id, pre = {}, q = [st], x; pre[st] = 0; while (q.length) { x = q.shift(); if (x === to) break; flN(f, x).nx.forEach(function (e) { if (!(e[0] in pre)) { pre[e[0]] = x; q.push(e[0]); } }); } if (!(to in pre)) return []; var r = []; x = pre[to]; while (x) { r.unshift(x); x = pre[x]; } return r; }
   function flFix(f) { var c = S.fl.hist.concat([S.fl.cur]), ok = c[0] === f.nodes[0].id && c.every(function (id, i) { return !i || (flN(f, c[i - 1]) || { nx: [] }).nx.some(function (e) { return e[0] === id; }); }); if (!ok) S.fl.hist = flPath(f, S.fl.cur); }
-  function flMode(m) { S.fl.mode = m; ST.set("flm", m); S.fl.auto = true; S.fl.fs = false; flGo(); flShow(".flh"); }
+  function flMode(m) { S.fl.mode = m; ST.set("flm", m); S.fl.auto = true; flGo(); flShow(".flh"); }
   function flShow(sel) { setTimeout(function () { var e = $(sel), tb = $(".fltb"); if (e) { e.style.scrollMarginTop = ((tb ? tb.offsetHeight : 0) + 10) + "px"; e.scrollIntoView({ block: "start", behavior: "smooth" }); } }, 30); }
-  function flGo(id, node) { if (id && CCP.flows.F[id] && id !== S.fl.id) { S.fl.id = id; S.fl.hist = []; S.fl.ans = {}; S.fl.auto = true; } if (node) { if (node !== S.fl.cur) S.fl.hist.push(S.fl.cur); S.fl.cur = node; } try { history.replaceState(null, "", "#flow-" + S.fl.id); } catch (e) {} if (S.view !== "flow") { go("flow"); try { $(".main").scrollTop = 0; window.scrollTo(0, 0); } catch (e) {} } else { var sc = $(".main").scrollTop, w0 = $("#flwrap"), p0 = w0 && [w0.scrollLeft, w0.scrollTop], au = S.fl.auto; $(".main").innerHTML = flowView(); if (!S.fl.fs) { var w1 = $("#flwrap"); if (p0 && w1 && !au) { w1.scrollLeft = p0[0]; w1.scrollTop = p0[1]; flCenter(true); } else flFit(true); } $(".main").scrollTop = sc; } flFs(); }
+  function flGo(id, node) { if (id && CCP.flows.F[id] && id !== S.fl.id) { S.fl.id = id; S.fl.hist = []; S.fl.ans = {}; S.fl.auto = true; } if (node) { if (node !== S.fl.cur) S.fl.hist.push(S.fl.cur); S.fl.cur = node; } try { history.replaceState(null, "", "#flow-" + S.fl.id); } catch (e) {} if (S.view !== "flow") { go("flow"); try { $(".main").scrollTop = 0; window.scrollTo(0, 0); } catch (e) {} } else { var sc = $(".main").scrollTop, w0 = $("#flwrap"), p0 = w0 && [w0.scrollLeft, w0.scrollTop], au = S.fl.auto; $(".main").innerHTML = flowView(); { var w1 = $("#flwrap"); if (p0 && w1 && !au) { w1.scrollLeft = p0[0]; w1.scrollTop = p0[1]; flCenter(true); } else flFit(true); } $(".main").scrollTop = sc; } }
   // V38: giữ nguyên vị trí và bước đang xem khi mở/đóng cửa sổ thuốc
   function flRestore() { var p = S.fl.pos; if (!p || S.view !== "flow" || p[3] !== S.fl.cur) return; var mn = $(".main"), fw = $("#flwrap"); if (mn) mn.scrollTop = p[0]; if (fw) { fw.scrollTop = p[1]; fw.scrollLeft = p[2]; } }
   function flBtnHtml(P) { var pk = CCP.flowUI.pick(CCP.ecg ? CCP.ecg.norm(P) : P); return pk ? '<button class="flcta" data-fl="' + pk[0] + '" data-fln="s">' + ic("siren") + "XEM SƠ ĐỒ XỬ TRÍ VÀ ĐIỀU TRỊ <span>— " + pk[1] + "</span></button>" : ""; }
@@ -10618,7 +10695,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     $$(".seg.md button").forEach(function (b) { b.classList.toggle("on", S.view === "learn" ? b.dataset.m === "learn" : b.dataset.m === S.mode); });
     renderNav();
     var m = $(".main"), v = S.view;
-    if (v !== "flow" && $("#flfs")) { S.fl.fs = false; flFs(); }
+    if (v !== "flow" && FS) fsClose();
     if (v === "dz") m.innerHTML = dzView();
     else if (v === "em") m.innerHTML = emHome();
     else if (v === "drugs") m.innerHTML = drugsView();
@@ -10675,21 +10752,20 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     if (D.plcopy) { var pa = $("#res"); if (!pa) return; var tx = pa.cloneNode(true); $$("details.eng,.ctl,button", tx).forEach(function (x) { x.remove(); }); $$("details", tx).forEach(function (x) { x.setAttribute("open", ""); }); copy(APPNAME + " – " + APPVER + "\nTác giả: " + AUTHOR + "\n" + dz(S.dz).name + " — " + new Date().toLocaleDateString("vi-VN") + "\n\n" + (tx.innerText || tx.textContent).replace(/\n{3,}/g, "\n\n") + "\n\nCông cụ hỗ trợ quyết định lâm sàng — đối chiếu hướng dẫn gốc, tờ HDSD và quy trình BV.", "Đã sao chép phác đồ"); return; }
     if (D.reset) { S.P = { comorb: [], meds: [], allergy: [] }; render(); toast("Đã xóa toàn bộ dữ kiện"); return; }
     if (D.fl) { S.fl.lib = false; if (D.fl !== S.fl.id) { S.fl.id = D.fl; S.fl.hist = []; S.fl.ans = {}; S.fl.auto = true; S.fl.cur = D.fln || "s"; flGo(); } else flGo(null, D.fln || "s"); if (S.view === "flow") setTimeout(function () { var e = $(".flh"), tb = $(".fltb"); if (e) { e.style.scrollMarginTop = ((tb ? tb.offsetHeight : 0) + 10) + "px"; e.scrollIntoView({ block: "start", behavior: "smooth" }); } }, 30); return; }
-    if (D.fn) { if (S.fl.fs) S.fl.sheet = true; flGo(null, D.fn); if (!S.fl.fs) setTimeout(function () { var e = $("#flstep"); if (e) e.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 30); return; }
-    if (D.flnext) { S.fl.ans[S.fl.cur] = D.flnext; flGo(null, D.flnext); if (S.fl.mode === "step" && !S.fl.fs) flShow("#flstep"); return; }
+    if (D.fn) { flGo(null, D.fn); setTimeout(function () { var e = $("#flstep"); if (e) e.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 30); return; }
+    if (D.flnext) { S.fl.ans[S.fl.cur] = D.flnext; flGo(null, D.flnext); if (S.fl.mode === "step") flShow("#flstep"); return; }
     if (D.flmode) { flMode(D.flmode); return; }
     if (D.fltop) { flShow("#flwrap"); return; }
     if (D.flat) { S.fl.cur = D.flat; S.fl.hist = []; flMode("step"); return; }
     if (D.flqf) { S.fl.qf = D.flqf; flGo(); return; }
     if (D.flct) { S.fl.ct = D.flct; flGo(); return; }
     if (D.fllib) { S.fl.lib = !S.fl.lib; flGo(); if (S.fl.lib) flShow(".fllib"); return; }
-    if (D.flsheet) { S.fl.sheet = !S.fl.sheet; flFs(); return; }
-    if (D.flfs != null) { S.fl.fs = D.flfs === "1"; S.fl.sheet = false; S.fl.auto = true; if (S.fl.fs) flFs(); else { flFs(); flGo(); } return; }
+    if (D.flfs) { var mn1 = t.closest(".flmn"); if (mn1) mn1.open = false; fsOpen(t); return; }
     if (D.fljump) { S.fl.cur = S.fl.hist[+D.fljump]; S.fl.hist = S.fl.hist.slice(0, +D.fljump); flGo(); flShow("#flstep"); return; }
-    if (D.flback) { if (S.fl.hist.length) { S.fl.cur = S.fl.hist.pop(); flGo(); if (S.fl.mode === "step" && !S.fl.fs) flShow("#flstep"); } return; }
-    if (D.flhome) { S.fl.hist = []; S.fl.ans = {}; S.fl.cur = CCP.flows.F[S.fl.id].nodes[0].id; flGo(); if (S.fl.mode === "step" && !S.fl.fs) flShow("#flstep"); return; }
+    if (D.flback) { if (S.fl.hist.length) { S.fl.cur = S.fl.hist.pop(); flGo(); if (S.fl.mode === "step") flShow("#flstep"); } return; }
+    if (D.flhome) { S.fl.hist = []; S.fl.ans = {}; S.fl.cur = CCP.flows.F[S.fl.id].nodes[0].id; flGo(); if (S.fl.mode === "step") flShow("#flstep"); return; }
     if (D.flz) { var mn0 = t.closest(".flmn"); if (mn0) mn0.open = false; if (D.flz === "fit") { S.fl.auto = true; S.fl.fitAll = true; flFit(true); return; } flSetZ(D.flz === "1" ? 1 : S.fl.z * (D.flz === "+" ? 1.25 : 0.8)); return; }
-    if (D.fld) { var mn = $(".main"), fw = $("#flwrap"); if (S.fl.fs && innerWidth > 1180) { S.fl.fs = false; flFs(); } S.fl.pos = [mn ? mn.scrollTop : 0, fw ? fw.scrollTop : 0, fw ? fw.scrollLeft : 0, S.fl.cur]; openSide(flowDrugHtml(D.fld)); flRestore(); setTimeout(flRestore, 60); return; }
+    if (D.fld) { var mn = $(".main"), fw = $("#flwrap"); S.fl.pos = [mn ? mn.scrollTop : 0, fw ? fw.scrollTop : 0, fw ? fw.scrollLeft : 0, S.fl.cur]; openSide(flowDrugHtml(D.fld)); flRestore(); setTimeout(flRestore, 60); return; }
     if (D.afset) { S.P.afset = D.afset; $$('[data-pf="afset"]').forEach(function (b) { b.classList.toggle("on", b.dataset.v === D.afset); }); results(); setTimeout(function () { var el = $(D.afset === "ed" ? "#af2" : "#af14"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 30); return; }
     if (D.afgo) { var eg = $("#af" + D.afgo); if (eg) eg.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (D.afcopy) { var plA = CCP.plans.build(S.dz, S.P, S.gl === "both" ? "esc" : S.gl, dz(S.dz)), XA = plA.af; if (!XA) return; var strip = function (x) { return String(x || "").replace(/<[^>]+>/g, ""); };
@@ -10760,8 +10836,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     document.addEventListener("mousedown", function (e) { var w = inW(e); if (w && e.button === 0) m = { w: w, x: e.clientX, y: e.clientY, l: w.scrollLeft, t: w.scrollTop, mv: 0 }; });
     document.addEventListener("mousemove", function (e) { if (!m) return; var dx = e.clientX - m.x, dy = e.clientY - m.y; if (Math.abs(dx) + Math.abs(dy) > 5) m.mv = 1; if (m.mv) { m.w.scrollLeft = m.l - dx; m.w.scrollTop = m.t - dy; m.w.classList.add("drag"); e.preventDefault(); } });
     document.addEventListener("mouseup", function () { if (!m) return; var w = m.w, mv = m.mv; m = null; w.classList.remove("drag"); if (mv) { var stop = function (e) { e.stopPropagation(); e.preventDefault(); }; window.addEventListener("click", stop, { capture: true, once: true }); setTimeout(function () { window.removeEventListener("click", stop, { capture: true }); }, 60); } });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && S.fl.fs) { S.fl.fs = false; flFs(); flGo(); } });
-    var rs; window.addEventListener("resize", function () { clearTimeout(rs); rs = setTimeout(function () { if (S.view === "flow" && flW()) flCenter(); }, 150); });
+    var rs; window.addEventListener("resize", function () { clearTimeout(rs); rs = setTimeout(function () { if (S.view === "flow" && flW() && !FS && !(Date.now() - (S.fl.fsT || 0) < 900)) flCenter(); }, 150); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { CCP.flowUI.remeasure(); if (S.view === "flow") { S.fl.auto = true; flGo(); } });
   })();
   buildIdx(); applyTheme(); fsApply(); rpApply(); pinApply(); fromHash();

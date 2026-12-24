@@ -12,7 +12,7 @@ WIDGETS.septrend=(()=>{let rows=[];const F=[['t','Giờ',''],['map','MAP',''],['
   (rows.length?'<div class="rxw"><table class="tbl"><thead><tr>'+F.map(f=>'<th>'+f[1]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+F.map(f=>'<td>'+(r[f[0]]==null?'–':esc(r[f[0]]))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'');},
   act(x){if(x==='add'){const r={};let n=0;for(const f of F){const e=document.getElementById('st_'+f[0]);if(!e||e.value==='')continue;r[f[0]]=f[0]==='t'?e.value:Number(e.value);n++;}if(!n){toast('Nhập ít nhất một chỉ số.');return;}if(!r.t){const d=new Date();r.t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}rows.push(r);}
    else if(x==='undo')rows.pop();else if(x==='clr')rows=[];this.after();}};})();
-const APPVER='2.12.0-rc12 (24/12/2026)';const CREDITS=['Thiết kế và phát triển bởi ThS. BS. Thái Trần Phúc Thiện'];
+const APPVER='2.12.0-rc13 (24/12/2026)';const CREDITS=['Thiết kế và phát triển bởi ThS. BS. Thái Trần Phúc Thiện'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strip=s=>String(s||'').replace(/<[^>]+>/g,'');
@@ -305,7 +305,7 @@ function openTools(){$('#mbox').innerHTML='<div class="mh"><h2>Công cụ tính<
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
  if(a==='open')openDisease(id,{view:b.dataset.view||undefined});
  else if(a==='ccopy'){const el=b.closest('details.calc');if(el&&el._copy)copyText(el._copy,'Đã sao chép lý do chỉ định (chỉ từ dữ liệu đã nhập).');}
- else if(a.startsWith('w:')){const [,w,x]=a.split(':');if(WIDGETS[w])WIDGETS[w].act(x,b);}
+ else if(a.startsWith('w:')){const j=a.indexOf(':',2),w=a.slice(2,j),x=a.slice(j+1);if(WIDGETS[w])WIDGETS[w].act(x,b);}
  else if(a==='relt'){relOpen=!relOpen;render();}
  else if(a==='stcol'){stCol=!stCol;render();}
  else if(a==='sopen'){document.body.classList.remove('compact');setTimeout(()=>$('#q').focus(),30);}

@@ -769,6 +769,11 @@ html{scroll-padding-top:calc(var(--toph) + var(--gbh,0px) + 10px)}
 /* điện thoại: dòng liều dài xuống hàng thẳng cột, không tụt ra dưới nhãn */
 @media(max-width:600px){.rx tr.ln td:not(.dn){display:flow-root;padding-inline-start:calc(96px*var(--fs))}.rx tr.ln td:not(.dn)::before{display:block;float:inline-start;width:calc(92px*var(--fs));margin-inline-start:calc(-96px*var(--fs))}}
 @media print{.qn,.vbar .ibtn,.vst .ibtn{display:none!important}}
+.hpsl{margin:8px 0 4px;color:var(--mute);font-size:calc(12.5px*var(--fs));font-weight:600}
+.hpstr{gap:8px;margin-top:0}.hpstr .chip{min-height:42px!important;min-width:64px;justify-content:center;padding:6px 14px!important;font-size:calc(14.5px*var(--fs))!important}
+.hpstr .chip.on{background:var(--sel);border-color:var(--sel);color:#fff}
+.hpstr .chip:disabled{opacity:.5;border-style:dashed;text-decoration:line-through;cursor:not-allowed}
+.hpno{margin:6px 0 0;color:var(--caut);font-size:calc(12.5px*var(--fs));line-height:1.4}.hpsrc{display:block;margin-top:8px;color:var(--mute)}
 </style>
 <script>(function(){var n=0;function show(t){try{if(n++>3)return;var d=document.getElementById('errbar');if(!d){d=document.createElement('div');d.id='errbar';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#5a1f1f;color:#fff;font:12px/1.4 monospace;padding:8px 10px;border-radius:8px;white-space:pre-wrap;max-height:40vh;overflow:auto';d.onclick=function(){d.remove()};(document.body||document.documentElement).appendChild(d)}d.textContent+=(d.textContent?'\n':'')+'[Lỗi '+n+'] '+t+'  (chạm để đóng – chụp màn hình để báo lỗi)'}catch(e){}}
 window.addEventListener('error',function(e){var m=e.message||'';if(/^Script error/i.test(m)&&!e.lineno)return;if(e.error&&e.error.stack)m+='\n'+String(e.error.stack).split('\n').slice(0,3).join('\n');show(m+' @'+(e.lineno||'?')+':'+(e.colno||'?'))});

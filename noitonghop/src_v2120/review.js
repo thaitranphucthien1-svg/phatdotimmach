@@ -28,7 +28,7 @@ function render(){document.querySelectorAll('.tabs button').forEach(b=>b.classLi
  else m.innerHTML=tab==='test'?viewTests():tab==='drug'?viewDrugs():tab==='rep'?viewRep():viewRefs();
  document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.id===store.mode));}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
- if(a.startsWith('w:')){const [,w,x]=a.split(':');EXTW[w].act(x,b);}
+ if(a.startsWith('w:')){const j=a.indexOf(':',2),w=a.slice(2,j),x=a.slice(j+1);EXTW[w].act(x,b);}
  else if(a==='tab'){tab=id;render();scrollTo(0,0);}
  else if(a==='mode'){store.mode=id;render();}
  else if(a==='open'){if(id==='ckd'||id==='aki'){tab=id;render();scrollTo(0,0);}else toast('Liên kết sang bài "'+id+'" chỉ có trong ứng dụng chính.');}

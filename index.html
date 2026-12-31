@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cardiology Clinical Pro 2026 – V42.1</title>
+<title>Cardiology Clinical Pro 2026 – V43</title>
 <meta name="author" content="ThS. BS. Thái Trần Phúc Thiện">
 <meta name="description" content="Hỗ trợ lựa chọn phác đồ tim mạch tương tác theo ESC và AHA/ACC — học tập và tham khảo lâm sàng">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -970,7 +970,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
   <header class="hd">
     <svg class="ecg" viewBox="0 0 520 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 H70 l6 -4 6 4 H120 l4 4 8 -34 8 42 6 -8 H190 q10 -10 20 0 H260 l6 -4 6 4 H310 l4 4 8 -34 8 42 6 -8 H380 q10 -10 20 0 H450 l6 -4 6 4 H520"/></svg>
     <button class="ib menu" id="menuBtn" data-menu="1" aria-label="Mở danh mục bệnh lý"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M4 6h16M4 18h16"/></svg></button>
-    <div class="logo" data-go="home" role="link" tabindex="0" style="cursor:pointer"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28 C6 20 2 15 2 10 a7 7 0 0 1 14-2 a7 7 0 0 1 14 2 c0 5-4 10-14 18z" fill="#c8102e"/><path d="M5 15 h6 l2-4 3 8 2-5 h9" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div class="lt"><span class="ln">CARDIOLOGY <b>CLINICAL PRO</b> 2026 <span class="ver">V42.1</span></span><span class="la">Tác giả: ThS. BS. Thái Trần Phúc Thiện</span></div></div>
+    <div class="logo" data-go="home" role="link" tabindex="0" style="cursor:pointer"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28 C6 20 2 15 2 10 a7 7 0 0 1 14-2 a7 7 0 0 1 14 2 c0 5-4 10-14 18z" fill="#c8102e"/><path d="M5 15 h6 l2-4 3 8 2-5 h9" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div class="lt"><span class="ln">CARDIOLOGY <b>CLINICAL PRO</b> 2026 <span class="ver">V43</span></span><span class="la">Tác giả: ThS. BS. Thái Trần Phúc Thiện</span></div></div>
     <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="Tìm bệnh, thuốc hoặc từ khóa… (phím /)" aria-label="Tìm kiếm bệnh lý và thuốc"><div class="sres" role="listbox"></div></div>
     <div class="ctl">
       <button class="ib sbtn" data-sopenq="1" aria-label="Tìm kiếm"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -1231,7 +1231,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
   var CCP = G.CCP = G.CCP || {};
   CCP.refs = {
     esc_hf_2026: { t: "2026 ESC Guidelines for the management of heart failure", org: "ESC (HFA)", y: 2026, src: "Eur Heart J 2026 (online 28/08/2026)", url: "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/heart-failure/", ver: "2026-11-24", st: "meta",
-      note: "Điểm mới đã kiểm chứng qua thông cáo ESC/EHJ: bỏ HFmrEF; HFrEF = LVEF <50%, HFpEF = LVEF ≥50%; 'suy tim mất bù' thay 'suy tim cấp'; phân giai đoạn A–D; FMT/AMT/GDIT; MRA nhóm I trong suy tim mạn có triệu chứng bất kể LVEF; semaglutide/tirzepatide IIa cho HFpEF béo phì. Liều cụ thể trong website lấy từ bảng liều kinh điển (ESC 2021/AHA 2022) — cần đối chiếu bảng liều của bản 2026." },
+      note: "Điểm mới đã kiểm chứng qua thông cáo ESC/EHJ: bỏ HFmrEF; HFrEF = LVEF <50%, HFpEF = LVEF ≥50%; 'suy tim mất bù' thay 'suy tim cấp'; phân giai đoạn A–D; FMT/AMT/GDIT; MRA và ức chế SGLT2: nhóm I, mức A trong suy tim có triệu chứng bất kể LVEF; semaglutide/tirzepatide IIa cho HFpEF béo phì. ESC 2026 (mục 6 và phần rung nhĩ): verapamil/diltiazem không khuyến cáo ở HFrEF. Liều cụ thể trong website lấy từ bảng liều kinh điển (ESC 2021/AHA 2022) — cần đối chiếu bảng liều của bản 2026." },
     esc_hf_2021: { t: "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure (+ 2023 Focused Update)", org: "ESC", y: 2021, src: "Eur Heart J 2021;42:3599–3726; Eur Heart J 2023;44:3627–3639", url: "https://www.escardio.org/guidelines/", ver: "2026-11-24", st: "known", note: "Đã được thay thế bởi ESC 2026 — chỉ dùng để tham chiếu bảng liều thuốc kinh điển." },
     aha_hf_2022: { t: "2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure", org: "AHA/ACC/HFSA", y: 2022, src: "Circulation 2022;145:e895–e1032; JACC 2022;79:e263–e421", url: "https://www.acc.org/guidelines", ver: "2026-11-24", st: "known" },
     acc_hfpef_2026: { t: "2026 ACC Expert Consensus Decision Pathway for the Management of HFpEF", org: "ACC", y: 2026, src: "JACC 2026", url: "https://www.acc.org/guidelines", ver: "2026-11-24", st: "meta", note: "Đã xác nhận được công bố; chưa trích nội dung chi tiết vào website." },
@@ -1407,7 +1407,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
       ae: "Phù cổ chân (phụ thuộc liều), đỏ bừng, đau đầu, tăng sản lợi.", inter: "Simvastatin (giới hạn 20 mg/ngày); ức chế CYP3A4 mạnh ↑ nồng độ.", mon: "HA, phù.", stop: "Phù nặng, tụt HA.", refs: HTR.concat(["esc_ccs_2024"]), fl: ["hypoT"] },
     diltiazem: { n: "Diltiazem", en: "Diltiazem", g: "ccb", f: "Viên 60 mg; viên phóng thích kéo dài 90–360 mg; lọ tiêm 25 mg (một số nước)", m: "Chẹn kênh canxi non-dihydropyridine — giảm dẫn truyền nút nhĩ thất, giảm tần số, giảm co bóp.",
       ind: "Kiểm soát tần số rung/cuồng nhĩ (LVEF >40%); nhịp nhanh trên thất; đau thắt ngực, co thắt mạch vành.", start: "Uống: 60 mg × 3 lần/ngày hoặc 120 mg phóng thích kéo dài/ngày. TM: 0,25 mg/kg trong 2 phút.", load: "TM: 0,25 mg/kg (~20 mg), nhắc lại 0,35 mg/kg sau 15 phút nếu cần.", maint: "Uống 120–360 mg/ngày; truyền 5–15 mg/giờ", target: "Theo tần số tim", max: "360 mg/ngày (uống); 15 mg/giờ (TM)", route: "Uống, tĩnh mạch", freq: "1–3 lần/ngày", time: "Trước bữa ăn (viên thường).",
-      titr: "Tăng mỗi 1–2 ngày (uống) theo nhịp tim.", renal: "Thận trọng.", hep: "Giảm liều suy gan.", ciA: "LVEF ≤40% / suy tim mất bù; block AV độ II–III, suy nút xoang chưa đặt máy; tụt HA; rung nhĩ có hội chứng tiền kích thích (WPW); nhịp nhanh QRS rộng chưa rõ cơ chế.", ciR: "Dùng cùng chẹn beta TM.",
+      titr: "Tăng mỗi 1–2 ngày (uống) theo nhịp tim.", renal: "Thận trọng.", hep: "Giảm liều suy gan.", ciA: "LVEF ≤40% / suy tim LVEF <50% (HFrEF, ESC 2026) / suy tim mất bù; block AV độ II–III, suy nút xoang chưa đặt máy; tụt HA; rung nhĩ có hội chứng tiền kích thích (WPW); nhịp nhanh QRS rộng chưa rõ cơ chế.", ciR: "Dùng cùng chẹn beta TM.",
       ae: "Nhịp chậm, block AV, tụt HA, phù, táo bón.", inter: "Ức chế CYP3A4: simvastatin/lovastatin (giới hạn liều), ciclosporin, tacrolimus ↑; chẹn beta (nhịp chậm); digoxin ↑; DOAC (↑ nhẹ).", mon: "Nhịp tim, HA, ECG.", stop: "Nhịp <50, block AV, tụt HA, dấu hiệu suy tim.", refs: AFR, fl: ["brady", "hypoT"] },
     verapamil: { n: "Verapamil", en: "Verapamil", g: "ccb", f: "Viên 40 / 80 / 120 mg; viên phóng thích kéo dài 240 mg; ống 5 mg/2 mL", m: "Chẹn kênh canxi non-dihydropyridine (ức chế nút nhĩ thất mạnh).",
       ind: "Kiểm soát tần số rung nhĩ (LVEF >40%); kết thúc nhịp nhanh vào lại nút nhĩ thất; nhịp nhanh thất phân nhánh (fascicular VT); đau thắt ngực.", start: "Uống: 40–80 mg × 3 lần/ngày. TM: 2,5–5 mg trong 2 phút.", load: "TM: 5–10 mg (0,075–0,15 mg/kg) trong 2 phút, nhắc lại 5–10 mg sau 15–30 phút.", maint: "120–480 mg/ngày", target: "Theo tần số tim", max: "480 mg/ngày", route: "Uống, tĩnh mạch", freq: "1–3 lần/ngày", time: "—",
@@ -1441,7 +1441,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
       ae: "Toan chuyển hóa, hạ K⁺, dị cảm.", inter: "Aspirin liều cao (độc tính).", mon: "Khí máu/HCO₃⁻, K⁺, Na niệu.", stop: "Toan chuyển hóa, HCO₃⁻ <18.", refs: HFR, fl: ["kDown"] },
     /* ===== MRA ===== */
     spironolactone: { n: "Spironolactone", en: "Spironolactone", g: "mra", f: "Viên 25 / 50 mg", m: "Đối kháng thụ thể mineralocorticoid (không chọn lọc) — chống xơ hóa, giữ K⁺.",
-      ind: "HFrEF (FMT); suy tim mạn có triệu chứng bất kể LVEF (ESC 2026: nhóm I — đối chiếu bản gốc); THA kháng trị (bước 4); cường aldosteron nguyên phát.", start: "12,5–25 mg × 1 lần/ngày.", load: "Không áp dụng.", maint: "25–50 mg/ngày", target: "HFrEF: 50 mg/ngày; THA kháng trị: 25–50 mg", max: "50 mg/ngày (suy tim)", route: "Uống", freq: "1 lần/ngày", time: "Buổi sáng, cùng bữa ăn.",
+      ind: "HFrEF (FMT); suy tim mạn có triệu chứng bất kể LVEF (ESC 2026: nhóm I, mức A); THA kháng trị (bước 4); cường aldosteron nguyên phát.", start: "12,5–25 mg × 1 lần/ngày.", load: "Không áp dụng.", maint: "25–50 mg/ngày", target: "HFrEF: 50 mg/ngày; THA kháng trị: 25–50 mg", max: "50 mg/ngày (suy tim)", route: "Uống", freq: "1 lần/ngày", time: "Buổi sáng, cùng bữa ăn.",
       titr: "Tăng lên 50 mg sau 4–8 tuần nếu K⁺ ≤5,0 và chức năng thận ổn định.", renal: "eGFR 30–50: 12,5–25 mg/ngày hoặc cách ngày; eGFR <30: tránh dùng.", hep: "Thận trọng xơ gan.",
       ciA: "K⁺ >5,0 mmol/L khi khởi trị; creatinin >221 µmol/L (2,5 mg/dL) hoặc eGFR <30; bệnh Addison; phối hợp ACEi + ARB.", ciR: "Dùng bổ sung K⁺, lợi tiểu giữ K, trimethoprim, ức chế CYP3A4 mạnh (eplerenone).",
       ae: "Tăng K⁺, suy thận, vú to/đau vú ở nam (~10%), rối loạn kinh nguyệt.", inter: "ACEi/ARB/ARNI (tăng K⁺ — cần theo dõi), bổ sung K⁺, NSAID, trimethoprim, digoxin.", mon: "K⁺, creatinin: 1 tuần, 4 tuần sau khởi trị/tăng liều, sau đó 1, 2, 3, 6 tháng rồi mỗi 4 tháng.",
@@ -2645,7 +2645,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
         ["<b>Suy tim LVEF giảm</b>", "ARNI/ACEi/ARB, chẹn beta, MRA, SGLT2i; thêm amlodipin nếu cần", "<b>Tránh</b> diltiazem, verapamil, chẹn alpha, moxonidin"],
         ["Suy tim LVEF bảo tồn", "SGLT2i, MRA, lợi tiểu khi sung huyết; kiểm soát HA", ""],
         ["<b>Sau đột quỵ / TIA</b>", "ACEi/ARB + CCB hoặc thiazide", "Bắt đầu lại sau giai đoạn cấp; mục tiêu như chung"],
-        ["<b>Rung nhĩ</b>", "Chẹn beta hoặc CCB non-DHP (khi LVEF >40%) giúp kiểm soát tần số", "HA không kiểm soát làm tăng chảy máu khi kháng đông"],
+        ["<b>Rung nhĩ</b>", "Chẹn beta hoặc CCB non-DHP (khi LVEF >40%, không có suy tim) giúp kiểm soát tần số", "HA không kiểm soát làm tăng chảy máu khi kháng đông"],
         ["<b>Người cao tuổi / suy yếu</b>", "Khởi đầu liều thấp, có thể đơn trị ở ≥85 tuổi/suy yếu", "Đo HA tư thế đứng; ALARA khi không dung nạp"],
         ["<b>Thai kỳ</b>", "Labetalol, nifedipin tác dụng kéo dài, methyldopa; <b>chống chỉ định ACEi/ARB/ARNI</b>", "Điều trị khi ≥140/90 (AHA/ACC 2025); aspirin liều thấp dự phòng tiền sản giật ở thai phụ nguy cơ cao"],
         ["Phụ nữ trong độ tuổi sinh đẻ", "Tư vấn tránh thai khi dùng ACEi/ARB", "Đổi thuốc trước khi có thai"]])],
@@ -2737,7 +2737,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
 
   var rate = tb(["Thuốc", "Cấp (TM)", "Duy trì (uống)", "Khi nào dùng"], [
     ["Chẹn beta: {{d:metoprolol_t|metoprolol}}, {{d:bisoprolol|bisoprolol}}", "Metoprolol 2,5–5 mg TM chậm, nhắc lại mỗi 5 phút (tổng ≤15 mg)", "Bisoprolol 1,25–20 mg/ngày; metoprolol 50–400 mg/ngày", "Mọi LVEF (ưu tiên khi LVEF ≤40%)"],
-    ["CCB non-DHP: {{d:diltiazem|diltiazem}}, {{d:verapamil|verapamil}}", "Diltiazem 0,25 mg/kg TM; verapamil 2,5–10 mg TM", "Diltiazem 60–360 mg; verapamil 40–480 mg", "Chỉ khi LVEF >40%"],
+    ["CCB non-DHP: {{d:diltiazem|diltiazem}}, {{d:verapamil|verapamil}}", "Diltiazem 0,25 mg/kg TM; verapamil 2,5–10 mg TM", "Diltiazem 60–360 mg; verapamil 40–480 mg", "Chỉ khi LVEF >40% và không có suy tim LVEF <50% (ESC 2026)"],
     ["{{d:digoxin|Digoxin}}", "0,25–0,5 mg TM, tổng ≤1–1,5 mg/24 giờ", "0,0625–0,25 mg/ngày (nồng độ <1,2 ng/mL)", "Mọi LVEF; phối hợp; ít vận động"],
     ["{{d:amiodarone|Amiodarone}}", "300 mg TM trong 30–60 phút (hoặc 150 mg/10 phút) → 900–1.200 mg/24 giờ", "200 mg/ngày", "Cứu vãn khi huyết động không ổn định/suy tim nặng, thất bại thuốc khác"]]);
 
@@ -2759,7 +2759,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
       { id: "slow", n: "Đáp ứng thất chậm", html: ul(["Tìm nguyên nhân: thuốc (chẹn beta, CCB, digoxin, amiodarone), ngộ độc digoxin, tăng K⁺, suy giáp, bệnh hệ dẫn truyền.", "Ngừng/giảm thuốc gây chậm; atropine nếu triệu chứng; tạo nhịp tạm thời nếu huyết động không ổn định.", "Khoảng ngừng >5 giây có triệu chứng hoặc nhịp chậm không do thuốc → chỉ định tạo nhịp vĩnh viễn (hội chứng nhịp nhanh–chậm)."]) },
       { id: "stable", n: "Huyết động ổn định", html: ul(["Kiểm soát tần số bằng thuốc; đánh giá kháng đông.", "Kiểm soát nhịp nếu triệu chứng, rung nhĩ <24 giờ (ESC) hoặc đã kháng đông ≥3 tuần/TEE loại trừ huyết khối.", "Chuyển nhịp sớm không bắt buộc — chiến lược 'chờ và xem' (RACE 7) chấp nhận được với rung nhĩ mới <36 giờ."]) },
       { id: "unstable", n: "Huyết động không ổn định", html: al("red", "Tụt HA, sốc, phù phổi, thiếu máu cơ tim tiến triển, ngất do tần số nhanh → <b>Sốc điện chuyển nhịp đồng bộ khẩn cấp</b> " + cr("I") + ".") + ul(["Năng lượng: sốc 2 pha, ưu tiên năng lượng tối đa (ESC 2024: liều cao hiệu quả hơn) — theo máy (thường 150–200 J hoặc tối đa).", "An thần ngắn; đặt điện cực trước–sau hoặc trước–bên.", "Heparin trước chuyển nhịp nếu không trì hoãn; kháng đông ≥4 tuần sau.", "Amiodarone TM khi không thể sốc điện/rung nhĩ tái phát ngay."]) },
-      { id: "hf", n: "Rung nhĩ kèm suy tim", html: ul(["Kiểm soát tần số: chẹn beta (HFrEF), digoxin; tránh diltiazem/verapamil khi LVEF ≤40%.", "Amiodarone TM khi huyết động không ổn định.", "Kiểm soát nhịp bằng triệt đốt ở HFrEF nghi bệnh cơ tim do nhịp nhanh " + cr("I") + " (ESC 2024); CASTLE-AF, CASTLE-HTx.", "Kháng đông theo CHA₂DS₂-VA (suy tim = 1 điểm)."]) },
+      { id: "hf", n: "Rung nhĩ kèm suy tim", html: ul(["Kiểm soát tần số: chẹn beta (HFrEF), digoxin; tránh diltiazem/verapamil khi LVEF ≤40% hoặc suy tim LVEF <50% (HFrEF theo ESC 2026).", "Amiodarone TM khi huyết động không ổn định.", "Kiểm soát nhịp bằng triệt đốt ở HFrEF nghi bệnh cơ tim do nhịp nhanh " + cr("I") + " (ESC 2024); CASTLE-AF, CASTLE-HTx.", "Kháng đông theo CHA₂DS₂-VA (suy tim = 1 điểm)."]) },
       { id: "valve", n: "Rung nhĩ kèm bệnh van tim", html: al("red", "Van tim cơ học hoặc hẹp van hai lá vừa–nặng (hậu thấp): BẮT BUỘC dùng kháng vitamin K (warfarin), KHÔNG dùng DOAC.") + ul(["Các bệnh van khác (hở hai lá, hẹp/hở chủ, van sinh học >3 tháng, sau TAVI): DOAC được.", "Mục tiêu INR theo loại van: xem {{d:warfarin|warfarin}}."]) },
       { id: "wpw", n: "Hội chứng tiền kích thích", html: al("red", "Rung nhĩ tiền kích thích (QRS rộng, không đều, thay đổi hình dạng): TRÁNH thuốc ức chế nút nhĩ thất (adenosine, chẹn beta, diltiazem, verapamil, digoxin) và amiodarone TM (AHA 2023: có hại) — nguy cơ rung thất.") + ul(["Không ổn định → sốc điện đồng bộ ngay.", "Ổn định → sốc điện hoặc procainamide/ibutilide TM (AHA; tùy sẵn có); ESC 2019 SVT: ibutilide/procainamide, flecainide/propafenone.", "Sau đó triệt đốt đường phụ " + cr("I") + "."]) }],
     tabs: {
@@ -2902,12 +2902,12 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
       dx: "<p>Dựa vào ECG; phân biệt thể điển hình (CTI) để quyết định triệt đốt.</p>",
       ddx: ul(["Nhịp nhanh xoang ~150", "Nhịp nhanh nhĩ", "AVNRT/AVRT", "Rung nhĩ thô"]),
       risk: "<p>Nguy cơ đột quỵ và chỉ định kháng đông <b>như rung nhĩ</b> (CHA₂DS₂-VA/VASc) — {{s:cha2ds2va|CHA₂DS₂-VA}} · {{s:cha2ds2vasc|CHA₂DS₂-VASc}} · {{s:hasbled|HAS-BLED}}.</p>",
-      em: ul(["Không ổn định: sốc điện đồng bộ (cuồng nhĩ đáp ứng với năng lượng thấp, thường 50–100 J 2 pha).", "Ổn định: kiểm soát tần số (khó hơn rung nhĩ) bằng chẹn beta, diltiazem/verapamil (LVEF >40%).", "Chuyển nhịp: sốc điện hoặc tạo nhịp vượt tần số (qua dây điện cực nhĩ/thực quản); ibutilide TM (nếu có); KHÔNG dùng flecainide/propafenone đơn độc (nguy cơ dẫn 1:1).", "Kháng đông quanh chuyển nhịp như rung nhĩ."]),
+      em: ul(["Không ổn định: sốc điện đồng bộ (cuồng nhĩ đáp ứng với năng lượng thấp, thường 50–100 J 2 pha).", "Ổn định: kiểm soát tần số (khó hơn rung nhĩ) bằng chẹn beta, diltiazem/verapamil (LVEF >40%, không có suy tim LVEF <50%).", "Chuyển nhịp: sốc điện hoặc tạo nhịp vượt tần số (qua dây điện cực nhĩ/thực quản); ibutilide TM (nếu có); KHÔNG dùng flecainide/propafenone đơn độc (nguy cơ dẫn 1:1).", "Kháng đông quanh chuyển nhịp như rung nhĩ."]),
       med: ul(["Kháng đông như rung nhĩ.", "Kiểm soát tần số: {{d:bisoprolol|chẹn beta}}, {{d:diltiazem|diltiazem}}, {{d:verapamil|verapamil}}, {{d:digoxin|digoxin}}.", "Duy trì nhịp: {{d:amiodarone|amiodarone}}, dronedarone, sotalol (kém hiệu quả hơn triệt đốt)."]),
       intv: ul(["<b>Triệt đốt CTI là lựa chọn đầu tay</b> cho cuồng nhĩ điển hình tái phát/có triệu chứng (tỷ lệ thành công >90%) — ESC/AHA " + cr("I") + ".", "Cuồng nhĩ không điển hình: triệt đốt tại trung tâm có kinh nghiệm (lập bản đồ 3D).", "Sau triệt đốt CTI: theo dõi rung nhĩ (thường xuất hiện sau)."]),
       surg: "<p>Không có chỉ định phẫu thuật riêng; xử trí khi phẫu thuật tim khác.</p>",
       drug: "<p>{{d:apixaban}} · {{d:rivaroxaban}} · {{d:dabigatran}} · {{d:edoxaban}} · {{d:warfarin}} · {{d:metoprolol_t}} · {{d:diltiazem}} · {{d:verapamil}} · {{d:digoxin}} · {{d:amiodarone}}</p>",
-      ci: ul(["Flecainide/propafenone không kèm thuốc ức chế nút nhĩ thất (dẫn truyền 1:1).", "CCB non-DHP khi LVEF ≤40%."]),
+      ci: ul(["Flecainide/propafenone không kèm thuốc ức chế nút nhĩ thất (dẫn truyền 1:1).", "CCB non-DHP khi LVEF ≤40% hoặc suy tim LVEF <50% (ESC 2026)."]),
       mon: ul(["Tần số thất, triệu chứng; ECG sau chuyển nhịp/triệt đốt.", "Thuốc kháng đông như rung nhĩ."]),
       adm: ul(["Huyết động không ổn định, tần số thất nhanh không kiểm soát, suy tim."]),
       icu: ul(["Sốc, cuồng nhĩ 1:1, rối loạn nhịp kèm suy tim nặng."]),
@@ -2990,7 +2990,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
       ["Hỗ trợ cơ học/ghép tim", "Suy tim giai đoạn D — giới thiệu trung tâm sớm"]]),
     surg: ul(["CABG ở bệnh mạch vành nhiều nhánh + LVEF ≤35% (STICH).", "Phẫu thuật van khi có chỉ định.", "LVAD bền vững, ghép tim — suy tim tiến triển."]),
     drug: "<p>{{d:sacval}} · {{d:enalapril}} · {{d:ramipril}} · {{d:lisinopril}} · {{d:captopril}} · {{d:candesartan}} · {{d:valsartan}} · {{d:losartan}} · {{d:bisoprolol}} · {{d:carvedilol}} · {{d:metoprolol_s}} · {{d:nebivolol}} · {{d:spironolactone}} · {{d:eplerenone}} · {{d:finerenone}} · {{d:dapagliflozin}} · {{d:empagliflozin}} · {{d:furosemide}} · {{d:torsemide}} · {{d:hctz}} · {{d:acetazolamide}} · {{d:ivabradine}} · {{d:digoxin}} · {{d:dobutamine}} · {{d:milrinone}} · {{d:levosimendan}} · {{d:noradrenaline}} · {{d:nitroglycerin}} · {{d:nitroprusside}}</p>",
-    ci: tb(["Thuốc", "Tránh trong suy tim (HFrEF)"], [["Diltiazem, verapamil", "LVEF ≤40% (tăng nhập viện)"], ["NSAID, ức chế COX-2", "Giữ muối nước, suy thận"], ["Thiazolidinedione (glitazone)", "Tăng nhập viện suy tim"], ["Saxagliptin", "Tăng nhập viện suy tim"], ["Thuốc chống loạn nhịp nhóm I, dronedarone", "Tăng tử vong (HFrEF)"], ["Chẹn alpha (doxazosin), moxonidine", "Tăng nguy cơ suy tim/tử vong"], ["Phối hợp ACEi + ARB + MRA", "Tăng K⁺, suy thận"], ["ACEi cùng ARNI", "Phù mạch — cách ≥36 giờ"]]),
+    ci: tb(["Thuốc", "Tránh trong suy tim (HFrEF)"], [["Diltiazem, verapamil", "LVEF <50% (HFrEF — ESC 2026: không khuyến cáo do giảm co bóp)"], ["NSAID, ức chế COX-2", "Giữ muối nước, suy thận"], ["Thiazolidinedione (glitazone)", "Tăng nhập viện suy tim"], ["Saxagliptin", "Tăng nhập viện suy tim"], ["Thuốc chống loạn nhịp nhóm I, dronedarone", "Tăng tử vong (HFrEF)"], ["Chẹn alpha (doxazosin), moxonidine", "Tăng nguy cơ suy tim/tử vong"], ["Phối hợp ACEi + ARB + MRA", "Tăng K⁺, suy thận"], ["ACEi cùng ARNI", "Phù mạch — cách ≥36 giờ"]]),
     mon: ul(["Nhập viện: cân nặng, xuất–nhập, Na niệu (2 giờ), creatinin, K⁺, Na⁺ hằng ngày; dấu sung huyết; HA, SpO₂.", "Ngoại trú: K⁺, creatinin 1–2 tuần sau mỗi lần tăng liều RAAS/MRA; NT-proBNP; LVEF 3–6 tháng sau tối ưu.", "Chấp nhận creatinin tăng ≤50% (hoặc đến 266 µmol/L) khi khởi trị ACEi/ARNI; tăng nhẹ eGFR ban đầu với SGLT2i là dự kiến."]),
     adm: ul(["Suy tim mất bù cần lợi tiểu TM.", "Giảm tưới máu, tụt HA, suy hô hấp, rối loạn nhịp có triệu chứng.", "HCVC kèm suy tim, suy thận cấp, rối loạn điện giải nặng (Na⁺ <130, K⁺ >6,0)."]),
     icu: ul(["Sốc tim (SCAI ≥C) hoặc cần vận mạch/tăng co bóp.", "Suy hô hấp cần NIV thất bại/đặt nội khí quản.", "Rối loạn nhịp nặng; cần hỗ trợ tuần hoàn cơ học."]),
@@ -3261,7 +3261,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
       intv: ul(["Triệt đốt qua catheter: NTT đường ra thất phải triệu chứng (ESC 2022 " + cr("I") + "); bệnh cơ tim do NTT (LVEF giảm, gánh nặng cao) " + cr("I") + "; NTT khởi phát rung thất."]),
       surg: "<p>Không có chỉ định phẫu thuật riêng. Ổ NTT vùng thượng tâm mạc khó triệt đốt qua catheter có thể triệt đốt khi phẫu thuật tim vì lý do khác (hiếm).</p>",
       drug: "<p>{{d:bisoprolol}} · {{d:metoprolol_s}} · {{d:verapamil}} · {{d:diltiazem}} · {{d:flecainide}} · {{d:propafenone}} · {{d:amiodarone}}</p>",
-      ci: ul(["Flecainide/propafenone khi có bệnh mạch vành/LVEF giảm (CAST).", "CCB non-DHP khi LVEF ≤40%."]),
+      ci: ul(["Flecainide/propafenone khi có bệnh mạch vành/LVEF giảm (CAST).", "CCB non-DHP khi LVEF ≤40% hoặc suy tim LVEF <50% (ESC 2026)."]),
       mon: ul(["Holter + siêu âm định kỳ (6–12 tháng) khi gánh nặng cao để phát hiện giảm LVEF."]),
       adm: ul(["Kèm ngất, nhanh thất bền bỉ, thiếu máu cơ tim cấp."]), icu: ul(["NTT khởi phát rung thất tái phát (electrical storm)."]),
       dc: ul(["Đa số xử trí ngoại trú. Khi nhập viện: đã loại trừ thiếu máu cấp, điều chỉnh K⁺/Mg²⁺, không còn VT bền bỉ trên monitor."]), fu: ul(["Gánh nặng >10%: Holter + siêu âm mỗi 6–12 tháng để phát hiện giảm LVEF.", "Sau triệt đốt: Holter 3–6 tháng; LVEF hồi phục gợi ý bệnh cơ tim do NTT."]), ref: "" },
@@ -3282,7 +3282,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
       med: ul(["Không triệu chứng: không điều trị.", "Triệu chứng: giảm kích thích; {{d:bisoprolol|chẹn beta}} hoặc {{d:diltiazem|CCB non-DHP}}.", "Không dùng kháng đông chỉ vì NTT nhĩ (chưa có rung nhĩ)."]),
       intv: ul(["Triệt đốt hiếm khi cần — chỉ khi NTT nhĩ rất dày gây triệu chứng nặng/bệnh cơ tim, hoặc khởi phát rung nhĩ từ ổ xác định."]),
       surg: "<p>Không có chỉ định phẫu thuật cho NTT nhĩ.</p>", drug: "<p>{{d:bisoprolol}} · {{d:metoprolol_s}} · {{d:diltiazem}} · {{d:verapamil}}</p>",
-      ci: ul(["CCB non-DHP khi LVEF ≤40% hoặc block AV.", "Thuốc chống loạn nhịp nhóm IC chỉ vì NTT nhĩ (nguy cơ > lợi ích).", "Kháng đông khi chưa ghi nhận rung nhĩ."]), mon: ul(["Holter định kỳ khi gánh nặng cao (phát hiện rung nhĩ); tầm soát rung nhĩ cơ hội (bắt mạch, thiết bị đeo).", "TSH, điện giải khi gánh nặng tăng."]),
+      ci: ul(["CCB non-DHP khi LVEF ≤40% hoặc suy tim LVEF <50% (ESC 2026), hoặc block AV.", "Thuốc chống loạn nhịp nhóm IC chỉ vì NTT nhĩ (nguy cơ > lợi ích).", "Kháng đông khi chưa ghi nhận rung nhĩ."]), mon: ul(["Holter định kỳ khi gánh nặng cao (phát hiện rung nhĩ); tầm soát rung nhĩ cơ hội (bắt mạch, thiết bị đeo).", "TSH, điện giải khi gánh nặng tăng."]),
       adm: ul(["Hiếm khi cần — chỉ khi kèm nhịp nhanh trên thất bền bỉ, rung nhĩ mới có triệu chứng, hoặc bệnh nền cấp (nhiễm trùng, cường giáp nặng)."]), icu: ul(["Không cần hồi sức vì NTT nhĩ đơn thuần; chỉ khi bệnh nền nặng."]), dc: ul(["Điều trị ngoại trú; khi nhập viện vì bệnh khác: ra viện theo bệnh chính."]), fu: ul(["Tầm soát rung nhĩ định kỳ ở BN gánh nặng cao, đặc biệt ≥65 tuổi hoặc nhiều yếu tố nguy cơ.", "Kiểm soát THA, cân nặng, rượu, ngưng thở khi ngủ."]), ref: "" },
     refs: ["esc_svt_2019", "esc_af_2024"] };
 
@@ -4255,7 +4255,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     tabs: {
       ov: "<p>Tăng LDL-C là nguyên nhân gây xơ vữa. Hướng dẫn: ESC/EAS 2019 + Focused Update 2025; ACC/AHA Dyslipidemia 2026 (thay Cholesterol 2018) — tái lập mục tiêu LDL-C, dùng PREVENT-ASCVD.</p>",
       cls: ul(["Tăng LDL-C (nguyên phát: tăng cholesterol gia đình; thứ phát: suy giáp, hội chứng thận hư, ứ mật, thuốc).", "Tăng triglyceride (≥1,7 mmol/L; nặng ≥10 mmol/L — nguy cơ viêm tụy).", "Tăng Lp(a) (≥50 mg/dL hoặc ≥105–125 nmol/L: tăng nguy cơ).", "Rối loạn hỗn hợp, HDL thấp."]),
-      stg: pr(tb(["Nhóm nguy cơ (ESC)", "Mục tiêu LDL-C"], [["Rất cao (BTMXV, ĐTĐ có tổn thương cơ quan đích, BTM nặng, SCORE2 ≥ ngưỡng rất cao)", "<1,4 mmol/L (<55 mg/dL) và giảm ≥50%"], ["Cao", "<1,8 mmol/L (<70 mg/dL) và giảm ≥50%"], ["Trung bình", "<2,6 mmol/L (<100 mg/dL)"], ["Thấp", "<3,0 mmol/L (<116 mg/dL)"]]), tb(["Nhóm (ACC/AHA 2026)", "Mục tiêu LDL-C"], [["Nguy cơ ranh giới/trung bình (PREVENT-ASCVD)", "<100 mg/dL"], ["Nguy cơ cao", "<70 mg/dL"], ["BTMXV/rất cao", "<55 mg/dL (non-HDL-C <85)"]])),
+      stg: pr(tb(["Nhóm nguy cơ (ESC)", "Mục tiêu LDL-C"], [["Rất cao (BTMXV, ĐTĐ có tổn thương cơ quan đích, BTM nặng, SCORE2 ≥ ngưỡng rất cao)", "<1,4 mmol/L (<55 mg/dL) và giảm ≥50%"], ["Cao", "<1,8 mmol/L (<70 mg/dL) và giảm ≥50%"], ["Trung bình", "<2,6 mmol/L (<100 mg/dL)"], ["Thấp", "<3,0 mmol/L (<116 mg/dL)"]]), tb(["Nhóm (ACC/AHA 2026)", "Mục tiêu LDL-C"], [["Nguy cơ ranh giới/trung bình (PREVENT-ASCVD)", "<100 mg/dL"], ["Nguy cơ cao", "<70 mg/dL"], ["Đái tháo đường 40–75 tuổi, chưa có BTMXV", "<100 mg/dL (<70 nếu PREVENT ≥10%)"], ["BTMXV không thuộc nhóm rất cao", "<70 mg/dL (non-HDL-C <100)"], ["BTMXV nguy cơ rất cao", "<55 mg/dL (non-HDL-C <85)"]])),
       sx: ul(["Thường không triệu chứng; u vàng gân, cung giác mạc sớm (tăng cholesterol gia đình); viêm tụy (TG rất cao)."]),
       lab: ul(["Lipid máu (không cần nhịn đói), non-HDL-C, ApoB khi TG cao/ĐTĐ/béo phì.", "Lp(a) đo 1 lần trong đời (cả ESC và ACC/AHA 2026 " + cr("I") + ").", "TSH, glucose, chức năng gan, thận, protein niệu (nguyên nhân thứ phát).", "CAC khi quyết định điều trị còn phân vân (ACC/AHA 2026)."]),
       dx: "<p>Theo trị số lipid + nhóm nguy cơ. Tăng cholesterol gia đình: tiêu chuẩn Dutch Lipid Clinic Network.</p>",
@@ -5870,7 +5870,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     N("ecv", "em", 2, 1, "Sốc điện đồng bộ ngay", "RN ≥200 J hai pha · cuồng nhĩ 200 J\nKhông chờ kháng đông\nheparin/DOAC càng sớm càng tốt", { dr: ["ecv"], cor: "ESC I C · AHA 1 C-LD" }),
     N("q2", "q", 1, 2, "Tiền kích thích (WPW)?", "", { ctx: "wpw", nx: [["wpw", "Có"], ["q3", "Không"]] }),
     N("wpw", "em", 0, 2, "RN TIỀN KÍCH THÍCH", "KHÔNG chẹn beta, CCB, digoxin,\namiodaron TM, adenosin (3: Harm)\nSốc điện đồng bộ\n→ chuyển điện sinh lý", { dr: ["ecv", "proc"] }),
-    N("q3", "q", 1, 3, "LVEF ≤40% / suy tim mất bù?", "", { ctx: "lowef", nx: [["ref", "Có"], ["pef", "Không"]] }),
+    N("q3", "q", 1, 3, "LVEF ≤40%, suy tim LVEF <50% hoặc mất bù?", "", { ctx: "lowef", nx: [["ref", "Có"], ["pef", "Không"]] }),
     N("ref", "warn", 0, 3, "LVEF ≤40% / suy tim cấp", "Digoxin TM · amiodaron TM (BN nặng)\nchẹn beta khi hết sung huyết\nKHÔNG diltiazem/verapamil", { dr: ["dig_iv", "amio_af", "bb_po", "ccb_iv"], nx: [["q4"]] }),
     N("pef", "tx", 1, 4, "LVEF >40%", "Chẹn beta hoặc diltiazem\n(BV: dạng uống) · digoxin phối hợp\nmục tiêu <110 lúc nghỉ", { dr: ["bb_po", "ccb_po", "dig_iv", "ccb_iv"], nx: [["q4"]] }),
     N("q4", "q", 1, 5, "Cân nhắc chuyển nhịp?", "", { nx: [["cv", "Có"], ["rate", "Không"]] }),
@@ -6104,7 +6104,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     N("oac", "tx", 1, 5, "KHÁNG ĐÔNG — DOAC ưu tiên", "Liều theo tuổi, cân nặng, CrCl — không tự giảm liều\nKiểm tra CrCl, Hb định kỳ", { cor: "ESC I A · ACC/AHA 1 A", dr: ["doac_af", "vka_af"], nx: [["bleed"]] }),
     N("bleed", "assess", 1, 6, "Nguy cơ chảy máu", "HAS-BLED: SỬA yếu tố có thể thay đổi (HA, rượu,\nNSAID, kháng tiểu cầu thừa, INR dao động)\nKHÔNG dùng điểm chảy máu để từ chối kháng đông\nChống chỉ định kéo dài: bít tiểu nhĩ trái", { bv: { aha: "Bít tiểu nhĩ trái khi chống chỉ định kháng đông\nlâu dài: 2a", erc: "Bít tiểu nhĩ trái: IIb" }, nx: [["rr"]] }),
     N("rr", "q", 1, 8, "R — Chọn kiểm soát nhịp?", "Còn triệu chứng · suy tim · mới chẩn đoán (<1 năm)\nhoặc bệnh nhân mong muốn", { nx: [["rhy", "Có"], ["rate", "Không"]] }),
-    N("rate", "tx", 0, 9, "Kiểm soát tần số", "Mục tiêu ban đầu <110 nhịp/phút lúc nghỉ\nLVEF >40%: chẹn beta / diltiazem uống / digoxin\nLVEF ≤40%: chẹn beta ± digoxin; KHÔNG diltiazem/verapamil\nKháng trị: triệt đốt nút nhĩ thất + tạo nhịp", { cor: "ESC 2024: <110 IIa B", dr: ["bb_po", "ccb_po", "dig_iv"], nx: [["e"]] }),
+    N("rate", "tx", 0, 9, "Kiểm soát tần số", "Mục tiêu ban đầu <110 nhịp/phút lúc nghỉ\nLVEF >40%, không suy tim: chẹn beta / diltiazem uống / digoxin\nLVEF ≤40% hoặc suy tim LVEF <50%: chẹn beta ± digoxin; KHÔNG diltiazem/verapamil\nKháng trị: triệt đốt nút nhĩ thất + tạo nhịp", { cor: "ESC 2024: <110 IIa B", dr: ["bb_po", "ccb_po", "dig_iv"], nx: [["e"]] }),
     N("rhy", "tx", 2, 9, "Kiểm soát nhịp", "Chuyển nhịp điện/thuốc khi có kháng đông phù hợp\nThuốc: flecainid/propafenon (không bệnh cấu trúc),\namiodaron (suy tim, phì đại nặng)", { bv: { aha: "Mốc chuyển nhịp không cần kháng đông trước: <48 giờ\nKiểm soát nhịp sớm (<1 năm): 2a", erc: "Mốc chuyển nhịp: <24 giờ\nKhông vội chuyển nhịp sớm — “chờ và xem” được" }, dr: ["ecv", "amio_af"], nx: [["q5"]] }),
     N("q5", "q", 2, 10, "Kịch phát · tái phát/không dung nạp thuốc · HFrEF?", "", { nx: [["abl", "Có"], ["e", "Không"]] }),
     N("abl", "tx", 2, 11, "Triệt đốt qua catheter", "Cô lập tĩnh mạch phổi (kể cả trường xung)\nKháng đông tiếp tục theo điểm nguy cơ,\nkhông ngừng chỉ vì triệt đốt thành công", { bv: { aha: "Đầu tay ở bệnh nhân chọn lọc (1 A); HFrEF (1 A)", erc: "Đầu tay ở kịch phát, quyết định chung (I A);\nHFrEF nghi bệnh cơ tim do nhịp nhanh (I B)" }, nx: [["e"]] }),
@@ -6830,7 +6830,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
           { q: "Sau PCI, LVEF 35%. Thuốc cần bắt đầu thêm?", o: ["Chỉ statin", "Chẹn beta, ACEi/ARNI, MRA (+SGLT2i nếu suy tim)", "Digoxin", "Nifedipine"], a: 1, e: "LVEF ≤40%: chẹn beta, ACEi (ARNI), MRA (nếu suy tim/ĐTĐ); đánh giá lại LVEF sau 6–12 tuần cho ICD." }] },
       { t: "Ca 2 — Rung nhĩ nhanh", stem: "Nữ 76 tuổi, 55 kg, THA, ĐTĐ. Hồi hộp 10 giờ. HA 128/76, nhịp 142 không đều. ECG: rung nhĩ. LVEF 60%. Creatinin 97 µmol/L.",
         steps: [{ q: "CHA₂DS₂-VA?", o: ["2", "3", "4", "5"], a: 2, e: "Tuổi ≥75 = 2, THA = 1, ĐTĐ = 1 → 4 (không tính giới)." },
-          { q: "Kiểm soát tần số ban đầu?", o: ["Diltiazem hoặc chẹn beta", "Adenosine", "Lidocaine", "Atropine"], a: 0, e: "LVEF >40%: chẹn beta hoặc CCB non-DHP; mục tiêu <110/phút." },
+          { q: "Kiểm soát tần số ban đầu?", o: ["Diltiazem hoặc chẹn beta", "Adenosine", "Lidocaine", "Atropine"], a: 0, e: "LVEF >40% và không suy tim: chẹn beta hoặc CCB non-DHP; mục tiêu <110/phút. Suy tim LVEF <50%: không dùng CCB non-DHP (ESC 2026)." },
           { q: "CrCl (Cockcroft–Gault) ≈ 38 mL/phút. Liều rivaroxaban?", o: ["20 mg/ngày", "15 mg/ngày cùng bữa ăn", "10 mg/ngày", "Chống chỉ định"], a: 1, e: "CrCl 15–49 → rivaroxaban 15 mg/ngày, uống cùng bữa ăn." },
           { q: "Chuyển nhịp sớm (rung nhĩ 10 giờ) theo ESC 2024?", o: ["Không được, cần kháng đông 3 tuần", "Có thể (<24 giờ), tiếp tục kháng đông lâu dài", "Bắt buộc TEE", "Chỉ sau triệt đốt"], a: 1, e: "<24 giờ: có thể chuyển nhịp sớm; CHA₂DS₂-VA 4 → kháng đông lâu dài." }] },
       { t: "Ca 3 — Khó thở cấp", stem: "Nam 70 tuổi, suy tim LVEF 30%. Khó thở 3 ngày, phù chân, tăng 4 kg. HA 102/68, nhịp 98, SpO₂ 91%. Chi ấm. K⁺ 4,6. Creatinin 140 µmol/L. Đang dùng furosemide 40 mg uống.",
@@ -7141,7 +7141,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
         var low = (has(p, "ef") && p.ef <= 40) || cm(p, "hf");
         var hyp = has(p, "sbp") && p.sbp < 90;
         r.push(R(hyp ? "gray" : "green", "Chẹn beta (bisoprolol, metoprolol; metoprolol TM)", hyp ? "HATT <90 — tránh/thận trọng; cân nhắc amiodarone/digoxin" : (low ? "Liều thấp, tăng dần" : ""), ""));
-        r.push(R(low || hyp ? "gray" : "green", "Diltiazem / verapamil", low ? "Chống chỉ định khi LVEF ≤40%/suy tim" : hyp ? "Tụt HA" : "LVEF >40%", ""));
+        r.push(R(low || hyp ? "gray" : has(p, "ef") && p.ef < 50 ? "orange" : "green", "Diltiazem / verapamil", low ? "Chống chỉ định khi LVEF ≤40%/suy tim" : hyp ? "Tụt HA" : has(p, "ef") && p.ef < 50 ? "LVEF 41–49%: hỏi kỹ triệu chứng suy tim — nếu có là HFrEF (ESC 2026), không dùng" : "LVEF >40%", ""));
         var digOK = !(has(p, "k") && p.k < 3.5) && (d.crcl == null || d.crcl >= 30);
         r.push(R(digOK ? "green" : "orange", "Digoxin" + (d.crcl != null && d.crcl < 50 ? " (giảm liều theo thận)" : ""), digOK ? "Phối hợp khi cần; mục tiêu nồng độ <1,2 ng/mL" : "Thận trọng: hạ K⁺ hoặc CrCl <30", "", has(p, "k") ? [] : ["Kali máu"]));
         if (low || hyp) r.push(R("orange", "Amiodarone TM khi huyết động không ổn định/thất bại", "150–300 mg TM → truyền 1 mg/phút", ""));
@@ -7257,10 +7257,10 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     if (p.angina === "yes") {
       if (!has(p, "hr") || !has(p, "sbp")) r.push(R("gray", "Lựa chọn thuốc chống đau thắt ngực hàng đầu", "", "", miss(p, ["hr", "sbp"])));
       else {
-        var hr = p.hr, s = p.sbp, lowEF = has(p, "ef") && p.ef <= 40;
+        var hr = p.hr, s = p.sbp, lowEF = has(p, "ef") && (p.ef <= 40 || (p.ef < 50 && cm(p, "hf")));
         r.push(R(hr >= 60 && s >= 100 ? "green" : "gray", "Chẹn beta", hr < 60 ? "Nhịp <60 — không phù hợp" : s < 100 ? "HATT thấp" : "Ưu tiên khi nhịp nhanh, sau NMCT, LVEF giảm", ""));
         r.push(R(s >= 110 ? "green" : "gray", "CCB DHP (amlodipine)", s < 110 ? "HA thấp" : "Ưu tiên khi THA, nhịp chậm", ""));
-        r.push(R(hr >= 60 && !lowEF && has(p, "ef") ? "green" : "gray", "Diltiazem/verapamil", lowEF ? "LVEF ≤40% — tránh" : !has(p, "ef") ? "Cần LVEF" : hr < 60 ? "Nhịp chậm" : "Thay thế chẹn beta khi LVEF bảo tồn", "", has(p, "ef") ? [] : ["LVEF"]));
+        r.push(R(hr >= 60 && !lowEF && has(p, "ef") ? "green" : "gray", "Diltiazem/verapamil", lowEF ? "LVEF ≤40% hoặc suy tim LVEF <50% — tránh" : !has(p, "ef") ? "Cần LVEF" : hr < 60 ? "Nhịp chậm" : "Thay thế chẹn beta khi LVEF bảo tồn", "", has(p, "ef") ? [] : ["LVEF"]));
         var ranOK = d.crcl != null && d.crcl >= 30 && p.liver !== "B" && p.liver !== "C";
         r.push(R(d.crcl == null ? "gray" : ranOK ? "blue" : "gray", "Hàng hai: nitrate kéo dài, ranolazine, trimetazidine, ivabradine", d.crcl == null ? "" : ranOK ? "Ranolazine/trimetazidine dùng được theo chức năng thận" : "CrCl <30 hoặc suy gan: tránh ranolazine/trimetazidine", "", d.crcl == null ? ["Creatinin, tuổi, giới, cân nặng (CrCl)"] : []));
         if (md(p, "pde5")) w.push(["red", "Dùng ức chế PDE-5: không dùng nitrate."]);
@@ -7536,7 +7536,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     else p.risk.push(["gray", "GRACE: cần tuổi, nhịp tim, HATT, creatinin, Killip."]);
     if (P.bleed === "high") p.risk.push(["orange", "Nguy cơ xuất huyết cao (ARC-HBR) → DAPT ngắn, PPI, đường động mạch quay."]);
     else if (!P.bleed) p.risk.push(["gray", "Chưa đánh giá nguy cơ xuất huyết (ARC-HBR) — cần để chọn thời gian DAPT."]);
-    p.labs = ["hs-cTn theo thuật toán 0/1 giờ (hoặc 0/2 giờ); ECG lặp lại khi đau tái phát", "CTM, tiểu cầu, đông máu (aPTT, INR), nhóm máu nếu dự kiến can thiệp", "Creatinin, điện giải (K⁺, Mg²⁺), glucose, HbA1c, lipid máu (LDL-C), Lp(a)", "Siêu âm tim tại giường (LVEF, rối loạn vận động, biến chứng cơ học)"];
+    p.labs = ["hs-cTn theo thuật toán 0/1 giờ (hoặc 0/2 giờ); ECG lặp lại khi đau tái phát", "CTM, tiểu cầu, đông máu (aPTT, INR), nhóm máu nếu dự kiến can thiệp", "Creatinin, điện giải (K⁺, Mg²⁺), glucose, HbA1c, lipid máu (LDL-C), Lp(a)", "Siêu âm tim tại giường (LVEF, rối loạn vận động, biến chứng cơ học)", "Tầm soát bệnh thận mạn: eGFR + uACR; lặp lại ít nhất mỗi năm nếu ĐTĐ, THA hoặc eGFR giảm (ESC/ERA 2026, I C) — làm khi đã ổn định"];
     p.need = need(P, ["ecg", "wt", "age", "scr", "sex", "sbp", "hr"]);
     // 1. Cấp cứu
     p.em.push(["red", "Monitor ECG liên tục, máy sốc điện sẵn sàng, đường truyền TM; ECG 12 chuyển đạo trong 10 phút."]);
@@ -7688,7 +7688,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     if (P.resp === "yes") p.risk.push(["red", "Suy hô hấp → CPAP/BiPAP sớm."]);
     if (n(P.na) && P.na < 135) p.risk.push(["orange", "Hạ Na⁺ " + P.na + " — tiên lượng xấu."]);
     if (n(egfr) && egfr < 30) p.risk.push(["orange", "eGFR " + f(egfr, 0) + " <30 — hạn chế MRA, ARNI/ACEi thận trọng; lợi tiểu cần liều cao hơn."]);
-    p.labs = ["NT-proBNP/BNP (BNP tăng giả khi dùng sacubitril/valsartan → dùng NT-proBNP)", "Creatinin, Na⁺, K⁺, Mg²⁺ hằng ngày khi dùng lợi tiểu TM; Na niệu sau 2 giờ", "Troponin, CTM, ferritin + TSAT (thiếu sắt), TSH, men gan, glucose/HbA1c", "Lactate, khí máu khi giảm tưới máu/suy hô hấp", "Siêu âm tim; ECG; X-quang/siêu âm phổi; tìm nguyên nhân CHAMPIT"];
+    p.labs = ["NT-proBNP/BNP (BNP tăng giả khi dùng sacubitril/valsartan → dùng NT-proBNP)", "Creatinin, Na⁺, K⁺, Mg²⁺ hằng ngày khi dùng lợi tiểu TM; Na niệu sau 2 giờ", "Troponin, CTM, ferritin + TSAT (thiếu sắt), TSH, men gan, glucose/HbA1c", "Tầm soát bệnh thận mạn: eGFR + uACR; lặp lại ít nhất mỗi năm nếu ĐTĐ, THA hoặc eGFR giảm (ESC/ERA 2026, I C)", "Lactate, khí máu khi giảm tưới máu/suy hô hấp", "Siêu âm tim; ECG; X-quang/siêu âm phổi; tìm nguyên nhân CHAMPIT"];
     p.need = need(P, ["sbp", "ef", "scr", "k", "age", "sex", "wt", "cong", "perf"]);
     // 1. Cấp cứu
     if (P.resp === "yes" || (n(P.spo2) && P.spo2 < 90)) p.em.push(["red", "Oxy mục tiêu SpO₂ 94–98%; <b>CPAP/BiPAP</b> nếu nhịp thở >25, SpO₂ <90% dù oxy; đặt nội khí quản khi thất bại/rối loạn ý thức."]);
@@ -7823,10 +7823,10 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
       p.em.push(["blue", "Kiểm soát tần số mục tiêu <110 nhịp/phút lúc nghỉ (nới lỏng); điều chỉnh K⁺ ≥4,0, Mg²⁺."]);
     }
     // Thuốc kiểm soát tần số
-    var lowEF = n(ef) && ef <= 40, pre = P.preexc === "yes";
+    var lowEF = n(ef) && ef <= 40, pre = P.preexc === "yes", ndHF = !lowEF && (cm(P, "hf") || P.cong === "yes") && (!n(ef) || ef < 50);
     if (!pre) {
       p.rx.push(rx({ lvl: need(P, ["hr", "sbp"]).length ? "gray" : (n(P.sbp) && P.sbp < 90) || unst ? "gray" : "green", name: "Bisoprolol (kiểm soát tần số)", str: "Viên 2,5 mg / 5 mg", route: "Uống", load: "—", maint: "2,5 mg = <b>1 viên 2,5 mg</b> (suy tim: ½ viên) → 5–10 mg", freq: "1 lần/ngày", dur: "Lâu dài", adj: "Không chỉnh theo thận đến CrCl 20.", ci: "Tụt HA, suy tim mất bù cấp, block AV độ II–III, hen nặng.", alt: "Metoprolol tartrat 25–50 mg × 2; metoprolol TM 2,5–5 mg chậm, nhắc lại đến 15 mg.", why: (n(P.sbp) && P.sbp < 90) || unst ? "Huyết động không ổn định/HATT <90." : "", need: need(P, ["hr", "sbp"]) }));
-      p.rx.push(rx({ lvl: !n(ef) ? "gray" : lowEF ? "gray" : "green", name: "Diltiazem (chỉ khi LVEF >40%)", str: "Viên 60 mg; viên SR 90–120 mg", route: "Uống", load: "—", maint: "60 mg = <b>1 viên</b> × 3 lần/ngày (hoặc SR 120 mg × 1–2) → tối đa 360 mg/ngày", freq: "3 lần/ngày (viên thường)", dur: "Lâu dài", adj: "Suy gan: giảm liều. Tương tác: tăng nồng độ statin, DOAC (thận trọng).", ci: "LVEF ≤40%/suy tim, tụt HA, tiền kích thích, block AV.", why: lowEF ? "LVEF ≤40%: chống chỉ định." : "", alt: "Verapamil 40–80 mg × 3 lần/ngày.", need: n(ef) ? [] : ["LVEF"] }));
+      p.rx.push(rx({ lvl: !n(ef) ? "gray" : lowEF || ndHF ? "gray" : ef < 50 ? "orange" : "green", name: "Diltiazem (chỉ khi LVEF >40% và không có suy tim LVEF <50%)", str: "Viên 60 mg; viên SR 90–120 mg", route: "Uống", load: "—", maint: "60 mg = <b>1 viên</b> × 3 lần/ngày (hoặc SR 120 mg × 1–2) → tối đa 360 mg/ngày", freq: "3 lần/ngày (viên thường)", dur: "Lâu dài", adj: "Suy gan: giảm liều. Tương tác: tăng nồng độ statin, DOAC (thận trọng).", ci: "LVEF ≤40%/suy tim, tụt HA, tiền kích thích, block AV.", why: lowEF ? "LVEF ≤40%: chống chỉ định." : ndHF ? "Suy tim LVEF <50% là HFrEF (ESC 2026): không dùng." : n(ef) && ef < 50 ? "LVEF 41–49%: hỏi kỹ triệu chứng suy tim — nếu có là HFrEF (ESC 2026), không dùng." : "", alt: "Verapamil 40–80 mg × 3 lần/ngày.", need: n(ef) ? [] : ["LVEF"] }));
       p.rx.push(rx({ lvl: n(P.k) ? (P.k < 3.5 ? "gray" : "blue") : "gray", name: "Digoxin (phối hợp/khi suy tim, HA thấp)", str: "Viên 0,25 mg; ống 0,5 mg/2 mL", route: "Uống (TM khi cấp — mục 3)", load: "Uống: 0,25 mg mỗi 6–8 giờ, tổng 0,75–1,0 mg (giảm khi suy thận)", maint: (n(crcl) ? (crcl < 30 || (n(age) && age >= 75) ? "0,0625–0,125 mg = <b>¼–½ viên 0,25 mg</b>" : "0,125–0,25 mg = <b>½–1 viên</b>") : "0,125–0,25 mg/ngày (chỉnh theo CrCl)"), freq: "1 lần/ngày", dur: "Lâu dài", adj: "Dùng CrCl. ≥75 tuổi/CrCl <30: liều thấp. Dùng cùng amiodaron/verapamil: giảm 50%. Nồng độ đích 0,5–0,9 ng/mL (≥6 giờ sau liều).", ci: "Tiền kích thích, block AV, bệnh cơ tim phì đại tắc nghẽn, hạ K⁺.", why: n(P.k) && P.k < 3.5 ? "K⁺ <3,5: bù trước." : "", need: need(P, ["k", "scr"]) }));
     }
     // Kháng đông
@@ -7855,13 +7855,13 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     var p = P0(), hr = P.hr, sbp = P.sbp, ef = P.ef;
     p.dx.push(["blue", "Hội chứng vành mạn" + (P.angina === "yes" ? " — còn đau thắt ngực" : P.angina === "no" ? " — không đau ngực" : "")]);
     if (n(ef) && ef <= 40) p.dx.push(["orange", "LVEF " + ef + "% ≤40% — xem thêm phác đồ suy tim."]);
-    p.labs = ["Lipid (LDL-C), Lp(a) ít nhất 1 lần, HbA1c, creatinin, CTM", "ECG; siêu âm tim (LVEF, rối loạn vận động)", "CCTA (xác suất tiền nghiệm thấp–trung bình) hoặc test chức năng (siêu âm gắng sức, SPECT, MRI) — ESC 2024"];
+    p.labs = ["Tầm soát bệnh thận mạn: eGFR + uACR; lặp lại ít nhất mỗi năm nếu ĐTĐ, THA hoặc eGFR giảm (ESC/ERA 2026, I C)", "Lipid (LDL-C), Lp(a) ít nhất 1 lần, HbA1c, creatinin, CTM", "ECG; siêu âm tim (LVEF, rối loạn vận động)", "CCTA (xác suất tiền nghiệm thấp–trung bình) hoặc test chức năng (siêu âm gắng sức, SPECT, MRI) — ESC 2024"];
     p.need = need(P, ["hr", "sbp", "ef", "scr", "age"]);
     p.em.push(["blue", "Đau ngực kéo dài >20 phút/ngày càng tăng/khi nghỉ → xử trí như HCVC."]);
     p.rx.push(rx({ lvl: al(P, "aspirin") ? "gray" : "green", name: "Aspirin", str: "Viên 81 mg", route: "Uống", load: "—", maint: "75–100 mg = <b>1 viên 81 mg</b>", freq: "1 lần/ngày sau ăn", dur: "Lâu dài", ci: "Dị ứng, XH tiêu hóa đang tiến triển.", alt: "Clopidogrel 75 mg 1 viên/ngày (dị ứng aspirin; ESC: có thể ưu tiên)", why: al(P, "aspirin") ? "Dị ứng aspirin." : "" }));
     PL.statin(P, D).forEach(function (x) { p.rx.push(x); });
     var bbOK = !(n(hr) && hr < 55) && !(n(sbp) && sbp < 100);
-    p.rx.push(rx({ lvl: need(P, ["hr", "sbp"]).length ? "gray" : bbOK ? "green" : "gray", name: "Bisoprolol (chống đau thắt ngực)", str: "Viên 2,5 / 5 mg", route: "Uống", load: "—", maint: "2,5–5 mg = <b>1 viên 2,5–5 mg</b> → 10 mg; nhịp đích 55–60 nhịp/phút", freq: "1 lần/ngày", dur: "Lâu dài", ci: "Nhịp chậm, block AV, hen nặng.", why: bbOK ? "" : "Nhịp <55 hoặc HATT <100.", alt: "Chẹn kênh canxi: amlodipin 5–10 mg; diltiazem 60 mg × 3 (khi không dùng chẹn beta, LVEF >40%).", need: need(P, ["hr", "sbp"]) }));
+    p.rx.push(rx({ lvl: need(P, ["hr", "sbp"]).length ? "gray" : bbOK ? "green" : "gray", name: "Bisoprolol (chống đau thắt ngực)", str: "Viên 2,5 / 5 mg", route: "Uống", load: "—", maint: "2,5–5 mg = <b>1 viên 2,5–5 mg</b> → 10 mg; nhịp đích 55–60 nhịp/phút", freq: "1 lần/ngày", dur: "Lâu dài", ci: "Nhịp chậm, block AV, hen nặng.", why: bbOK ? "" : "Nhịp <55 hoặc HATT <100.", alt: "Chẹn kênh canxi: amlodipin 5–10 mg; diltiazem 60 mg × 3 (khi không dùng chẹn beta, LVEF >40%, không suy tim).", need: need(P, ["hr", "sbp"]) }));
     p.rx.push(rx({ lvl: md(P, "pde5") ? "gray" : "green", name: "Nitroglycerin xịt / isosorbid dinitrat ngậm (cắt cơn)", str: "Xịt 0,4 mg/nhát; viên 5 mg", route: "Dưới lưỡi", load: "1 nhát/1 viên khi đau, nhắc lại sau 5 phút (tối đa 3 lần) — không hết → gọi cấp cứu", maint: "Khi cần", freq: "Khi cần", dur: "—", ci: "Dùng ức chế PDE-5, HATT <90.", why: md(P, "pde5") ? "Đang dùng ức chế PDE-5." : "" }));
     p.rx.push(rx({ lvl: "blue", name: "Thuốc chống đau thắt ngực bậc 2", str: "Trimetazidin MR 35 mg; isosorbid mononitrat 30–60 mg; ivabradin 5 mg; ranolazin 500 mg", route: "Uống", load: "—", maint: "Trimetazidin 35 mg × 2 (CrCl 30–60: × 1; <30: CCĐ); ISMN 30–60 mg sáng; ivabradin 5 mg × 2 (nhịp xoang ≥70)", freq: "Theo thuốc", dur: "Lâu dài khi còn triệu chứng", ci: "Trimetazidin: Parkinson, CrCl <30. Ivabradin: rung nhĩ, nhịp <60, ức chế CYP3A4 mạnh.", why: "Thêm khi còn đau ngực dù chẹn beta/CCB." }));
     if (cm(P, "htnx") || cm(P, "dm") || cm(P, "ckd") || (n(ef) && ef <= 40)) p.rx.push(rx({ lvl: n(P.k) && P.k > 5 ? "gray" : "green", name: "Perindopril (ACEi) — kèm THA/ĐTĐ/BTM/LVEF ≤40%", str: "Viên 5 / 10 mg", route: "Uống", load: "—", maint: "5 mg = <b>1 viên</b> → 10 mg", freq: "1 lần/ngày", dur: "Lâu dài", adj: "eGFR 30–60: tối đa 5 mg.", ci: "Phù mạch, có thai, K⁺ >5.", alt: "ARB khi ho." }));
@@ -8009,9 +8009,9 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
       p.iv.push(PL.iv("adeno_svt", P, "nếu phế vị thất bại"));
       if (cm(P, "asthma")) p.ci.push(["red", "Hen/COPD: tránh adenosin."]);
     }
-    var lowEF = n(ef) && ef <= 40;
-    p.rx.push(rx({ lvl: unst ? "gray" : !n(ef) ? "gray" : lowEF ? "gray" : "blue", name: "Verapamil TM (khi adenosin thất bại/chống chỉ định)", str: "Ống 5 mg/2 mL", route: "Tiêm TM chậm 2–3 phút (≥3 phút ở người cao tuổi)", load: "5 mg = <b>1 ống</b>; nhắc lại 5–10 mg sau 15–30 phút (tổng ≤20 mg)", maint: "—", freq: "—", dur: "—", ci: "LVEF ≤40%/suy tim, tụt HA, tiền kích thích, nhịp nhanh QRS rộng chưa rõ, đang dùng chẹn beta TM.", why: lowEF ? "LVEF ≤40%." : "", alt: "Metoprolol 2,5–5 mg TM chậm mỗi 5 phút (tối đa 15 mg); diltiazem 0,25 mg/kg TM (nếu có).", need: n(ef) ? [] : ["LVEF (hoặc tiền sử suy tim)"] }));
-    p.rx.push(rx({ lvl: "green", name: "Bisoprolol / verapamil uống (dự phòng khi chưa triệt đốt)", str: "Bisoprolol 2,5–5 mg; verapamil 40–80 mg", route: "Uống", load: "—", maint: "Bisoprolol 2,5–5 mg × 1 hoặc verapamil 40–80 mg × 3", freq: "Theo thuốc", dur: "Đến khi triệt đốt", ci: "Tiền kích thích (verapamil), suy tim (verapamil).", alt: "‘Pill-in-the-pocket’: không khuyến cáo thường quy." }));
+    var lowEF = n(ef) && ef <= 40, ndHF = !lowEF && (cm(P, "hf") || P.cong === "yes") && (!n(ef) || ef < 50);
+    p.rx.push(rx({ lvl: unst ? "gray" : !n(ef) ? "gray" : lowEF || ndHF ? "gray" : ef < 50 ? "orange" : "blue", name: "Verapamil TM (khi adenosin thất bại/chống chỉ định)", str: "Ống 5 mg/2 mL", route: "Tiêm TM chậm 2–3 phút (≥3 phút ở người cao tuổi)", load: "5 mg = <b>1 ống</b>; nhắc lại 5–10 mg sau 15–30 phút (tổng ≤20 mg)", maint: "—", freq: "—", dur: "—", ci: "LVEF ≤40%/suy tim, tụt HA, tiền kích thích, nhịp nhanh QRS rộng chưa rõ, đang dùng chẹn beta TM.", why: lowEF ? "LVEF ≤40%." : ndHF ? "Suy tim LVEF <50% là HFrEF (ESC 2026): không dùng." : n(ef) && ef < 50 ? "LVEF 41–49%: hỏi kỹ triệu chứng suy tim — nếu có là HFrEF (ESC 2026), không dùng." : "", alt: "Metoprolol 2,5–5 mg TM chậm mỗi 5 phút (tối đa 15 mg); diltiazem 0,25 mg/kg TM (nếu có).", need: n(ef) ? [] : ["LVEF (hoặc tiền sử suy tim)"] }));
+    p.rx.push(rx({ lvl: "green", name: lowEF || ndHF ? "Bisoprolol uống (dự phòng khi chưa triệt đốt)" : "Bisoprolol / verapamil uống (dự phòng khi chưa triệt đốt)", str: lowEF || ndHF ? "Bisoprolol 2,5–5 mg" : "Bisoprolol 2,5–5 mg; verapamil 40–80 mg", route: "Uống", load: "—", maint: lowEF || ndHF ? "Theo phác đồ suy tim: khởi 1,25 mg, tăng dần khi hết sung huyết. KHÔNG dùng verapamil" : "Bisoprolol 2,5–5 mg × 1 hoặc verapamil 40–80 mg × 3", freq: "Theo thuốc", dur: "Đến khi triệt đốt", ci: "Tiền kích thích (verapamil), suy tim (verapamil).", alt: "‘Pill-in-the-pocket’: không khuyến cáo thường quy." }));
     p.intv = [["green", "<b>Triệt đốt qua catheter</b>: lựa chọn đầu tay cho AVNRT/AVRT tái phát (I), WPW có triệu chứng."]];
     p.maint = [["green", "Hướng dẫn BN tự làm Valsalva cải tiến; tránh chất kích thích."]];
     p.mon = [["blue", "Theo dõi ECG sau cắt cơn; Holter/máy ghi biến cố khi cơn không ghi được."]];
@@ -8131,8 +8131,12 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
   PL.b.lipid = function (P, D, gl) {
     var p = P0(), ldl = P.ldl, vh = cm(P, "cvd") || cm(P, "priormi") || cm(P, "pad") || cm(P, "stroke");
     var cat = vh ? "rất cao" : P.cvrisk === "high" || cm(P, "dm") || (n(D.egfr) && D.egfr < 30) ? "cao" : P.cvrisk === "low" ? "thấp–trung bình" : null;
-    var tg = vh ? 1.4 : cat === "cao" ? 1.8 : cat ? 2.6 : null;
-    p.dx.push(cat ? [vh ? "red" : cat === "cao" ? "orange" : "blue", "Nguy cơ tim mạch <b>" + cat + "</b>" + (tg ? " — mục tiêu LDL-C " + (gl === "aha" ? (vh ? "<55–70 mg/dL (thêm thuốc khi ≥70)" : "<100 mg/dL") : "<" + f(tg) + " mmol/L (" + Math.round(tg * 38.67) + " mg/dL)" + (vh || cat === "cao" ? " và giảm ≥50%" : "")) : "")] : ["gray", "Chưa xếp được nguy cơ (chọn bệnh xơ vữa/ĐTĐ hoặc nguy cơ SCORE2/PREVENT)."]);
+    var tgE = vh ? 1.4 : cat === "cao" ? 1.8 : cat ? 2.6 : null;
+    /* ACC/AHA 2026 (COR 1): ASCVD nguy cơ rất cao <55/<85; ASCVD còn lại và nguy cơ cao <70/<100; ranh giới, trung bình, ĐTĐ 40–75 tuổi <100/<130 mg/dL */
+    var usH = P.cvrisk === "high", usT = vh ? [55, 85] : usH ? [70, 100] : cm(P, "dm") ? [100, 130] : null;
+    var tg = gl === "aha" && usT ? usT[0] / 38.67 : tgE;
+    p.dx.push(cat ? [vh ? "red" : cat === "cao" ? "orange" : "blue", "Nguy cơ tim mạch <b>" + cat + "</b>" + (tg ? " — mục tiêu LDL-C " + (gl === "aha" && usT ? "<" + usT[0] + " mg/dL (" + f(tg) + " mmol/L), non-HDL-C <" + usT[1] + " mg/dL" + (vh ? "; <70 nếu không thuộc nhóm nguy cơ rất cao" : "") : "<" + f(tg) + " mmol/L (" + Math.round(tg * 38.67) + " mg/dL)" + (vh || cat === "cao" ? " và giảm ≥50%" : "")) : "")] : ["gray", "Chưa xếp được nguy cơ (chọn bệnh xơ vữa/ĐTĐ hoặc nguy cơ SCORE2/PREVENT)."]);
+    if (cat) p.dx.push(["blue", "Đối chiếu mục tiêu LDL-C — <b>ESC/EAS</b>: <" + f(tgE) + " mmol/L (" + Math.round(tgE * 38.67) + " mg/dL) · <b>ACC/AHA 2026</b>: " + (vh ? "<55 mg/dL (nguy cơ rất cao) hoặc <70 mg/dL (bệnh xơ vữa không thuộc nhóm rất cao)" : usT ? "<" + usT[0] + " mg/dL, non-HDL-C <" + usT[1] + " mg/dL" + (!usH && cm(P, "dm") ? " (ĐTĐ 40–75 tuổi; <70 nếu PREVENT ≥10%)" : "") : "PREVENT 3–<10%: <100 mg/dL; ≥10%: <70 mg/dL; <3%: lối sống")]);
     var red = null;
     if (n(ldl) && tg) { red = Math.max(0, (ldl - tg) / ldl * 100); p.risk.push([red > 50 ? "orange" : red > 0 ? "blue" : "green", "LDL-C " + f(ldl) + " mmol/L (" + Math.round(ldl * 38.67) + " mg/dL) — cần giảm <b>" + Math.round(red) + "%</b> để đạt mục tiêu"]); }
     else p.risk.push(["gray", "Cần LDL-C để tính mức giảm cần đạt."]);
@@ -8154,7 +8158,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
   PL.b.pad = function (P, D, gl) {
     var p = P0();
     p.dx.push(["blue", "Bệnh động mạch chi dưới — ABI ≤0,90 (đánh giá giai đoạn Fontaine/Rutherford, WIfI nếu loét)."]);
-    p.labs = ["ABI (±TBI khi ĐM cứng, ABI >1,4), siêu âm Doppler; CTA/MRA trước tái thông", "Lipid, HbA1c, creatinin, CTM"];
+    p.labs = ["Tầm soát bệnh thận mạn: eGFR + uACR; lặp lại ít nhất mỗi năm nếu ĐTĐ, THA hoặc eGFR giảm (ESC/ERA 2026, I C)", "ABI (±TBI khi ĐM cứng, ABI >1,4), siêu âm Doppler; CTA/MRA trước tái thông", "Lipid, HbA1c, creatinin, CTM"];
     p.need = need(P, ["age", "bleed", "scr", "ldl"]);
     p.em.push(["red", "Thiếu máu chi cấp (6P: đau, nhợt, mất mạch, dị cảm, liệt, lạnh): chuẩn là heparin TM ngay — <b>bệnh viện không có</b> → giảm đau, <b>chuyển trung tâm mạch máu ngay</b>."]);
     p.rx.push(rx({ lvl: "green", name: "Clopidogrel hoặc aspirin", str: "Clopidogrel 75 mg; aspirin 81 mg", route: "Uống", load: "—", maint: "Clopidogrel 75 mg = <b>1 viên</b>/ngày (hoặc aspirin 81 mg 1 viên)", freq: "1 lần/ngày", dur: "Lâu dài (bệnh có triệu chứng hoặc đã tái thông)", ci: "Xuất huyết đang tiến triển.", why: "Clopidogrel có thể ưu tiên hơn aspirin (CAPRIE)." }));
@@ -8468,7 +8472,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
         var dhpComb = !dhpCI.length && bbPri && bpH;
         p.rx.push(card("amlodipine", { lvl: dhpCI.length ? "gray" : bpL ? "orange" : dhpPri ? "green" : "blue", tier: dhpPri ? "pri" : "add", name: md(P, "dhp") ? "Amlodipin (đang dùng CCB DHP — tối ưu liều)" : undefined, ind: vsa ? "Co thắt ĐMV — CCB là lựa chọn hàng đầu" : hrS ? "Nhịp chậm: CCB DHP không làm chậm nhịp" : asthma ? "Hen/COPD: tránh chẹn beta" : dhpComb ? "Phối hợp với chẹn beta khi HA cao/chưa kiểm soát triệu chứng" : "Chống đau thắt ngực", cor: vsa ? cor("vsa_ccb") : dhpComb ? cor("aa_bbdhp") : cor("aa_first"), why: dhpCI.length ? "Chống chỉ định: " + dhpCI.join(", ") + "." : bpL ? "HA thấp — thận trọng, khởi liều thấp." : "", need: sbp === null ? ["HA tâm thu"] : [] }));
         // CCB non-DHP (thẻ riêng diltiazem)
-        var ndCI = [hfref ? "LVEF ≤40%" : "", avb ? "rối loạn dẫn truyền/suy nút xoang" : "", hr !== null && hr < 50 ? "nhịp chậm <50 nhịp/phút" : "", sbp !== null && sbp < 90 ? "tụt HA" : "", P.preexc === "yes" ? "tiền kích thích" : "", ivOn ? "đang dùng ivabradin (ESC III B)" : "", (bbOn || bbPri) && !af ? "phối hợp với chẹn beta (nhịp chậm/block AV)" : ""].filter(Boolean);
+        var ndCI = [hfref ? "LVEF ≤40%" : "", !hfref && ef !== null && ef < 50 && (cm(P, "hf") || P.cong === "yes") ? "suy tim LVEF <50% (HFrEF, ESC 2026)" : "", avb ? "rối loạn dẫn truyền/suy nút xoang" : "", hr !== null && hr < 50 ? "nhịp chậm <50 nhịp/phút" : "", sbp !== null && sbp < 90 ? "tụt HA" : "", P.preexc === "yes" ? "tiền kích thích" : "", ivOn ? "đang dùng ivabradin (ESC III B)" : "", (bbOn || bbPri) && !af ? "phối hợp với chẹn beta (nhịp chậm/block AV)" : ""].filter(Boolean);
         var ndPri = !ndCI.length && ((bbCI.length || asthma || vsa) && !hrS) && !bbOn && !dhpPri; // không ưu tiên đồng thời 2 CCB
         p.rx.push(card("diltiazem", { lvl: ndCI.length ? "gray" : hrS ? "orange" : ndPri ? "green" : "blue", tier: ndPri ? "pri" : "add", name: ndhpOn ? "Diltiazem (đang dùng CCB non-DHP — tối ưu liều)" : undefined, ind: vsa ? "Co thắt ĐMV (CCB, I A)" : asthma ? "Thay chẹn beta khi hen/COPD" : "Thay chẹn beta khi không dung nạp/chống chỉ định (LVEF >40%)", cor: vsa ? cor("vsa_ccb") : cor("aa_first"), why: ndCI.length ? "Chống chỉ định/không an toàn: " + ndCI.join(", ") + "." : hrS ? "Nhịp <60: thận trọng." : "", need: (ef === null ? ["LVEF"] : []).concat(hr === null ? ["Tần số tim"] : []).concat(!has(P, "cond") ? ["ECG – dẫn truyền"] : []), alt: "Verapamil SR (cùng chống chỉ định)" }));
         // Ivabradin
@@ -8521,7 +8525,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     if (nonobs && anginaY) p.intv.push(["orange", symp + "ANOCA/INOCA: " + (refr ? recT("inoca_test") + "; " : "") + recT("inoca_tx") + "; rối loạn nội mạc → " + recT("inoca_acei") + "; giảm dự trữ lưu lượng vành → " + recT("inoca_bb")]);
     if (vsa) p.intv.push(["blue", recT("vsa_ecg") + ". Không đặt stent cho co thắt đơn thuần."]);
     if (!P.anat) p.intv.push(["gray", "Chưa có giải phẫu ĐMV: theo tiếp cận 4 bước ESC 2024 — ước tính khả năng lâm sàng (mô hình có trọng số yếu tố nguy cơ), CCTA hoặc thăm dò thiếu máu chức năng; chụp ĐMV xâm lấn khi khả năng cao, triệu chứng không đáp ứng điều trị hoặc nguy cơ cao trên thăm dò không xâm lấn."]);
-    p.labs = p.labs.concat(["ECG 12 chuyển đạo; siêu âm tim (LVEF, rối loạn vận động vùng, van)" + (ef === null ? " — CHƯA CÓ LVEF" : ""), "Lipid máu (LDL-C, HDL-C, triglycerid), Lp(a) ít nhất 1 lần trong đời", "HbA1c/đường huyết, creatinin + eGFR, K⁺, CTM (Hb, tiểu cầu), men gan trước statin", vsa ? "Holter/ECG lưu động khi nghi co thắt; ECG trong cơn" : "", qtc === null && (anginaY) ? "QTc trên ECG (trước ranolazin/ivabradin)" : ""].filter(Boolean));
+    p.labs = p.labs.concat(["Tầm soát bệnh thận mạn: eGFR + uACR; lặp lại ít nhất mỗi năm nếu ĐTĐ, THA hoặc eGFR giảm (ESC/ERA 2026, I C)", "ECG 12 chuyển đạo; siêu âm tim (LVEF, rối loạn vận động vùng, van)" + (ef === null ? " — CHƯA CÓ LVEF" : ""), "Lipid máu (LDL-C, HDL-C, triglycerid), Lp(a) ít nhất 1 lần trong đời", "HbA1c/đường huyết, creatinin + eGFR, K⁺, CTM (Hb, tiểu cầu), men gan trước statin", vsa ? "Holter/ECG lưu động khi nghi co thắt; ECG trong cơn" : "", qtc === null && (anginaY) ? "QTc trên ECG (trước ranolazin/ivabradin)" : ""].filter(Boolean));
 
     /* ---------- (12) Theo dõi & tăng cường ---------- */
     p.mon.push(["blue", "LDL-C 4–6 tuần sau mỗi lần thay đổi thuốc hạ lipid, sau đó 6–12 tháng/lần khi đạt mục tiêu."]);
@@ -8770,8 +8774,8 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
       alt: "Metoprolol SUCCINAT 25–200 mg × 1 lần/ngày (phóng thích kéo dài) hoặc metoprolol TARTRAT 25–100 mg × 2 lần/ngày (phóng thích nhanh) — không nhầm hai dạng" + (lowEF ? "; carvedilol 3,125–25 mg × 2" : "") }));
     if (lowEF && !ed) p.rx.push(rcard("carvedilol", { phase: "mt", lvl: bbCI.length ? "gray" : "blue", tier: "alt", ind: "HFrEF — chẹn beta có bằng chứng suy tim (thay bisoprolol)", cor: bbCor, why: bbCI.length ? "Chống chỉ định/không an toàn: " + bbCI.join(", ") + "." : asthma ? "Hen/COPD: chẹn beta không chọn lọc — tránh." : "", need: bbCI.length ? [] : ecgNeed }));
     // --- CCB non-DHP ---
-    var ccCI = [rateCI, lowEF ? "LVEF " + ef + "% ≤40% " + (aha ? "(3: Harm)" : "(ESC: chỉ chẹn beta/digoxin)") : "", cong ? "suy tim cấp/sung huyết" : "", hypo ? "tụt HA/giảm tưới máu" : "", onBB && ed ? "đang dùng chẹn beta (không phối hợp TM)" : ""].filter(Boolean);
-    var ccCau = [rateCau, onBB ? "đang dùng chẹn beta — phối hợp uống chỉ khi có chỉ định, theo dõi nhịp chậm/block" : "", preg ? "thai kỳ: dữ liệu hạn chế — ESC ưu tiên chẹn β1" : "", avb1 ? "block AV độ I" : "", sbp !== null && sbp < 100 && !hypo ? "HATT <100" : "", md(P, "ivabradine") ? "đang dùng ivabradin (chống chỉ định phối hợp)" : ""].filter(Boolean);
+    var ccCI = [rateCI, lowEF ? "LVEF " + ef + "% ≤40% " + (aha ? "(3: Harm)" : "(ESC: chỉ chẹn beta/digoxin)") : "", !lowEF && ef !== null && ef < 50 && tri(P, "t_hf", ["hf"]) === true ? "suy tim LVEF " + ef + "% (<50% = HFrEF, ESC 2026)" : "", cong ? "suy tim cấp/sung huyết" : "", hypo ? "tụt HA/giảm tưới máu" : "", onBB && ed ? "đang dùng chẹn beta (không phối hợp TM)" : ""].filter(Boolean);
+    var ccCau = [rateCau, !lowEF && ef !== null && ef < 50 ? "LVEF " + ef + "%: hỏi kỹ triệu chứng suy tim — nếu có là HFrEF (ESC 2026), không dùng" : "", onBB ? "đang dùng chẹn beta — phối hợp uống chỉ khi có chỉ định, theo dõi nhịp chậm/block" : "", preg ? "thai kỳ: dữ liệu hạn chế — ESC ưu tiên chẹn β1" : "", avb1 ? "block AV độ I" : "", sbp !== null && sbp < 100 && !hypo ? "HATT <100" : "", md(P, "ivabradine") ? "đang dùng ivabradin (chống chỉ định phối hợp)" : ""].filter(Boolean);
     var ccNeed = ccCI.length ? [] : (efUnk ? ["LVEF"] : []).concat(ecgNeed);
     var ccPri = !ccCI.length && br === "A" && (preferCCB || (bbCI.length && !onBB)) && !preg && (needRate || onND);
     var dilt = rcard("diltiazem", { phase: ed && needRate ? "ac" : "mt", lvl: ccCI.length ? "gray" : ccCau.length ? "orange" : ccPri ? "green" : "blue", tier: ccPri ? "pri" : "alt", name: "Diltiazem" + (ed && needRate ? " (TM → uống)" : "") + " — chỉ khi LVEF >40%", ind: asthma ? "Hen/COPD, LVEF >40%: thay chẹn beta" : "Thay chẹn beta khi LVEF >40% (không dung nạp/chống chỉ định chẹn beta)", cor: aha ? cor("acute") : cor("rate_pef"),
@@ -8827,7 +8831,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
       "<b>Tổng liều tối đa</b>: metoprolol TM 15 mg; diltiazem truyền ≤15 mg/giờ; verapamil TM 20 mg; digoxin 0,75–1,5 mg/24 giờ (mức thấp ở cao tuổi/suy thận); amiodaron 1,2 g/24 giờ.",
       "<b>Tăng liều duy trì</b> (ngoại trú) mỗi 1–2 tuần đến liều tối đa dung nạp nếu tần số nghỉ còn >110 hoặc còn triệu chứng.",
       "<b>Bổ sung digoxin</b> khi đơn trị liệu ở liều dung nạp tối đa chưa đạt — tránh nhịp chậm — " + cor(aha ? "dig_ac" : "rate_combo") + ".",
-      "<b>Đổi nhóm</b>: chẹn beta ↔ diltiazem/verapamil (chỉ khi LVEF >40%) khi tác dụng phụ/không hiệu quả. KHÔNG phối hợp chẹn beta + CCB non-DHP đường TM.",
+      "<b>Đổi nhóm</b>: chẹn beta ↔ diltiazem/verapamil (chỉ khi LVEF >40% và không có suy tim LVEF <50%) khi tác dụng phụ/không hiệu quả. KHÔNG phối hợp chẹn beta + CCB non-DHP đường TM.",
       "<b>Xem xét kiểm soát nhịp</b>: còn triệu chứng dù đạt tần số, nghi bệnh cơ tim do nhịp nhanh (LVEF giảm + tần số nhanh kéo dài), RN mới chẩn đoán <12 tháng — " + cor(aha ? "aic" : "early") + ".",
       "<b>Hội chẩn/chuyển tuyến</b>: kháng trị dù phối hợp thuốc → triệt đốt nút nhĩ thất + máy tạo nhịp — " + cor(aha ? "avn" : "avn") + "; huyết động xấu đi → ICU; RN tiền kích thích → điện sinh lý."
     ];
@@ -9011,14 +9015,14 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
 
     /* ===== (8) Bệnh lý đặc biệt ===== */
     function sp(lvl, t, c) { X.special.push([lvl, t, c || ""]); }
-    if (lowEF || Cc === true) sp("orange", "<b>RN + suy tim</b>: tần số — chẹn beta/digoxin (không CCB non-DHP khi LVEF ≤40%); nhịp — amiodaron; triệt đốt khi nghi bệnh cơ tim do nhịp nhanh; điều trị suy tim nội khoa tối ưu, SGLT2i, lợi tiểu khi sung huyết.", cor("rf_hf", "esc") + " · " + cor("rf_sglt2", "esc"));
+    if (lowEF || Cc === true) sp("orange", "<b>RN + suy tim</b>: tần số — chẹn beta/digoxin (không CCB non-DHP khi LVEF <50%); nhịp — amiodaron; triệt đốt khi nghi bệnh cơ tim do nhịp nhanh; điều trị suy tim nội khoa tối ưu, SGLT2i, lợi tiểu khi sung huyết.", cor("rf_hf", "esc") + " · " + cor("rf_sglt2", "esc"));
     if (cad && !P.pcidate) sp("blue", "<b>RN + hội chứng vành mạn</b> (>12 tháng sau PCI/HCVC): kháng đông đơn trị, không thêm kháng tiểu cầu.", cor("no_ap12", "esc"));
     if (crcl !== null && crcl < 60) sp("orange", "<b>RN + bệnh thận mạn</b> (CrCl " + f1(crcl, 0) + "): liều DOAC theo CrCl Cockcroft–Gault; kiểm tra CrCl mỗi " + Math.max(1, Math.floor(crcl / 10)) + " tháng (EHRA); digoxin liều thấp; sotalol/dronedarone theo ngưỡng thận.", "");
     if (cm(P, "dial")) sp("red", "<b>RN + lọc máu</b>: DOAC EU không khuyến cáo (apixaban được nhãn Hoa Kỳ cho phép); VKA hoặc apixaban — hội chẩn thận học/tim mạch; cân nhắc bít tiểu nhĩ khi chống chỉ định kháng đông.", "");
     if (mech) sp("red", "<b>RN + van tim cơ học</b>: CHỈ kháng vitamin K; INR theo loại/vị trí van (van hai lá cơ học thường 2,5–3,5); DOAC chống chỉ định.", cor("doac"));
     if (ms) sp("red", "<b>RN + hẹp hai lá vừa–nặng</b>: kháng vitamin K, INR 2,0–3,0; DOAC không dùng.", cor("doac"));
     if (thyroHyper) sp("orange", "<b>RN + cường giáp</b>: điều trị cường giáp; chẹn beta kiểm soát tần số; tránh amiodaron; kháng đông theo thang điểm" + (aha ? " đến khi bình giáp và duy trì nhịp xoang" : "") + ".", cor("thyro"));
-    if (asthma) sp("blue", "<b>RN + COPD/hen</b>: chẹn β1 chọn lọc liều thấp (bisoprolol) hoặc diltiazem/verapamil khi LVEF >40%; tránh propafenon, sotalol, carvedilol; điều chỉnh thiếu oxy, hạn chế β-agonist liều cao/theophyllin.", "");
+    if (asthma) sp("blue", "<b>RN + COPD/hen</b>: chẹn β1 chọn lọc liều thấp (bisoprolol) hoặc diltiazem/verapamil khi LVEF >40% và không suy tim; tránh propafenon, sotalol, carvedilol; điều chỉnh thiếu oxy, hạn chế β-agonist liều cao/theophyllin.", "");
     if (age !== null && age >= 75) sp("blue", "<b>RN ở người cao tuổi</b> (" + age + " tuổi): kháng đông theo thang điểm — tuổi, nguy cơ té ngã không phải lý do từ chối; liều DOAC theo đúng tiêu chí; digoxin liều thấp; rà soát đa thuốc." + (P.oacnow === "vka" ? " Đang ổn định với VKA và đa thuốc: có thể giữ VKA — " + recT("vka75", "esc") : ""), cor("dose"));
     if (preg) sp("red", "<b>RN + thai kỳ</b>: sốc điện khi không ổn định (an toàn cho thai); chẹn β1 chọn lọc (không atenolol); digoxin khi cần; heparin TLPT hoặc VKA (tránh 3 tháng đầu và từ tuần 36); DOAC chống chỉ định.", cor(aha ? "preg_dccv" : "preg_ecv") + " · " + cor("preg_ac"));
     if (Ss === true || cm(P, "stroke6m")) sp("orange", "<b>RN + đột quỵ thiếu máu não</b>: kháng đông dự phòng thứ phát; thời điểm khởi động DOAC sau đột quỵ cấp theo mức độ nhồi máu — phối hợp chuyên khoa thần kinh; không thêm kháng tiểu cầu.", cor("stroke_early", "esc") + " · " + cor("no_ap_add", "esc"));
@@ -9097,7 +9101,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     p.maint = [["green", "AF-CARE: [C] bệnh đồng mắc & yếu tố nguy cơ — " + cor("rf", "esc") + "; HA mục tiêu — " + cor("rf_htn", "esc") + "; giảm cân ≥10% — " + cor("rf_wt", "esc") + "; rượu ≤3 đơn vị/tuần — " + cor("rf_alc", "esc") + "; vận động — " + cor("rf_ex", "esc")],
       ["green", "[A] Tránh đột quỵ: kháng đông theo " + sName + ", đánh giá lại định kỳ. [R] Giảm triệu chứng: tần số/nhịp. [E] Đánh giá động: tái đánh giá mỗi 6–12 tháng."]];
     p.mon = fu.map(function (r) { return ["blue", "<b>" + r[0] + "</b>: " + r[1], "nolist"]; });
-    p.labs = ["ECG 12 chuyển đạo (QRS, QTc, block, tiền kích thích)", "Siêu âm tim qua thành ngực: LVEF, kích thước nhĩ trái, bệnh van, phì đại thất trái", "CTM (Hb, tiểu cầu), creatinin (CrCl Cockcroft–Gault), men gan, K⁺, Mg²⁺, TSH/FT4, đông máu (INR nếu VKA)", P.ischp === "yes" ? "Troponin hs" : "", cong ? "NT-proBNP" : "", (on !== "lt24" && !onAdeq) ? "Siêu âm tim qua thực quản nếu cần chuyển nhịp sớm" : ""].filter(Boolean);
+    p.labs = ["Tầm soát bệnh thận mạn: eGFR + uACR; lặp lại ít nhất mỗi năm nếu ĐTĐ, THA hoặc eGFR giảm (ESC/ERA 2026, I C)", "ECG 12 chuyển đạo (QRS, QTc, block, tiền kích thích)", "Siêu âm tim qua thành ngực: LVEF, kích thước nhĩ trái, bệnh van, phì đại thất trái", "CTM (Hb, tiểu cầu), creatinin (CrCl Cockcroft–Gault), men gan, K⁺, Mg²⁺, TSH/FT4, đông máu (INR nếu VKA)", P.ischp === "yes" ? "Troponin hs" : "", cong ? "NT-proBNP" : "", (on !== "lt24" && !onAdeq) ? "Siêu âm tim qua thực quản nếu cần chuyển nhịp sớm" : ""].filter(Boolean);
 
     /* ===== Cơ sở lựa chọn ===== */
     X.basis = [
@@ -9312,7 +9316,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     if (wide) h.wide = "Có"; else if (n(P.qrs)) h.wide = "Không";
     if (r === "af") h.regular = "Không"; else if (r === "svt" || r === "sinus" || r === "stach" || r === "at") h.regular = "Có";
     if (c.indexOf("wpw") >= 0 || P.preexc === "yes") h.wpw = "Có"; else if (c.length || P.preexc === "no") h.wpw = "Không";
-    if ((n(P.ef) && +P.ef <= 40) || P.ape === "ape" || P.ape === "ahf" || P.cong === "yes" || mod === "hf") h.lowef = "Có"; else if (n(P.ef)) h.lowef = "Không";
+    if ((n(P.ef) && (+P.ef <= 40 || (+P.ef < 50 && (P.comorb || []).indexOf("hf") >= 0))) || P.ape === "ape" || P.ape === "ahf" || P.cong === "yes" || mod === "hf") h.lowef = "Có"; else if (n(P.ef)) h.lowef = "Không";
     if (c.some(function (x) { return ["mob2", "avb21", "avb3"].indexOf(x) >= 0; }) || ["avb2_2", "avb3"].indexOf(P.cond) >= 0 || (n(P.qrs) && +P.qrs >= 120)) h.highavb = "Có"; else if (c.length) h.highavb = "Không";
     var qtc = n(P.qtc) ? +P.qtc : null; if ((qtc !== null && qtc > (P.sex === "F" ? 460 : 450)) || P.lqts === "yes" || v.indexOf("tdp") >= 0) h.qtlong = "Có"; else if (qtc !== null) h.qtlong = "Không";
     if (P.hemo === "unstable" || (P.sbp != null && P.sbp !== "" && +P.sbp < 90)) h.unst = "Có"; else if (P.hemo === "stable" || (P.sbp != null && P.sbp !== "" && +P.sbp >= 90)) h.unst = "Không";
@@ -9336,7 +9340,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     if (d.av === "no") out.push(["gray", "Bệnh viện KHÔNG có thuốc/phương tiện này"]);
     if (d.av === "u") out.push(["gray", "Chưa xác minh sẵn có tại BV — kiểm tra danh mục"]);
     var ck = d.ctxk;
-    if (ck === "ccb") { if (lowef) R("LVEF ≤40% / suy tim mất bù: CHỐNG CHỈ ĐỊNH (AHA 2025: 3: Harm)" + (mod === "hf" ? " — đang ở bệnh cảnh suy tim" : "")); if (wpw) R("Tiền kích thích: chống chỉ định (3: Harm)"); if (sbp !== null && sbp < 90) R("HATT " + sbp + " <90"); if (avb) R("Block AV cao độ"); if (H.wide === "Có") R("QRS rộng chưa rõ cơ chế: KHÔNG dùng (3: Harm)"); }
+    if (ck === "ccb") { if (lowef) R("LVEF ≤40% / suy tim LVEF <50% / suy tim mất bù: CHỐNG CHỈ ĐỊNH (AHA 2025: 3: Harm; ESC 2026)" + (mod === "hf" ? " — đang ở bệnh cảnh suy tim" : "")); if (wpw) R("Tiền kích thích: chống chỉ định (3: Harm)"); if (sbp !== null && sbp < 90) R("HATT " + sbp + " <90"); if (avb) R("Block AV cao độ"); if (H.wide === "Có") R("QRS rộng chưa rõ cơ chế: KHÔNG dùng (3: Harm)"); }
     if (ck === "bb" || ck === "bbpo") { if (P.ape === "ape" || P.ape === "ahf" || P.cong === "yes" || mod === "hf") (ck === "bb" ? R : O)("Suy tim mất bù/sung huyết: " + (ck === "bb" ? "chẹn beta TM CHỐNG CHỈ ĐỊNH (3: Harm)" : "không khởi/tăng liều khi còn mất bù")); if (wpw) R("Tiền kích thích: chống chỉ định (3: Harm)"); if (sbp !== null && sbp < 90) R("HATT " + sbp + " <90"); if (hr !== null && hr < 60) R("Tần số " + hr + " <60"); if (avb) R("Block AV cao độ"); if (asthma) O("Hen/COPD: chỉ chẹn β1 liều thấp"); }
     if (ck === "dig") { if (wpw) R("Tiền kích thích: chống chỉ định (3: Harm)"); if (avb) R("Block AV cao độ chưa có máy"); if (k !== null && k < 3.5) O("K⁺ " + k + " <3,5: bù trước"); if (hr !== null && hr < 60) R("Tần số <60"); }
     if (ck === "amio") { if (wpw && key !== "amio_arrest") R("Tiền kích thích: amiodaron TM chống chỉ định (3: Harm)"); if (qtc !== null && qtc >= 500) R("QTc " + qtc + " ≥500 ms"); if (avb) R("Block AV cao độ chưa có máy"); if (hr !== null && hr < 60) O("Tần số <60"); }
@@ -9385,7 +9389,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     smpcAmio: "SmPC amiodaron TM (CCĐ: nhịp chậm xoang, block xoang–nhĩ, block AV độ II–III/suy nút xoang khi chưa có máy tạo nhịp, tụt HA nặng/trụy mạch)",
     lblLido: "Nhãn lidocain chống loạn nhịp (CCĐ: Stokes-Adams, block xoang–nhĩ/AV/trong thất nặng khi chưa có máy tạo nhịp; thận trọng nhịp chậm — ức chế nhịp thoát)",
     smpcBB: "SmPC chẹn beta (bisoprolol/metoprolol: CCĐ nhịp chậm có triệu chứng, block AV độ II–III, suy nút xoang, sốc tim, tụt HA có triệu chứng, suy tim mất bù cần thuốc tăng co bóp TM)",
-    smpcCCB: "SmPC verapamil/diltiazem + ESC HF 2021/AF 2024 (CCĐ: tụt HA/sốc, block AV độ II–III, suy nút xoang, LVEF ≤40%, rung nhĩ tiền kích thích)",
+    smpcCCB: "SmPC verapamil/diltiazem + ESC HF 2026/AF 2024 (CCĐ: tụt HA/sốc, block AV độ II–III, suy nút xoang, LVEF ≤40% hoặc suy tim LVEF <50%, rung nhĩ tiền kích thích)",
     smpcDig: "SmPC digoxin (CCĐ: block AV độ II/block hoàn toàn từng lúc, rung nhĩ tiền kích thích)",
     smpcAde: "SmPC adenosin (CCĐ: block AV độ II–III, suy nút xoang khi chưa có máy tạo nhịp, hội chứng QT dài, tụt HA nặng, suy tim mất bù, hen/co thắt phế quản)",
     qt: "AHA/ACCF 2010 Scientific Statement — QT do thuốc (QTc >500 ms: nguy cơ cao); ESC 2022 VA",
@@ -9423,6 +9427,8 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     s.hypoMg = s.mg !== null && s.mg < 0.7;
     s.qtLong = s.qtc !== null && s.qtc >= (P.sex === "F" ? 460 : 450); s.qtHigh = s.qtc !== null && s.qtc > 500;
     s.efLow = s.ef !== null && s.ef <= 40;
+    /* ESC 2026: HFrEF = LVEF <50% → CCB non-DHP không khuyến cáo khi đã có suy tim */
+    s.hfDx = (P.comorb || []).indexOf("hf") >= 0 || P.cong === "yes" || P.ape === "ape" || P.ape === "ahf" || g === "hf"; s.efMid = s.ef !== null && s.ef > 40 && s.ef < 50; s.ndhpHF = s.efMid && s.hfDx;
     s.bleedMaj = P.bleedact === "major"; s.bleedMin = P.bleedact === "minor";
     s.tamp = P.tamp === "yes";
     s.cong = P.cong === "yes" || g === "hf" && P.resp === "yes";
@@ -9511,6 +9517,8 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
       if (s.highAVB || s.sss) red(s.highAVB ? "block AV độ II–III" : "suy nút xoang", SRC.smpcCCB);
       if (s.hypot || s.shock) red("tụt HA/sốc", SRC.smpcCCB);
       if (s.efLow) red("LVEF " + s.ef + "% ≤40%", SRC.smpcCCB);
+      else if (s.ndhpHF) red("suy tim LVEF " + s.ef + "% (<50% = HFrEF)", "ESC 2026 suy tim");
+      else if (s.efMid) org("LVEF " + s.ef + "%: hỏi kỹ triệu chứng suy tim — nếu có là HFrEF, không dùng", "ESC 2026 suy tim");
       if (s.preexc) red("tiền kích thích", SRC.smpcCCB);
     }
     if (cl === "dig") {
@@ -9858,7 +9866,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
 
   }
   function legend() { return '<div class="legend"><span class="tag red">Cấp cứu</span><span class="tag orange">Nguy cơ cao</span><span class="tag blue">Chẩn đoán & theo dõi</span><span class="tag green">Phù hợp điều kiện đã chọn</span><span class="tag gray">Không phù hợp / chưa đủ dữ kiện</span></div>'; }
-  var AUTHOR = "ThS. BS. Thái Trần Phúc Thiện", APPNAME = "CARDIOLOGY CLINICAL PRO 2026", APPVER = "V42.1";
+  var AUTHOR = "ThS. BS. Thái Trần Phúc Thiện", APPNAME = "CARDIOLOGY CLINICAL PRO 2026", APPVER = "V43";
   function intro() { return '<section class="intro"><div class="ib1"><div class="in-n">' + APPNAME + ' – ' + APPVER + '</div><div class="in-a">Tác giả: ' + AUTHOR + '</div></div><h4>Giới thiệu phần mềm</h4><p>Công cụ hỗ trợ lựa chọn phác đồ tim mạch tương tác theo hướng dẫn ESC và AHA/ACC: chọn bệnh → nhập thông số cần thiết → nhận phác đồ cá thể hóa gồm thuốc cụ thể (hàm lượng, số viên/ống, đường dùng, số lần/ngày, thời gian), liều điều chỉnh theo tuổi, cân nặng, CrCl/eGFR và tốc độ truyền tĩnh mạch tính sẵn. Phần mềm không lưu thông tin định danh bệnh nhân và chỉ hỗ trợ quyết định lâm sàng.</p></section>'; }
   function disc() { return '<p class="disc">Phần mềm chỉ hỗ trợ học tập và tham khảo quyết định lâm sàng, không thay thế đánh giá của bác sĩ. Nội dung, liều thuốc và công thức tính phải được kiểm chứng độc lập với hướng dẫn gốc, tờ hướng dẫn sử dụng thuốc và quy trình của bệnh viện trước khi áp dụng. Không nhập thông tin định danh bệnh nhân — dữ liệu lâm sàng chỉ tồn tại trong phiên làm việc và không được lưu.</p><p class="auth-f">' + APPNAME + ' – ' + APPVER + ' · Tác giả: ' + AUTHOR + '</p>'; }
 

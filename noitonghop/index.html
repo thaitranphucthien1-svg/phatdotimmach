@@ -3767,23 +3767,27 @@ function dmEngine(I){const c=lyCtx(I),o=mkOut(c,'dm'),{out,al,sec,D,X,tr}=o;cons
   else if(cardioRenal&&(aboveT||c.has('ascvd')||(c.BMI!=null&&c.BMI>=30)))rg=R('prio','ĐTĐ + CKD/xơ vữa/béo phì, cần thêm thuốc: GLP-1 RA có lợi ích tim mạch, ưu tiên bổ sung (KDIGO 2022; ADA 2026; FLOW).');
   else if(aboveT||(c.BMI!=null&&c.BMI>=30))rg=R('comb','Thêm khi chưa đạt mục tiêu/cần giảm cân (ADA 2026).');
   else rg=null;
+  if(c.acidos)rg=R(on('glp1')?'hold':'ci','Toan máu (pH < 7,3 hoặc HCO₃ < 18): không khởi trị/tạm ngừng GLP-1 RA – loại trừ và xử trí DKA trước; xét lại khi đã ổn định, ăn uống được.');
   if(rg){T.push(D('sema',rg));if(rg.status==='prio'||rg.status==='comb'){T.push(D('lira',R('alt','Thay semaglutide – chọn MỘT GLP-1 RA.',{rv:true})));T.push(D('dula',R('alt','Thay semaglutide – chọn MỘT GLP-1 RA.',{rv:true})));}}
   /* DPP-4 */
   let rd=null;const glpOn=on('glp1')||(rg&&['prio','comb'].includes(rg.status));
   if(on('dpp4'))rd=on('glp1')?R('hold','Đang dùng GLP-1 RA: ngừng DPP-4i (không thêm lợi ích).'):R(MATS('dpp4')[1]==='R'?'reduce':'cont',MATS('dpp4')[2]+'.');
   else if(aboveT&&!glpOn)rd=R('alt','Khi không dùng được GLP-1 RA: DPP-4i ít hạ đường huyết – '+MATS('dpp4')[2]+'.');
+  if(c.acidos)rd=on('dpp4')?R('hold','Toan máu (pH < 7,3 hoặc HCO₃ < 18): tạm ngừng DPP-4i – loại trừ và xử trí DKA trước.'):null;
   if(rd){T.push(D(c.has('liver')?'lina':'lina',rd));if(['alt','reduce','cont'].includes(rd.status)&&!on('glp1'))T.push(D('sita',R('alt','Thay linagliptin – chỉnh liều theo eGFR.')));}
   /* SU */
   const su=MATS('su');let ru=null;
   if(on('su'))ru=su[1]==='N'?R('ci','eGFR < 30/lọc máu: ngừng sulfonylurea (tờ HDSD).'):c.has('hyporisk')||(gl!=null&&gl<70)?R('hold','Nguy cơ/đang hạ đường huyết: giảm liều hoặc ngừng sulfonylurea (ADA 2026).'):R(su[1]==='R'?'reduce':'cont',su[2]+'.');
   else if(aboveT&&su[0]!=='N'&&!c.has('hyporisk')&&!c.elder)ru=R('alt','Chi phí thấp; nguy cơ hạ đường huyết – '+su[2]+'.');
   else if(aboveT&&(su[0]==='N'||c.has('hyporisk')))ru=R(su[0]==='N'?'ci':'notyet',su[0]==='N'?'eGFR < 30/lọc máu: chống chỉ định sulfonylurea.':'Nguy cơ hạ đường huyết cao: tránh sulfonylurea.');
+  if(c.acidos&&!(ru&&ru.status==='ci'))ru=R(on('su')?'hold':'ci','Toan máu (pH < 7,3 hoặc HCO₃ < 18): không khởi trị/tạm ngừng sulfonylurea – không dùng thuốc uống để điều trị DKA; xử trí DKA trước.');
   if(ru)T.push(D('glic',ru));
   /* insulin */
   let ri=null;
   if(on('ins'))ri=R(c.has('hyporisk')||(gl!=null&&gl<70)?'reduce':'cont',(c.has('hyporisk')||(gl!=null&&gl<70)?'Hạ đường huyết/nguy cơ: giảm liều 10–20%, tìm nguyên nhân (ADA 2026). ':'')+MAT.ins[band][2]+'.');
   else if(severeHyper)ri=R('prio','HbA1c > 10% hoặc glucose ≥ 300 mg/dL hoặc triệu chứng dị hóa: cân nhắc insulin (ADA 2026). '+MAT.ins[band][2]+'.');
   else if(aboveT&&c.A1c!=null&&c.A1c>=9)ri=R('comb','Chưa đạt mục tiêu dù thuốc uống/GLP-1 RA: thêm insulin nền (ADA 2026).');
+  if(c.acidos&&ri&&ri.status!=='reduce')ri=R(ri.status,'<b>Liều nền dưới đây KHÔNG điều trị được DKA.</b> Nếu xác định DKA: insulin theo phác đồ DKA (kiểm tra K trước), bù dịch, bù kali. Đang dùng insulin nền thì không tự ngừng. '+(ri.status==='prio'?'':MAT.ins[band][2]+'.'));
   if(ri)T.push(D('insbas',ri));
   if(on('ins')&&c.A1c!=null&&c.A1c>=(c.has('hyporisk')?8:7.5)&&!c.has('hyporisk'))T.push(D('insbol',R('comb','Đã dùng insulin nền chưa đạt mục tiêu (liều nền > 0,5 đv/kg hoặc glucose đói đạt mà HbA1c cao): thêm insulin bữa ăn lớn nhất, hoặc chuyển premix/GLP-1 RA (ADA 2026).')));
   if(on('su')&&on('ins'))tn.push('Sulfonylurea + insulin: tăng nguy cơ hạ đường huyết – thường ngừng sulfonylurea khi dùng insulin bữa ăn.');
@@ -4673,7 +4677,7 @@ WIDGETS.septrend=(()=>{let rows=[];const F=[['t','Giờ',''],['map','MAP',''],['
   (rows.length?'<div class="rxw"><table class="tbl"><thead><tr>'+F.map(f=>'<th>'+f[1]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+F.map(f=>'<td>'+(r[f[0]]==null?'–':esc(r[f[0]]))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'');},
   act(x){if(x==='add'){const r={};let n=0;for(const f of F){const e=document.getElementById('st_'+f[0]);if(!e||e.value==='')continue;r[f[0]]=f[0]==='t'?e.value:Number(e.value);n++;}if(!n){toast('Nhập ít nhất một chỉ số.');return;}if(!r.t){const d=new Date();r.t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}rows.push(r);}
    else if(x==='undo')rows.pop();else if(x==='clr')rows=[];this.after();}};})();
-const APPVER='2.13.0 (02/01/2027)';const CREDITS=['Thiết kế và phát triển bởi ThS. BS. Thái Trần Phúc Thiện'];
+const APPVER='2.13.1 (02/01/2027)';const CREDITS=['Thiết kế và phát triển bởi ThS. BS. Thái Trần Phúc Thiện'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strip=s=>String(s||'').replace(/<[^>]+>/g,'');
@@ -5020,7 +5024,7 @@ window.addEventListener('appinstalled',()=>{$('#instBtn').hidden=true;toast('Đ�
 </script>
 <script>/* Tự cập nhật: có bản mới thì tự tải và mở lại; đang nhập dữ kiện thì chỉ hiện nút, không làm mất dữ liệu */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{
- const V='2.13.0',K='upd-nth',sw=navigator.serviceWorker,had=!!sw.controller;let touched=false,done=false,last=Date.now();
+ const V='2.13.1',K='upd-nth',sw=navigator.serviceWorker,had=!!sw.controller;let touched=false,done=false,last=Date.now();
  const bar=(t,btn)=>{const d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99999;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#173B57;color:#fff;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:520px;margin:auto';const s=document.createElement('span');s.textContent=t;d.appendChild(s);
   if(btn){const b=document.createElement('button');b.type='button';b.textContent='Cập nhật';b.style.cssText='border:0;border-radius:10px;padding:11px 14px;background:#fff;color:#173B57;font:700 16px system-ui,sans-serif';b.onclick=()=>location.reload();d.appendChild(b);}else setTimeout(()=>d.remove(),4000);document.body.appendChild(d);};
  ['input','change','click'].forEach(n=>document.addEventListener(n,e=>{if(e.isTrusted)touched=true;},true));

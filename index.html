@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cardiology Clinical Pro 2026 – V43.5</title>
+<title>Cardiology Clinical Pro 2026 – V43.6</title>
 <meta name="author" content="ThS. BS. Thái Trần Phúc Thiện">
 <meta name="description" content="Hỗ trợ lựa chọn phác đồ tim mạch tương tác theo ESC và AHA/ACC — học tập và tham khảo lâm sàng">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -970,7 +970,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
   <header class="hd">
     <svg class="ecg" viewBox="0 0 520 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 H70 l6 -4 6 4 H120 l4 4 8 -34 8 42 6 -8 H190 q10 -10 20 0 H260 l6 -4 6 4 H310 l4 4 8 -34 8 42 6 -8 H380 q10 -10 20 0 H450 l6 -4 6 4 H520"/></svg>
     <button class="ib menu" id="menuBtn" data-menu="1" aria-label="Mở danh mục bệnh lý"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M4 6h16M4 18h16"/></svg></button>
-    <div class="logo" data-go="home" role="link" tabindex="0" style="cursor:pointer"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28 C6 20 2 15 2 10 a7 7 0 0 1 14-2 a7 7 0 0 1 14 2 c0 5-4 10-14 18z" fill="#c8102e"/><path d="M5 15 h6 l2-4 3 8 2-5 h9" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div class="lt"><span class="ln">CARDIOLOGY <b>CLINICAL PRO</b> 2026 <span class="ver">V43.5</span></span><span class="la">Tác giả: ThS. BS. Thái Trần Phúc Thiện</span></div></div>
+    <div class="logo" data-go="home" role="link" tabindex="0" style="cursor:pointer"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28 C6 20 2 15 2 10 a7 7 0 0 1 14-2 a7 7 0 0 1 14 2 c0 5-4 10-14 18z" fill="#c8102e"/><path d="M5 15 h6 l2-4 3 8 2-5 h9" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div class="lt"><span class="ln">CARDIOLOGY <b>CLINICAL PRO</b> 2026 <span class="ver">V43.6</span></span><span class="la">Tác giả: ThS. BS. Thái Trần Phúc Thiện</span></div></div>
     <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="Tìm bệnh, thuốc hoặc từ khóa… (phím /)" aria-label="Tìm kiếm bệnh lý và thuốc"><div class="sres" role="listbox"></div></div>
     <div class="ctl">
       <button class="ib sbtn" data-sopenq="1" aria-label="Tìm kiếm"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -7202,7 +7202,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
         if (!has(p, "hr") || !has(p, "sbp")) bbR = gate(bbR, p, ["hr", "sbp"]);
         else if (p.hr < 60 || p.sbp < 90 || p.perf === "cold") { bbR.lvl = "gray"; bbR.b = "Chưa phù hợp: " + [p.hr < 60 ? "nhịp <60" : "", p.sbp < 90 ? "HATT <90" : "", p.perf === "cold" ? "giảm tưới máu" : ""].filter(Boolean).join(", "); }
         else if (p.cong === "yes") bbR.b = "Đang sung huyết: không khởi trị mới khi chưa ổn định; nếu đang dùng → tiếp tục (giảm liều nếu cần).";
-        if (cm(p, "asthma")) bbR.b += " Hen: ưu tiên bisoprolol (chọn lọc β1), thận trọng.";
+        if (cm(p, "asthma")) bbR.b += " Hen: ưu tiên bisoprolol (chọn lọc β1), thận trọng. HEN NẶNG hoặc đang co thắt: KHÔNG dùng chẹn beta.";
         r.push(bbR);
         // ARNI/ACEi/ARB
         var ra = R("green", "ARNI (sacubitril/valsartan) — ưu tiên; hoặc ACEi/ARB", "", "FMT");
@@ -8495,7 +8495,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     if (anginaY || vsa || hfref) {
       // Chẹn beta
       var bbCI = [hr !== null && hr < 50 ? "nhịp chậm <50 nhịp/phút" : "", avb ? "rối loạn dẫn truyền/suy nút xoang chưa có máy tạo nhịp" : "", sbp !== null && sbp < 90 ? "tụt HA" : "", P.cong === "yes" && P.perf === "cold" ? "suy tim mất bù" : ""].filter(Boolean);
-      var bbCau = [hrS && hr >= 50 ? "nhịp " + hr + " <60: không khởi trị, cân nhắc giảm liều nếu đang dùng" : "", bpL ? "HA thấp" : "", asthma ? "hen/COPD: chỉ chẹn beta chọn lọc β1, thận trọng" : "", avb1 ? "block AV độ I" : "", vsa ? "co thắt ĐMV: không dùng đơn độc, ưu tiên CCB" : "", pad ? "bệnh ĐM ngoại biên: thận trọng" : "", ndhpOn ? "đang dùng verapamil/diltiazem — tránh phối hợp" : ""].filter(Boolean);
+      var bbCau = [hrS && hr >= 50 ? "nhịp " + hr + " <60: không khởi trị, cân nhắc giảm liều nếu đang dùng" : "", bpL ? "HA thấp" : "", asthma ? "hen/COPD: chỉ chẹn beta chọn lọc β1, thận trọng; HEN NẶNG hoặc đang co thắt: KHÔNG dùng chẹn beta" : "", avb1 ? "block AV độ I" : "", vsa ? "co thắt ĐMV: không dùng đơn độc, ưu tiên CCB" : "", pad ? "bệnh ĐM ngoại biên: thận trọng" : "", ndhpOn ? "đang dùng verapamil/diltiazem — tránh phối hợp" : ""].filter(Boolean);
       var bbPri = !bbCI.length && (hrF || hfref || mi) && !vsa && !hrS;
       var bbWhy = bbCI.length ? "Chống chỉ định/không an toàn: " + bbCI.join(", ") + "." : bbCau.length ? "Thận trọng: " + bbCau.join("; ") + "." : "";
       if (!(hfref === false && !anginaY && !vsa)) p.rx.push(card("bisoprolol", { lvl: bbCI.length ? "gray" : bbCau.length ? "orange" : bbPri ? "green" : "blue", tier: bbPri ? "pri" : "add", name: bbOn ? "Bisoprolol (đang dùng chẹn beta — tối ưu liều, không thêm chẹn beta thứ hai)" : undefined, ind: hfref ? "HFrEF ổn định (I A) + chống đau thắt ngực" : hrF ? "Nhịp nhanh " + hr + " nhịp/phút — giảm nhịp và triệu chứng" : mi ? "Sau NMCT" : "Chống đau thắt ngực bước đầu", cor: hfref ? cor("bb_hfref") : cor("aa_first") + " · " + cor("bb_avb"), why: bbWhy, need: ["hr", "sbp", "cond"].filter(function (x) { return !has(P, x); }).map(function (x) { return { hr: "Tần số tim", sbp: "HA tâm thu", cond: "ECG – dẫn truyền" }[x]; }), titr: "Tăng liều mỗi 2–4 tuần tới đích nhịp nghỉ 55–60 nhịp/phút; giảm liều/ngừng nếu nhịp <50, block AV, HA tâm thu <90 có triệu chứng" }));
@@ -8789,7 +8789,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     var rTier = function (pri) { return pri ? "pri" : "alt"; };
     // --- Chẹn beta ---
     var bbCI = [rateCI, hypo ? (P.perf === "cold" ? "giảm tưới máu/sốc" : "HATT <90") : "", P.ape === "ape" ? "phù phổi cấp (không khởi chẹn beta)" : ""].filter(Boolean);
-    var bbCau = [rateCau, asthma ? "hen/COPD: chỉ chẹn β1 chọn lọc, liều thấp" : "", !hypo && sbp !== null && sbp < 100 ? "HATT " + sbp + " <100" : "", cong && !hypo && P.ape !== "ape" ? "suy tim cấp/sung huyết: không khởi/tăng liều khi còn mất bù; tiếp tục liều đang dùng nếu không sốc" : "", avb1 ? "block AV độ I" : "", efUnk && !cong ? "chưa có LVEF: khởi liều thấp" : ""].filter(Boolean);
+    var bbCau = [rateCau, asthma ? "hen/COPD: chỉ chẹn β1 chọn lọc, liều thấp; HEN NẶNG hoặc đang co thắt: KHÔNG dùng chẹn beta" : "", !hypo && sbp !== null && sbp < 100 ? "HATT " + sbp + " <100" : "", cong && !hypo && P.ape !== "ape" ? "suy tim cấp/sung huyết: không khởi/tăng liều khi còn mất bù; tiếp tục liều đang dùng nếu không sốc" : "", avb1 ? "block AV độ I" : "", efUnk && !cong ? "chưa có LVEF: khởi liều thấp" : ""].filter(Boolean);
     var preferCCB = br === "A" && (asthma) && !preg;
     var bbPri = !bbCI.length && ["A", "B", "U"].indexOf(br) >= 0 && !preferCCB && (needRate || onBB);
     var bbInd = preg ? "Thai kỳ: chẹn β1 chọn lọc (không dùng atenolol) — " + cor(aha ? "preg_rate" : "preg_bb") : thyroHyper ? "Cường giáp: chẹn beta kiểm soát tần số và triệu chứng" : lowEF ? "LVEF ≤40%: chẹn beta (± digoxin)" : "Kiểm soát tần số — LVEF >40% hoặc chưa rõ";
@@ -9543,7 +9543,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
       if (s.hypot || s.shock) red("tụt HA/sốc", SRC.smpcBB);
       if (s.cong && (P.perf === "cold" || P.resp === "yes")) red("suy tim mất bù (sung huyết + giảm tưới máu/suy hô hấp)", SRC.smpcBB);
       if (s.brady && !s.bradyMk) org("nhịp chậm xoang " + hrT, SRC.smpcBB);
-      if (s.asthma) org("hen/COPD — dùng chẹn beta chọn lọc β1, thận trọng", SRC.smpcBB);
+      if (s.asthma) org("hen/COPD — chỉ chẹn β1 chọn lọc (bisoprolol, metoprolol), liều thấp; không dùng carvedilol, propranolol ở người hen. HEN NẶNG hoặc đang co thắt: KHÔNG dùng chẹn beta", SRC.smpcBB);
     }
     if (cl === "ndhp") {
       if (s.hr === null) need("Tần số tim"); if (s.sbp === null) need("HA tâm thu"); if (s.ef === null && ctx.rateCtl) need("LVEF");
@@ -9900,7 +9900,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
 
   }
   function legend() { return '<div class="legend"><span class="tag red">Cấp cứu</span><span class="tag orange">Nguy cơ cao</span><span class="tag blue">Chẩn đoán & theo dõi</span><span class="tag green">Phù hợp điều kiện đã chọn</span><span class="tag gray">Không phù hợp / chưa đủ dữ kiện</span></div>'; }
-  var AUTHOR = "ThS. BS. Thái Trần Phúc Thiện", APPNAME = "CARDIOLOGY CLINICAL PRO 2026", APPVER = "V43.5";
+  var AUTHOR = "ThS. BS. Thái Trần Phúc Thiện", APPNAME = "CARDIOLOGY CLINICAL PRO 2026", APPVER = "V43.6";
   function intro() { return '<section class="intro"><div class="ib1"><div class="in-n">' + APPNAME + ' – ' + APPVER + '</div><div class="in-a">Tác giả: ' + AUTHOR + '</div></div><h4>Giới thiệu phần mềm</h4><p>Công cụ hỗ trợ lựa chọn phác đồ tim mạch tương tác theo hướng dẫn ESC và AHA/ACC: chọn bệnh → nhập thông số cần thiết → nhận phác đồ cá thể hóa gồm thuốc cụ thể (hàm lượng, số viên/ống, đường dùng, số lần/ngày, thời gian), liều điều chỉnh theo tuổi, cân nặng, CrCl/eGFR và tốc độ truyền tĩnh mạch tính sẵn. Phần mềm không lưu thông tin định danh bệnh nhân và chỉ hỗ trợ quyết định lâm sàng.</p></section>'; }
   function disc() { return '<p class="disc">Phần mềm chỉ hỗ trợ học tập và tham khảo quyết định lâm sàng, không thay thế đánh giá của bác sĩ. Nội dung, liều thuốc và công thức tính phải được kiểm chứng độc lập với hướng dẫn gốc, tờ hướng dẫn sử dụng thuốc và quy trình của bệnh viện trước khi áp dụng. Không nhập thông tin định danh bệnh nhân — dữ liệu lâm sàng chỉ tồn tại trong phiên làm việc và không được lưu.</p><p class="auth-f">' + APPNAME + ' – ' + APPVER + ' · Tác giả: ' + AUTHOR + '</p>'; }
 
@@ -10887,7 +10887,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
 </script>
 <script>/* Tự cập nhật: có bản mới thì tự tải và mở lại; đang nhập dữ kiện thì chỉ hiện nút, không làm mất dữ liệu */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{
- const V='V43.5',K='upd-ccp',sw=navigator.serviceWorker,had=!!sw.controller;let touched=false,done=false,last=Date.now();
+ const V='V43.6',K='upd-ccp',sw=navigator.serviceWorker,had=!!sw.controller;let touched=false,done=false,last=Date.now();
  const bar=(t,btn)=>{const d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99999;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#173B57;color:#fff;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:520px;margin:auto';const s=document.createElement('span');s.textContent=t;d.appendChild(s);
   if(btn){const b=document.createElement('button');b.type='button';b.textContent='Cập nhật';b.style.cssText='border:0;border-radius:10px;padding:11px 14px;background:#fff;color:#173B57;font:700 16px system-ui,sans-serif';b.onclick=()=>location.reload();d.appendChild(b);}else setTimeout(()=>d.remove(),4000);document.body.appendChild(d);};
  ['input','change','click'].forEach(n=>document.addEventListener(n,e=>{if(e.isTrusted)touched=true;},true));

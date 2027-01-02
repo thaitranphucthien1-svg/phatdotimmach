@@ -251,12 +251,12 @@ details.ext{margin-top:12px}details.ext summary{cursor:pointer;font-weight:600;m
 <symbol id="i-kid" viewBox="0 0 24 24"><path d="M9 3C5 3 3 7 3 11s2 9 6 9c2 0 3-2 3-4s-2-3-2-5 2-3 2-5-1-3-3-3z"/><path d="M15 3c4 0 6 4 6 8s-2 9-6 9c-2 0-3-2-3-4s2-3 2-5-2-3-2-5 1-3 3-3z" opacity=".55"/></symbol>
 </svg>
 <header class="top"><div class="topin">
-<a class="brand" href="#"><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#D97706"/><path d="M17 6s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M13 19h8M17 15v8" stroke="#fff" stroke-width="2.2"/></svg><span>NỘI TIẾT – CHUYỂN HÓA<span class="ver">NOITIET-V1.3.0</span><em class="hauth">Thiết kế và phát triển bởi <b>ThS. BS. Thái Trần Phúc Thiện</b></em></span></a>
+<a class="brand" href="#"><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#D97706"/><path d="M17 6s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M13 19h8M17 15v8" stroke="#fff" stroke-width="2.2"/></svg><span>NỘI TIẾT – CHUYỂN HÓA<span class="ver">NOITIET-V1.4.0</span><em class="hauth">Thiết kế và phát triển bởi <b>ThS. BS. Thái Trần Phúc Thiện</b></em></span></a>
 <button class="tbtn" id="thm" aria-label="Đổi chế độ sáng/tối"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><span id="thmt">Tối</span></button>
 <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Tìm bệnh, tình huống, thuốc… (vd: kali, insulin, NaCl 3%)" autocomplete="off" aria-label="Tìm kiếm"><div class="res" id="res" role="listbox"></div></div>
 <nav class="nav" id="nav"><a href="#" data-v="home">Danh mục bệnh</a><a href="#cap-cuu" data-v="cap-cuu" class="em">Cấp cứu nội tiết</a><a href="#cong-cu" data-v="cong-cu">Công cụ tính</a><a href="#thuoc" data-v="thuoc">Thuốc tiêm truyền</a><a href="#nguon" data-v="nguon">Nguồn tài liệu</a></nav>
 </div></header>
-<div class="printhead"><b>NỘI TIẾT – CHUYỂN HÓA LÂM SÀNG</b> · NOITIET-V1.3.0 · Hệ thống hỗ trợ quyết định điều trị<br>Thiết kế và phát triển bởi ThS. BS. Thái Trần Phúc Thiện</div>
+<div class="printhead"><b>NỘI TIẾT – CHUYỂN HÓA LÂM SÀNG</b> · NOITIET-V1.4.0 · Hệ thống hỗ trợ quyết định điều trị<br>Thiết kế và phát triển bởi ThS. BS. Thái Trần Phúc Thiện</div>
 <main id="app"></main>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="md"><div class="mh"><svg viewBox="0 0 24 24" width="24" height="24" style="stroke:#fff;fill:none;stroke-width:2"><use href="#i-syr"/></svg><h2 id="mt">Tính liều</h2><button class="x" id="mx" aria-label="Đóng">×</button></div><div class="mb" id="mbody"></div></div></div>
 <script>{
@@ -1021,17 +1021,20 @@ dka:p=>{const g=+p.glu,ph=+p.ph,b=+p.hco3,k=+p.k,na=+p.na,wt=+p.wt,bo=n(p.bohb)?
  if(!(D&&K&&A))return{dx:`Chưa đủ tiêu chuẩn DKA (đồng thuận 2024): D ${D?"✓":"✗"} · K ${K?"✓":"✗"} · A ${A?"✓":"✗"}.${g>=33.3?" Glucose ≥33,3 – đánh giá HHS.":""}`,lv:"o",lvt:"Đánh giá lại",steps:[st("o","Xem xét nguyên nhân toan/ceton khác","Toan ceton do rượu/đói, toan lactic, ngộ độc; lặp lại ceton máu")]};
  const sev=ph<7||b<10||p.mental==="3"?"NẶNG":ph<7.25||b<15||p.mental==="2"?"TRUNG BÌNH":"NHẸ";
  const ivIns=!(sev==="NHẸ"&&p.shock!=="1"&&p.mental==="1");
- if(p.shock==="1")S.push(st("r","Dịch: NaCl 0,9% bolus "+f0(wt*15)+"–"+f0(Math.min(wt*20,2000))+" mL càng nhanh càng tốt","Sốc: đánh giá lại sau mỗi bolus; hồi sức",iv("nacl09",3,{v:15,dur:30})));
+ if(p.shock==="1"&&p.hf==="1")S.push(st("r","Sốc ở người suy tim/suy thận/cao tuổi yếu: NaCl 0,9% bolus 250 mL, đánh giá lại rồi lặp lại","KHÔNG bolus 15–20 mL/kg một lần; siêu âm tim/phổi, vận mạch sớm, hội chẩn hồi sức",iv("nacl09",1)));
+ else if(p.shock==="1")S.push(st("r","Dịch: NaCl 0,9% bolus "+f0(wt*15)+"–"+f0(Math.min(wt*20,2000))+" mL càng nhanh càng tốt","Sốc: đánh giá lại sau mỗi bolus; hồi sức",iv("nacl09",3,{v:15,dur:30})));
  else if(p.hf==="1")S.push(st("o","Dịch: NaCl 0,9% bolus 250 mL rồi đánh giá lại","Suy tim/suy thận/cao tuổi: tránh quá tải",iv("nacl09",1)));
  else S.push(st("r",`Dịch giờ đầu: NaCl 0,9% hoặc dịch cân bằng ${f0(Math.min(wt*15,1500))} mL (15 mL/kg, tối đa 1–1,5 L)`,"Sau đó 250–500 mL/giờ theo huyết động, nước tiểu",iv("nacl09",3,{v:Math.min(15,1500/wt)})));
- S.push(st("b",nac>=135?`Na hiệu chỉnh ${f0(nac)} ≥135: dịch tiếp theo có thể chuyển NaCl 0,45% hoặc dịch cân bằng 250–500 mL/giờ`:`Na hiệu chỉnh ${f0(nac)} <135: tiếp NaCl 0,9% 250–500 mL/giờ`,"Theo huyết động, nước tiểu, Na"));
+ if(p.hf==="1")S.push(st("o",`Dịch tiếp theo: theo đáp ứng từng bolus (Na hiệu chỉnh ${f0(nac)})`,"Không đặt sẵn 250–500 mL/giờ; theo dõi phổi, SpO₂, nước tiểu"));
+ else S.push(st("b",nac>=135?`Na hiệu chỉnh ${f0(nac)} ≥135: dịch tiếp theo có thể chuyển NaCl 0,45% hoặc dịch cân bằng 250–500 mL/giờ`:`Na hiệu chỉnh ${f0(nac)} <135: tiếp NaCl 0,9% 250–500 mL/giờ`,"Theo huyết động, nước tiểu, Na"));
  if(k<3.5){S.push(st("r",`K⁺ ${f1(k)} <3,5: HOÃN INSULIN – KCl TM 10–20 mmol/giờ`,"Đến khi K ≥3,5 mmol/L; monitor ECG",iv("kcl",0,{d:10})));}
  else if(k<=5){S.push(st("b",`K⁺ ${f1(k)}: thêm KCl 20–30 mmol vào mỗi lít dịch (2 ống KCl 10%/L)`,"Giữ K 4,0–5,0 mmol/L",iv("kcl",3,{d:+(26.8*0.25).toFixed(1)})));}
  else S.push(st("g",`K⁺ ${f1(k)} >5,0: chưa bù kali`,"Đo lại K sau 2 giờ"));
  if(k>=3.5){if(ivIns)S.push(st("b",`Insulin regular TM 0,1 U/kg/giờ = ${f1(0.1*wt)} U/giờ`,"Không cần bolus; đường truyền riêng",iv("insDKA",0)));
   else{S.push(st("b",`DKA nhẹ: insulin analog nhanh dưới da ${f1(0.1*wt)} U mỗi 1 giờ hoặc ${f1(0.2*wt)} U mỗi 2 giờ`,"Chỉ khi theo dõi glucose mỗi 1–2 giờ được"));alt.push(`Insulin TM 0,1 U/kg/giờ = ${f1(0.1*wt)} U/giờ nếu không đáp ứng`);}}
- if(g<13.9)S.push(st("o","Glucose ban đầu <13,9 mmol/L (DKA glucose gần bình thường): truyền glucose 10% ngay từ đầu cùng insulin","",iv("glucose",3,{d:12.5})));
- else S.push(st("b",`Khi glucose <13,9 mmol/L: thêm glucose 10% ~125 mL/giờ, giảm insulin 0,05 U/kg/giờ = ${f1(0.05*wt)} U/giờ`,"Giữ glucose ~11 mmol/L, KHÔNG ngừng insulin khi còn toan",iv("insDKA",1)));
+ if(g<13.9&&k<3.5)S.push(st("r","Glucose <13,9 mmol/L và K⁺ <3,5: bù KCl trước; CHƯA truyền insulin","Khi K >3,5: bắt đầu insulin CÙNG glucose 10%. Truyền glucose khi chưa bù kali có thể làm K hạ thêm"));
+ else if(g<13.9)S.push(st("o","Glucose ban đầu <13,9 mmol/L (DKA glucose gần bình thường): truyền glucose 10% ngay từ đầu cùng insulin","",iv("glucose",3,{d:12.5})));
+ else S.push(st("b",`Khi glucose <13,9 mmol/L: thêm glucose 10% ~125 mL/giờ, giảm insulin 0,05 U/kg/giờ = ${f1(0.05*wt)} U/giờ`,"Giữ glucose ~11 mmol/L, KHÔNG ngừng insulin khi còn toan (trừ khi K <3,5 hoặc hạ đường huyết)",k<3.5?undefined:iv("insDKA",1)));
  if(p.sglt2==="1")S.push(st("r","Ngừng SGLT2i","Không dùng lại đến khi hồi phục hoàn toàn"));
  S.push(st("g",`Hết DKA → insulin dưới da: tổng ${f0(0.3*wt)}–${f0(0.6*wt)} U/ngày (0,3–0,6 U/kg)`,"~50% nền, tiêm nền 1–2 giờ TRƯỚC khi ngừng truyền"));
  ci.push("Natri bicarbonat: không khuyến cáo thường quy (đồng thuận 2024)","Phosphat: chỉ khi <0,32 mmol/L kèm suy tim, suy hô hấp, thiếu máu tan máu","Insulin: dùng bơm tiêm điện, kiểm tra chéo; hạ K khi bắt đầu insulin");
@@ -1045,14 +1048,16 @@ dka:p=>{const g=+p.glu,ph=+p.ph,b=+p.hco3,k=+p.k,na=+p.na,wt=+p.wt,bo=n(p.bohb)?
 
 hhs:p=>{const g=+p.glu,na=+p.na,u=+p.urea,k=+p.k,bo=+p.bohb,ph=+p.ph,b=+p.hco3,wt=+p.wt,S=[],alt=[],ci=[],fail=[];
  const osm=2*na+g+u,eff=2*na+g,nac=na+1.6*(g*18.016-100)/100;
- const hhs=g>=33.3&&(osm>=320||eff>300),mix=bo>=3||ph<7.3||b<15;
- if(!hhs)return{dx:`Chưa đủ tiêu chuẩn HHS: glucose ${f1(g)}, ALTT ${f0(osm)} (hiệu dụng ${f0(eff)}).`+(mix?" Có toan/ceton – đánh giá DKA.":""),lv:"o",lvt:"Đánh giá lại"};
+ const hhs=g>=33.3&&(osm>=320||eff>300),mix=bo>=3,acid=ph<7.3||b<15;
+ if(!hhs)return{dx:`Chưa đủ tiêu chuẩn HHS: glucose ${f1(g)}, ALTT ${f0(osm)} (hiệu dụng ${f0(eff)}).`+(mix||acid?" Có toan/ceton – đánh giá DKA và nguyên nhân toan khác.":""),lv:"o",lvt:"Đánh giá lại"};
  const icu=[];if(osm>350)icu.push("ALTT >350");if(na>160)icu.push("Na >160");if(ph<7.1)icu.push("pH <7,1");if(k<3.5||k>6)icu.push("K <3,5 hoặc >6,0");if(p.mental!=="1")icu.push("GCS <12");if(p.shock==="1")icu.push("HATT <90");if(n(p.spo2)&&+p.spo2<92)icu.push("SpO₂ <92%");if(n(p.egfr)&&+p.egfr<30)icu.push("suy thận");
  S.push(st("r",p.hf==="1"?"Dịch: NaCl 0,9% bolus 250 mL, đánh giá lại":"Dịch: NaCl 0,9% 1000 mL trong giờ đầu",`Thiếu dịch ước tính 100–220 mL/kg ≈ ${f1(wt*0.1)}–${f1(wt*0.22)} L; bù ~50% trong 12 giờ đầu (JBDS)`,iv("nacl09",p.hf==="1"?1:0)));
- if(mix)S.push(st("r","Có toan/ceton (DKA–HHS hỗn hợp): điều trị theo DKA, insulin 0,1 U/kg/giờ","Nhưng giảm ALTT từ từ",iv("insDKA",0)));
+ if(acid&&!mix)S.push(st("r",`Có toan (pH ${fp(p.ph)}, HCO₃ ${fp(p.hco3)}) nhưng β-OHB ${f1(bo)} <3,0: chưa đủ DKA`,"Tìm toan lactic (sốc, nhiễm khuẩn huyết, metformin), suy thận, ngộ độc; đo lactat"));
+ if(k<3.5)S.push(st("r",`K⁺ ${f1(k)} <3,5: bù KCl trước, CHƯA truyền insulin`,`Khi K >3,5 mới bắt đầu insulin ${mix?"0,1":"0,05"} U/kg/giờ`,iv("kcl",0,{d:10})));
+ else if(mix)S.push(st("r","Có toan/ceton (DKA–HHS hỗn hợp): điều trị theo DKA, insulin 0,1 U/kg/giờ","Nhưng giảm ALTT từ từ",iv("insDKA",0)));
  else if(bo>1)S.push(st("b",`β-OHB ${f1(bo)} >1,0: bắt đầu insulin ngay 0,05 U/kg/giờ = ${f1(0.05*wt)} U/giờ`,"JBDS 2023",iv("insDKA",2)));
  else S.push(st("b",`Insulin 0,05 U/kg/giờ = ${f1(0.05*wt)} U/giờ KHI glucose ngừng giảm với dịch đơn thuần`,"Không bắt đầu insulin sớm nếu không toan ceton",iv("insDKA",2)));
- if(k<3.5)S.push(st("r",`K⁺ ${f1(k)} <3,5: bù KCl, hoãn insulin`,"",iv("kcl",0,{d:10})));else if(k<=5)S.push(st("b",`K⁺ ${f1(k)}: thêm KCl 20–30 mmol mỗi lít dịch`,"",iv("kcl",3)));else S.push(st("g","K⁺ >5,0: chưa bù, đo lại 2 giờ",""));
+ if(k>=3.5&&k<=5)S.push(st("b",`K⁺ ${f1(k)}: thêm KCl 20–30 mmol mỗi lít dịch`,"",iv("kcl",3)));else if(k>5)S.push(st("g","K⁺ >5,0: chưa bù, đo lại 2 giờ",""));
  S.push(st("b","Glucose <13,9 mmol/L: thêm glucose 5–10%","Giữ glucose 10–15 mmol/L trong 24 giờ đầu"));
  S.push(st("b",`Dự phòng huyết khối: enoxaparin ${n(p.egfr)&&+p.egfr<30?"20":"40"} mg tiêm dưới da/ngày`,"Nếu không chống chỉ định"));
  ci.push(`Na hiệu chỉnh ${f0(nac)} mmol/L; Na đo có thể tăng lúc đầu khi glucose giảm – chấp nhận nếu ALTT vẫn giảm`,"NaCl 0,45% chỉ khi ALTT không giảm dù đủ dịch và insulin","Theo dõi quá tải dịch ở người cao tuổi, suy tim","Khám bàn chân, phòng loét tì đè");
@@ -1274,7 +1279,7 @@ function azText(){if(!LASTAZ)return"";const {d,r,p}=LASTAZ,tx=h=>String(h).repla
  if(r.goal)L.push("Mục tiêu: "+r.goal.map(tx).join("; "));
  (r.steps||[]).forEach((s,i)=>{let t=`${i+1}. ${tx(s.t)}${s.b?" – "+tx(s.b):""}`;if(s.iv){const c=core(s.iv.id,s.iv.pi,s.iv.o),pp=c.p;t+=pp.mode==="inj"?` [${CALC[s.iv.id].n}: ${f1(c.tot)} ${pp.u} = ${f2(c.vol)} mL]`:` [${CALC[s.iv.id].n}: ${pp.mode==="fluid"?f0(c.vol)+" mL":tx(c.mixq)+" → "+f0(c.fin)+" mL, "+fmtC(c.conc,pp.u)}; ${f0(c.rate)} mL/giờ${pp.mode==="cont"?"":" trong "+f0(c.dur)+" phút"}]`}L.push(t)});
  if(r.alt&&r.alt.length)L.push("Thay thế: "+r.alt.map(tx).join("; "));if(r.ci&&r.ci.length)L.push("Lưu ý: "+r.ci.map(tx).join("; "));if(r.rck)L.push("Xét nghiệm lại: "+r.rck.map(tx).join("; "));if(r.fail&&r.fail.length)L.push("Không đáp ứng: "+r.fail.map(tx).join("; "));
- L.push("","Trạng thái phác đồ: "+REV.st+" (người duyệt: "+REV.by+")");L.push("Nguồn: "+d.src.map(k=>SRC[k].t+" ("+SRC[k].y+")").join("; "),"Hỗ trợ quyết định lâm sàng – không thay thế quyết định của bác sĩ.","Nội tiết – Chuyển hóa lâm sàng NOITIET-V1.3.0 · "+BYL);return L.join("\n")}
+ L.push("","Trạng thái phác đồ: "+REV.st+" (người duyệt: "+REV.by+")");L.push("Nguồn: "+d.src.map(k=>SRC[k].t+" ("+SRC[k].y+")").join("; "),"Hỗ trợ quyết định lâm sàng – không thay thế quyết định của bác sĩ.","Nội tiết – Chuyển hóa lâm sàng NOITIET-V1.4.0 · "+BYL);return L.join("\n")}
 function copyAz(){const t=azText(),b=$("#azcopy");try{navigator.clipboard.writeText(t).then(()=>{b.textContent="Đã sao chép ✓"},()=>fallbackCopy(t,b))}catch(e){fallbackCopy(t,b)}}
 function fallbackCopy(t,b){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();b.textContent=ok?"Đã sao chép ✓":"Không sao chép được – chọn văn bản thủ công"}
 
@@ -1306,7 +1311,7 @@ function home(){
  h+=foot();app.innerHTML=h;
 }
 const BY=(c="")=>`<p class="byl ${c}">Thiết kế và phát triển bởi <b>ThS. BS. Thái Trần Phúc Thiện</b></p>`;
-const foot=()=>`<div class="foot"><div class="fauth">Nội tiết – Chuyển hóa lâm sàng · NOITIET-V1.3.0 · Thiết kế và phát triển bởi <b>ThS. BS. Thái Trần Phúc Thiện</b></div><b>Công cụ hỗ trợ quyết định cho nhân viên y tế.</b> Không thay thế đánh giá lâm sàng, phác đồ của bệnh viện và tờ hướng dẫn sử dụng chế phẩm thực tế. Luôn đối chiếu hàm lượng ống/lọ đang dùng. Không nhập thông tin định danh bệnh nhân – dữ liệu chỉ nằm trên thiết bị này.</div>`;
+const foot=()=>`<div class="foot"><div class="fauth">Nội tiết – Chuyển hóa lâm sàng · NOITIET-V1.4.0 · Thiết kế và phát triển bởi <b>ThS. BS. Thái Trần Phúc Thiện</b></div><b>Công cụ hỗ trợ quyết định cho nhân viên y tế.</b> Không thay thế đánh giá lâm sàng, phác đồ của bệnh viện và tờ hướng dẫn sử dụng chế phẩm thực tế. Luôn đối chiếu hàm lượng ống/lọ đang dùng. Không nhập thông tin định danh bệnh nhân – dữ liệu chỉ nằm trên thiết bị này.</div>`;
 
 /* ====== TRANG BỆNH ====== */
 function tbl(t,cls=""){return `<div class="tw"><div class="scroll"><table class="${cls}"><thead><tr>${t.h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${t.r.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`}
@@ -1523,7 +1528,7 @@ route();
 }</script>
 <script>/* Tự cập nhật: có bản mới thì tự tải và mở lại; đang nhập dữ kiện thì chỉ hiện nút, không làm mất dữ liệu */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{
- const V='V1.3.0',K='upd-noitiet',sw=navigator.serviceWorker,had=!!sw.controller;let touched=false,done=false,last=Date.now();
+ const V='V1.4.0',K='upd-noitiet',sw=navigator.serviceWorker,had=!!sw.controller;let touched=false,done=false,last=Date.now();
  const bar=(t,btn)=>{const d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99999;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#173B57;color:#fff;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:520px;margin:auto';const s=document.createElement('span');s.textContent=t;d.appendChild(s);
   if(btn){const b=document.createElement('button');b.type='button';b.textContent='Cập nhật';b.style.cssText='border:0;border-radius:10px;padding:11px 14px;background:#fff;color:#173B57;font:700 16px system-ui,sans-serif';b.onclick=()=>location.reload();d.appendChild(b);}else setTimeout(()=>d.remove(),4000);document.body.appendChild(d);};
  ['input','change','click'].forEach(n=>document.addEventListener(n,e=>{if(e.isTrusted)touched=true;},true));

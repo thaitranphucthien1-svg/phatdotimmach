@@ -1424,11 +1424,11 @@ MX('linez',{mix:'Túi pha sẵn 600 mg/300 mL, truyền 30–120 phút; chuyển
 MX('ampsul',{mix:'Pha 3 g trong 100 mL NaCl 0,9%, truyền 30 phút. Liều cao (CRAB): 9 g mỗi 8 giờ truyền 4 giờ (= 27 g/ngày, sulbactam 9 g/ngày).'});
 MX('ertap',{mix:'Pha 1 g trong 50 mL NaCl 0,9% (không pha glucose), truyền 30 phút.'});
 Object.assign(DRUG,{
- ceftaz:{n:'Ceftazidime',f:'Lọ bột 1 g, 2 g',cls:'Cephalosporin thế hệ 3 kháng Pseudomonas',titr:'2 g TM mỗi 8 giờ (truyền 30 phút hoặc kéo dài 3 giờ).',max:'6 g/ngày',renal:'CrCl 31–50: 2 g/12 giờ; 16–30: 2 g/24 giờ; 6–15: 1 g/24 giờ; < 5: 1 g/48 giờ. Lọc máu: bổ sung sau lọc.',hep:'Không cần chỉnh.',ci:'Dị ứng cephalosporin.',ix:'Aminoglycosid (độc thận).',ae:'Tiêu chảy, nhiễm C. difficile, bệnh não (suy thận).',mix:'Pha 2 g trong 50–100 mL NaCl 0,9%.'},
+ ceftaz:{n:'Ceftazidime',f:'Lọ bột 1 g, 2 g',cls:'Cephalosporin thế hệ 3 kháng Pseudomonas',titr:'2 g TM mỗi 8 giờ (truyền 30 phút hoặc kéo dài 3 giờ).',max:'6 g/ngày',renal:'CrCl 31–50: 1 g/12 giờ; 16–30: 1 g/24 giờ; 6–15: 500 mg/24 giờ; < 5: 500 mg/48 giờ (nhãn thuốc). Lọc máu: 1 g sau mỗi buổi lọc.',hep:'Không cần chỉnh.',ci:'Dị ứng cephalosporin.',ix:'Aminoglycosid (độc thận).',ae:'Tiêu chảy, nhiễm C. difficile, bệnh não (suy thận).',mix:'Pha 2 g trong 50–100 mL NaCl 0,9%.'},
  imip:{n:'Imipenem/Cilastatin',f:'Lọ 500 mg/500 mg',cls:'Carbapenem',titr:'500 mg mỗi 6 giờ (hoặc 1 g mỗi 8 giờ) truyền 30–60 phút.',max:'4 g/ngày',renal:'Theo phác đồ 500 mg mỗi 6 giờ: CrCl 60–89 → 400 mg/6 giờ; 30–59 → 300 mg/6 giờ; 15–29 → 200 mg/6 giờ; < 15 không lọc máu: tránh. Đối chiếu tờ hướng dẫn.',hep:'Không cần chỉnh.',ci:'Dị ứng carbapenem; tiền sử co giật (thận trọng cao).',ix:'Valproat (giảm nồng độ); ganciclovir (co giật).',ae:'Co giật (cao hơn meropenem), buồn nôn khi truyền nhanh.',mix:'Pha 500 mg trong 100 mL NaCl 0,9%; ổn định ngắn – pha ngay trước truyền.',rv:1},
  cazavi:{n:'Ceftazidime/Avibactam',f:'Lọ 2 g/0,5 g (2,5 g)',cls:'Cephalosporin + ức chế beta-lactamase mới',titr:'2,5 g TM mỗi 8 giờ, truyền 2–3 giờ.',max:'7,5 g/ngày',renal:'CrCl 31–50: 1,25 g/8 giờ; 16–30: 0,94 g/12 giờ; 6–15: 0,94 g/24 giờ; ≤ 5: 0,94 g/48 giờ. CRRT: hội chẩn dược.',hep:'Không cần chỉnh.',ci:'Dị ứng cephalosporin. KHÔNG dùng đơn độc cho NDM/MBL (bị thủy phân).',ix:'Probenecid.',ae:'Tiêu chảy, giảm hiệu quả khi suy thận cấp hồi phục nhanh mà không tăng liều kịp.',mix:'Pha trong 100 mL NaCl 0,9%/G5%.',note:'Có lưu hành tại một số bệnh viện Việt Nam – kiểm tra danh mục.'},
  ctz:{n:'Ceftolozane/Tazobactam',f:'Lọ 1 g/0,5 g (1,5 g)',cls:'Cephalosporin + ức chế beta-lactamase',titr:'Viêm phổi bệnh viện/thở máy: 3 g (2 g/1 g) TM mỗi 8 giờ, truyền 1 giờ (hoặc kéo dài theo quy trình).',max:'9 g/ngày',renal:'Liều viêm phổi: CrCl 30–50 → 1,5 g/8 giờ; 15–29 → 750 mg/8 giờ; lọc máu → liều nạp 2,25 g rồi 450 mg/8 giờ (sau lọc).',hep:'Không cần chỉnh.',ci:'Dị ứng beta-lactam nặng. Không có tác dụng trên KPC, MBL.',ix:'—',ae:'Tiêu chảy, nhiễm C. difficile.',mix:'Pha trong 100 mL NaCl 0,9%.',note:'Kiểm tra lưu hành tại cơ sở.'},
- merovab:{n:'Meropenem/Vaborbactam',f:'Lọ 1 g/1 g',cls:'Carbapenem + ức chế beta-lactamase',titr:'4 g (2 g/2 g) TM mỗi 8 giờ, truyền 3 giờ.',max:'12 g/ngày',renal:'CrCl 30–49: 2 g/2 g mỗi 8 giờ; 15–29: 2 g/2 g mỗi 12 giờ; < 15: 1 g/1 g mỗi 12 giờ.',hep:'Không cần chỉnh.',ci:'Dị ứng carbapenem. Không tác dụng trên MBL, OXA-48.',ix:'Valproat.',ae:'Đau đầu, viêm tĩnh mạch.',mix:'Pha trong 250 mL NaCl 0,9%.',note:'Có thể chưa lưu hành tại Việt Nam.'},
+ merovab:{n:'Meropenem/Vaborbactam',f:'Lọ 1 g/1 g',cls:'Carbapenem + ức chế beta-lactamase',titr:'4 g (2 g/2 g) TM mỗi 8 giờ, truyền 3 giờ.',max:'12 g/ngày',renal:'Theo nhãn FDA (eGFR): 30–49 → 1 g/1 g mỗi 8 giờ; 15–29 → 1 g/1 g mỗi 12 giờ; < 15 → 0,5 g/0,5 g mỗi 12 giờ. Nhãn châu Âu (CrCl): 20–39 → 1 g/1 g mỗi 8 giờ; 10–19 → 1 g/1 g mỗi 12 giờ; < 10 → 0,5 g/0,5 g mỗi 12 giờ. Liều lọc máu cho sau buổi lọc.',hep:'Không cần chỉnh.',ci:'Dị ứng carbapenem. Không tác dụng trên MBL, OXA-48.',ix:'Valproat.',ae:'Đau đầu, viêm tĩnh mạch.',mix:'Pha trong 250 mL NaCl 0,9%.',note:'Có thể chưa lưu hành tại Việt Nam.'},
  imirel:{n:'Imipenem/Cilastatin/Relebactam',f:'Lọ 500/500/250 mg (1,25 g)',cls:'Carbapenem + ức chế beta-lactamase',titr:'1,25 g TM mỗi 6 giờ, truyền 30 phút.',max:'5 g/ngày',renal:'CrCl 60–89: 1 g/6 giờ; 30–59: 0,75 g/6 giờ; 15–29: 0,5 g/6 giờ; < 15 không lọc máu: không dùng.',hep:'Không cần chỉnh.',ci:'Dị ứng carbapenem. Không tác dụng trên MBL, OXA-48.',ix:'Valproat, ganciclovir.',ae:'Co giật, buồn nôn.',mix:'Pha trong 100 mL NaCl 0,9%.',note:'Có thể chưa lưu hành tại Việt Nam.'},
  cefid:{n:'Cefiderocol',f:'Lọ 1 g',cls:'Cephalosporin siderophore',titr:'2 g TM mỗi 8 giờ, truyền 3 giờ. CrCl ≥ 120: 2 g mỗi 6 giờ.',max:'8 g/ngày',renal:'CrCl 60–119: 2 g/8 giờ; 30–59: 1,5 g/8 giờ; 15–29: 1 g/8 giờ; < 15: 0,75 g/12 giờ (bổ sung sau lọc máu).',hep:'Không cần chỉnh.',ci:'Dị ứng cephalosporin nặng.',ix:'—',ae:'Tiêu chảy; tăng tử vong ở nhóm CRAB trong CREDIBLE-CR (thận trọng khi đơn trị CRAB).',mix:'Pha trong 100 mL NaCl 0,9%/G5%.',note:'Có thể chưa lưu hành tại Việt Nam.'},
  aztreo:{n:'Aztreonam',f:'Lọ 1 g, 2 g',cls:'Monobactam (bền với MBL)',titr:'2 g TM mỗi 8 giờ, truyền 3 giờ; với NDM/MBL dùng CÙNG LÚC ceftazidime/avibactam 2,5 g mỗi 8 giờ truyền 3 giờ.',max:'8 g/ngày',renal:'CrCl 10–30: liều nạp 1–2 g rồi 50% liều; < 10: 25% liều.',hep:'Thận trọng.',ci:'Dị ứng aztreonam (dị ứng chéo với ceftazidime do chuỗi bên giống nhau).',ix:'—',ae:'Tăng men gan, phát ban.',mix:'Pha trong 50–100 mL NaCl 0,9%.'},
@@ -2812,6 +2812,7 @@ function evalRAS(c){const onR=c.onRAS,both=c.on('acei')&&c.on('arb');
  if(c.g5nd)return R('consult',ind+'. eGFR < 15 chưa lọc máu: khởi trị MỚI chưa có bằng chứng thử nghiệm, nguy cơ tăng K và mất chức năng thận còn lại – chuyên khoa thận quyết định.');
  if(c.sick)return R('notyet','Đang ốm cấp/mất nước – khởi trị khi ổn định.');
  if(c.hypot)return R('notyet','Tụt HA có triệu chứng – chưa khởi trị.');
+ if(c.SBP!=null&&c.SBP<100)return R('notyet',ind+'. NHƯNG huyết áp tâm thu '+f1(c.SBP,0)+' < 100 mmHg: chưa khởi trị ức chế RAS – ổn định huyết áp, xem lại lợi tiểu và thể tích trước (ngưỡng thực hành do bác sĩ chốt 02/01/2027).');
  if(c.ge(15)===null)return R('nodata',ind+'. Cần eGFR cụ thể.');
  const low=c.ge(30)===false;return R(c.A==='A1'&&!c.hfr?'comb':'prio',ind+'.'+(low?' eGFR 15–29: khởi liều thấp, K + creatinin sau 1–2 tuần.':''));}
 function evalSGLT2(c){const onS=c.on('sglt2'),u200=c.A==='A3'||(c.UACR!=null&&c.UACR>=200);
@@ -2841,7 +2842,9 @@ function evalFiner(c){const onF=c.on('finer');
  return R('comb','ĐTĐ type 2 + UACR ≥ 30 + eGFR ≥ 25 + K ≤ 5,0 + ACEi/ARB liều tối đa dung nạp (KDIGO 2024 Rec 3.8.1; FIDELIO/FIGARO). Phối hợp được với SGLT2i.'+(c.K>4.8?' K 4,8–5,0: tờ HDSD cho phép khởi trị kèm kiểm tra K sớm hơn trong 4 tuần đầu.':''));}
 function evalSMRA(c){const onM=c.on('smra');
  if(c.dial)return onM?R('consult','Đang lọc máu: nguy cơ tăng K – đơn vị thận/tim mạch quyết định.'):null;
- if(onM){if(c.K!=null&&c.K>6.0)return R('hold','K > 6,0 – ngừng (ESC).');if(c.K!=null&&c.K>5.5)return R('reduce','K > 5,5: giảm ½ liều, kiểm tra lại K (ESC).');if(c.ge(30)===false)return R('consult','eGFR < 30: nguy cơ tăng K cao – hội chẩn tim mạch/thận về tiếp tục.');return R('cont','Suy tim/THA kháng trị: tiếp tục, theo dõi K.');}
+ if(onM){if(c.K!=null&&c.K>6.0)return R('hold','K > 6,0 – ngừng (ESC).');
+  if(c.ge(20)===false)return R('hold','eGFR < 20: NGỪNG kháng aldosteron steroid (nguy cơ tăng kali nặng; ESC/thực hành) – hội chẩn thận nếu vẫn cần vì suy tim.');
+  if(c.K!=null&&c.K>5.5)return R('reduce','K > 5,5: giảm ½ liều, kiểm tra lại K (ESC).');if(c.ge(30)===false)return R('consult','eGFR < 30: nguy cơ tăng K cao – hội chẩn tim mạch/thận về tiếp tục.');return R('cont','Suy tim/THA kháng trị: tiếp tục, theo dõi K.');}
  if(!c.hfr){if(!c.rhtnSusp)return null;
   if(!c.rhtn)return R('notyet','Đang dùng ≥ 3 nhóm gồm lợi tiểu nhưng chưa xác nhận liều tối đa dung nạp – tăng liều trước (AHA 2018).');
   if(!c.pseudoOK)return R('notyet','THA nghi kháng trị: loại trừ kháng trị giả trước (tuân thủ, đo chuẩn hóa/HA tại nhà/ABPM, thuốc gây tăng HA, quá tải dịch – AHA 2018).');
@@ -3716,7 +3719,10 @@ function dmEngine(I){const c=lyCtx(I),o=mkOut(c,'dm'),{out,al,sec,D,X,tr}=o;cons
  const ac=[];const gl=c.GL;
  if(gl!=null&&gl<70)al('dang','<b>HẠ ĐƯỜNG HUYẾT</b> '+gTxt(gl,c.gu)+' – xử trí ngay theo phân hệ Hạ đường huyết.');
  const ket=c.has('keto')||c.has('ketpos');
- if(ket&&(c.PH!=null&&c.PH<7.3||c.HCO3!=null&&c.HCO3<18)){al('dang','<b>NHIỄM TOAN CETON (DKA)</b>'+(gl!=null&&gl<250?' – đường huyết < 250 mg/dL: <b>DKA đường huyết bình thường</b>'+(c.on('sglt2')?' liên quan SGLT2i':''):'')+': nhập viện, theo phác đồ DKA (ADA/EASD 2024); K < 3,3 → hoãn insulin.');}
+ const acidos=(c.PH!=null&&c.PH<7.3)||(c.HCO3!=null&&c.HCO3<18);
+ c.acidos=acidos;
+ if(acidos&&!ket){al('dang','<b>TOAN MÁU</b> (pH '+(c.PH!=null?f1(c.PH,2):'—')+(c.HCO3!=null?', HCO₃ '+f1(c.HCO3,0):'')+'): làm NGAY ceton máu (β-OHB) hoặc ceton niệu để loại trừ <b>nhiễm toan ceton</b> – kể cả khi đường huyết không cao (DKA đường huyết bình thường, nhất là khi đang dùng SGLT2i). Đồng thời tìm toan lactic (metformin, sốc, thiếu oxy). KHÔNG khởi trị/tiếp tục metformin và SGLT2i khi chưa loại trừ.');}
+ if(ket&&acidos){al('dang','<b>NHIỄM TOAN CETON (DKA)</b>'+(gl!=null&&gl<250?' – đường huyết < 250 mg/dL: <b>DKA đường huyết bình thường</b>'+(c.on('sglt2')?' liên quan SGLT2i':''):'')+': nhập viện, theo phác đồ DKA (ADA/EASD 2024); K < 3,3 → hoãn insulin.');}
  else if(ket)ac.push('Có ceton: đánh giá khí máu (pH, HCO₃) để loại trừ DKA.');
  if(gl!=null&&gl>=600&&(c.Posm==null||c.Posm>320)&&!(c.PH!=null&&c.PH<7.3))al('dang','<b>Nghi HHS</b> (glucose ≥ 600 mg/dL'+(c.Posm!=null?', ALTT '+f1(c.Posm,0):' – cần ALTT')+'): bù dịch tích cực, theo phác đồ HHS.');
  if(c.on('sglt2')&&(c.has('ill')||c.has('dehyd')||c.has('surg')))ac.push('SGLT2i: tạm ngừng khi ốm cấp/mất nước/nhịn ăn; ngừng ≥ 3 ngày trước phẫu thuật (ADA 2026).');
@@ -3736,7 +3742,8 @@ function dmEngine(I){const c=lyCtx(I),o=mkOut(c,'dm'),{out,al,sec,D,X,tr}=o;cons
   const severeHyper=(c.A1c!=null&&c.A1c>10)||(gl!=null&&gl>=300)||c.has('sym')&&c.has('wloss');
   /* metformin */
   const m=MATS('metf');let rm;
-  if(c.aki||c.has('dehyd')||c.has('sepsis'))rm=R(on('metf')?'hold':'notyet','AKI/mất nước/nhiễm khuẩn nặng: tạm ngừng – nguy cơ nhiễm toan lactic.');
+  if(c.acidos)rm=R(on('metf')?'hold':'ci','Toan máu (pH < 7,3 hoặc HCO₃ < 18): NGỪNG/không dùng metformin – nguy cơ nhiễm toan lactic; loại trừ DKA và toan lactic trước.');
+  else if(c.aki||c.has('dehyd')||c.has('sepsis'))rm=R(on('metf')?'hold':'notyet','AKI/mất nước/nhiễm khuẩn nặng: tạm ngừng – nguy cơ nhiễm toan lactic.');
   else if(m[1]==='N')rm=R('ci','eGFR < 30/lọc máu: metformin chống chỉ định.');
   else if(on('metf'))rm=R(m[1]==='R'?'reduce':'cont',m[2]+'.');
   else if(m[0]==='N')rm=R('notyet','eGFR 30–44: không khởi trị mới metformin (FDA).');
@@ -3745,7 +3752,8 @@ function dmEngine(I){const c=lyCtx(I),o=mkOut(c,'dm'),{out,al,sec,D,X,tr}=o;cons
   T.push(D('metf',rm));
   /* SGLT2 */
   const sg=MATS('sglt2');let rs;
-  if(c.has('dehyd')||c.aki||c.has('ill')||ket)rs=R(on('sglt2')?'hold':'notyet','Ốm cấp/mất nước/AKI/ceton: tạm ngừng, dùng lại khi ổn định.');
+  if(c.acidos)rs=R(on('sglt2')?'hold':'ci','Toan máu: NGỪNG/không dùng SGLT2i – nguy cơ nhiễm toan ceton (kể cả khi đường huyết gần bình thường); dùng lại khi đã loại trừ và hồi phục.');
+  else if(c.has('dehyd')||c.aki||c.has('ill')||ket)rs=R(on('sglt2')?'hold':'notyet','Ốm cấp/mất nước/AKI/ceton: tạm ngừng, dùng lại khi ổn định.');
   else if(c.dial)rs=R(on('sglt2')?'hold':'noind','Lọc máu: ngừng SGLT2i.');
   else if(on('sglt2'))rs=R('cont','Tiếp tục đến khi lọc máu (KDIGO 2022/2024).');
   else if(sg[0]==='N'||(c.eg!=null&&c.eg<20))rs=R('notyet','eGFR < 20: không khởi trị mới SGLT2i (empagliflozin ≥ 20, dapagliflozin ≥ 25).');
@@ -4665,7 +4673,7 @@ WIDGETS.septrend=(()=>{let rows=[];const F=[['t','Giờ',''],['map','MAP',''],['
   (rows.length?'<div class="rxw"><table class="tbl"><thead><tr>'+F.map(f=>'<th>'+f[1]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+F.map(f=>'<td>'+(r[f[0]]==null?'–':esc(r[f[0]]))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'');},
   act(x){if(x==='add'){const r={};let n=0;for(const f of F){const e=document.getElementById('st_'+f[0]);if(!e||e.value==='')continue;r[f[0]]=f[0]==='t'?e.value:Number(e.value);n++;}if(!n){toast('Nhập ít nhất một chỉ số.');return;}if(!r.t){const d=new Date();r.t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}rows.push(r);}
    else if(x==='undo')rows.pop();else if(x==='clr')rows=[];this.after();}};})();
-const APPVER='2.12.2 (01/01/2027)';const CREDITS=['Thiết kế và phát triển bởi ThS. BS. Thái Trần Phúc Thiện'];
+const APPVER='2.13.0 (02/01/2027)';const CREDITS=['Thiết kế và phát triển bởi ThS. BS. Thái Trần Phúc Thiện'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strip=s=>String(s||'').replace(/<[^>]+>/g,'');
@@ -5012,7 +5020,7 @@ window.addEventListener('appinstalled',()=>{$('#instBtn').hidden=true;toast('Đ�
 </script>
 <script>/* Tự cập nhật: có bản mới thì tự tải và mở lại; đang nhập dữ kiện thì chỉ hiện nút, không làm mất dữ liệu */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{
- const V='2.12.2',K='upd-nth',sw=navigator.serviceWorker,had=!!sw.controller;let touched=false,done=false,last=Date.now();
+ const V='2.13.0',K='upd-nth',sw=navigator.serviceWorker,had=!!sw.controller;let touched=false,done=false,last=Date.now();
  const bar=(t,btn)=>{const d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99999;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#173B57;color:#fff;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:520px;margin:auto';const s=document.createElement('span');s.textContent=t;d.appendChild(s);
   if(btn){const b=document.createElement('button');b.type='button';b.textContent='Cập nhật';b.style.cssText='border:0;border-radius:10px;padding:11px 14px;background:#fff;color:#173B57;font:700 16px system-ui,sans-serif';b.onclick=()=>location.reload();d.appendChild(b);}else setTimeout(()=>d.remove(),4000);document.body.appendChild(d);};
  ['input','change','click'].forEach(n=>document.addEventListener(n,e=>{if(e.isTrusted)touched=true;},true));

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cardiology Clinical Pro 2026 – V43.6</title>
+<title>Cardiology Clinical Pro 2026 – V43.7</title>
 <meta name="author" content="ThS. BS. Thái Trần Phúc Thiện">
 <meta name="description" content="Hỗ trợ lựa chọn phác đồ tim mạch tương tác theo ESC và AHA/ACC — học tập và tham khảo lâm sàng">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -970,7 +970,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
   <header class="hd">
     <svg class="ecg" viewBox="0 0 520 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 H70 l6 -4 6 4 H120 l4 4 8 -34 8 42 6 -8 H190 q10 -10 20 0 H260 l6 -4 6 4 H310 l4 4 8 -34 8 42 6 -8 H380 q10 -10 20 0 H450 l6 -4 6 4 H520"/></svg>
     <button class="ib menu" id="menuBtn" data-menu="1" aria-label="Mở danh mục bệnh lý"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M4 6h16M4 18h16"/></svg></button>
-    <div class="logo" data-go="home" role="link" tabindex="0" style="cursor:pointer"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28 C6 20 2 15 2 10 a7 7 0 0 1 14-2 a7 7 0 0 1 14 2 c0 5-4 10-14 18z" fill="#c8102e"/><path d="M5 15 h6 l2-4 3 8 2-5 h9" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div class="lt"><span class="ln">CARDIOLOGY <b>CLINICAL PRO</b> 2026 <span class="ver">V43.6</span></span><span class="la">Tác giả: ThS. BS. Thái Trần Phúc Thiện</span></div></div>
+    <div class="logo" data-go="home" role="link" tabindex="0" style="cursor:pointer"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28 C6 20 2 15 2 10 a7 7 0 0 1 14-2 a7 7 0 0 1 14 2 c0 5-4 10-14 18z" fill="#c8102e"/><path d="M5 15 h6 l2-4 3 8 2-5 h9" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div class="lt"><span class="ln">CARDIOLOGY <b>CLINICAL PRO</b> 2026 <span class="ver">V43.7</span></span><span class="la">Tác giả: ThS. BS. Thái Trần Phúc Thiện</span></div></div>
     <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="Tìm bệnh, thuốc hoặc từ khóa… (phím /)" aria-label="Tìm kiếm bệnh lý và thuốc"><div class="sres" role="listbox"></div></div>
     <div class="ctl">
       <button class="ib sbtn" data-sopenq="1" aria-label="Tìm kiếm"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -9873,7 +9873,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
     h += '<p class="sp-empty" id="spnone" hidden>Không có bệnh phù hợp.</p></div><div class="navft"><b>' + APPNAME + " – " + APPVER + "</b><span>Tác giả: " + AUTHOR + "</span></div>";
     $(".nav").innerHTML = h;
     if (SPQ) spFilter();
-    var gb = $(".gbar"); if (gb) gb.innerHTML = '<button class="gpill' + (S.view === "home" ? " on" : "") + '" data-go="home">' + ic("home") + "Trang chủ</button>" + C0.o.map(function (c) { return '<button class="gpill' + (c === curCat ? " on" : "") + '" data-gcat="' + esc(c) + '">' + ic(CATIC[c] || "heart") + c + ' <span class="n">' + C0.c[c].length + "</span></button>"; }).join("");
+    var gb = $(".gbar"); if (gb) gb.innerHTML = '<a class="gpill" href="https://thaitranphucthien1-svg.github.io/bomtiemdien/" target="_blank" rel="noopener" style="position:sticky;left:0;z-index:2;background:#0E6B73;color:#fff;border-color:#0E6B73;box-shadow:none;text-decoration:none" title="Mở máy tính bơm tiêm điện (cần mã truy cập)"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#fff"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg><span>Bơm tiêm điện</span></a><button class="gpill' + (S.view === "home" ? " on" : "") + '" data-go="home">' + ic("home") + "Trang chủ</button>" + C0.o.map(function (c) { return '<button class="gpill' + (c === curCat ? " on" : "") + '" data-gcat="' + esc(c) + '">' + ic(CATIC[c] || "heart") + c + ' <span class="n">' + C0.c[c].length + "</span></button>"; }).join("");
   }
   function spFilter() {
     var q = norm(SPQ.trim()), any = false; var body = $(".nav .sp-body"); if (!body) return; body.classList.toggle("sp-q", !!q);
@@ -9900,7 +9900,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
 
   }
   function legend() { return '<div class="legend"><span class="tag red">Cấp cứu</span><span class="tag orange">Nguy cơ cao</span><span class="tag blue">Chẩn đoán & theo dõi</span><span class="tag green">Phù hợp điều kiện đã chọn</span><span class="tag gray">Không phù hợp / chưa đủ dữ kiện</span></div>'; }
-  var AUTHOR = "ThS. BS. Thái Trần Phúc Thiện", APPNAME = "CARDIOLOGY CLINICAL PRO 2026", APPVER = "V43.6";
+  var AUTHOR = "ThS. BS. Thái Trần Phúc Thiện", APPNAME = "CARDIOLOGY CLINICAL PRO 2026", APPVER = "V43.7";
   function intro() { return '<section class="intro"><div class="ib1"><div class="in-n">' + APPNAME + ' – ' + APPVER + '</div><div class="in-a">Tác giả: ' + AUTHOR + '</div></div><h4>Giới thiệu phần mềm</h4><p>Công cụ hỗ trợ lựa chọn phác đồ tim mạch tương tác theo hướng dẫn ESC và AHA/ACC: chọn bệnh → nhập thông số cần thiết → nhận phác đồ cá thể hóa gồm thuốc cụ thể (hàm lượng, số viên/ống, đường dùng, số lần/ngày, thời gian), liều điều chỉnh theo tuổi, cân nặng, CrCl/eGFR và tốc độ truyền tĩnh mạch tính sẵn. Phần mềm không lưu thông tin định danh bệnh nhân và chỉ hỗ trợ quyết định lâm sàng.</p></section>'; }
   function disc() { return '<p class="disc">Phần mềm chỉ hỗ trợ học tập và tham khảo quyết định lâm sàng, không thay thế đánh giá của bác sĩ. Nội dung, liều thuốc và công thức tính phải được kiểm chứng độc lập với hướng dẫn gốc, tờ hướng dẫn sử dụng thuốc và quy trình của bệnh viện trước khi áp dụng. Không nhập thông tin định danh bệnh nhân — dữ liệu lâm sàng chỉ tồn tại trong phiên làm việc và không được lưu.</p><p class="auth-f">' + APPNAME + ' – ' + APPVER + ' · Tác giả: ' + AUTHOR + '</p>'; }
 
@@ -10887,7 +10887,7 @@ body.ccp .pearls{background:light-dark(#fffbeb,#2c2511);border-color:light-dark(
 </script>
 <script>/* Tự cập nhật: có bản mới thì tự tải và mở lại; đang nhập dữ kiện thì chỉ hiện nút, không làm mất dữ liệu */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{
- const V='V43.6',K='upd-ccp',sw=navigator.serviceWorker,had=!!sw.controller;let touched=false,done=false,last=Date.now();
+ const V='V43.7',K='upd-ccp',sw=navigator.serviceWorker,had=!!sw.controller;let touched=false,done=false,last=Date.now();
  const bar=(t,btn)=>{const d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99999;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#173B57;color:#fff;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:520px;margin:auto';const s=document.createElement('span');s.textContent=t;d.appendChild(s);
   if(btn){const b=document.createElement('button');b.type='button';b.textContent='Cập nhật';b.style.cssText='border:0;border-radius:10px;padding:11px 14px;background:#fff;color:#173B57;font:700 16px system-ui,sans-serif';b.onclick=()=>location.reload();d.appendChild(b);}else setTimeout(()=>d.remove(),4000);document.body.appendChild(d);};
  ['input','change','click'].forEach(n=>document.addEventListener(n,e=>{if(e.isTrusted)touched=true;},true));
